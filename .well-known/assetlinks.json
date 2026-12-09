@@ -1,0 +1,11 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.barebottomreef.bbrconsole",
+      "sha256_cert_fingerprints":
+        ["51:5A:FE:98:4F:C7:DB:69:A6:76:C6:02:01:C2:F7:9A:63:76:82:6A:12:A9:E3:B3:E0:68:65:03:CE:9A:4C:9F"]
+    }
+  }
+]
