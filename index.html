@@ -1391,6 +1391,46 @@ html.wall #main{max-width:none;padding:0}
 .eq3d-pad{display:flex;gap:6px;flex-wrap:wrap}
 .eq3d-pad .btn{min-width:48px;font-size:16px}
 .eq3d-movetip{margin:0}
+/* Equipment logs */
+.dl-intro{padding:14px 16px;display:grid;gap:12px}
+.dl-intro>div:first-child{display:grid;gap:4px}
+.dl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.dl-card{padding:14px 16px;display:grid;gap:10px}
+.dl-open{all:unset;display:grid;gap:3px;cursor:pointer;border-radius:10px}
+.dl-open:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.dl-k{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.dl-big{font:800 20px/1.2 var(--display,inherit);letter-spacing:.01em}
+.dl-big.bad,.dl-i.bad b{color:var(--bad)}
+.dl-big.warn,.dl-i.warn b{color:var(--warn,#c77700)}
+.dl-tip{margin:0}
+.dl-up{position:relative}
+.dl-acts{gap:8px;flex-wrap:wrap}
+.dl-ins{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.dl-i{padding:12px 14px;display:grid;gap:4px;border-left:4px solid var(--good,#2b8a3e)}
+.dl-i.warn{border-left-color:var(--warn,#c77700)}
+.dl-i.bad{border-left-color:var(--bad)}
+.dl-i b{font:800 19px/1.2 var(--display,inherit)}
+.dl-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.dl-nav span{font-weight:700;text-align:center;flex:1}
+.dl-nav .icon-btn{font-size:22px;min-width:44px;min-height:44px}
+.dl-charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.dl-tablewrap{overflow:auto;max-height:420px;border-radius:12px;border:1px solid var(--line)}
+.dl-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.dl-tbl th,.dl-tbl td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.dl-tbl thead th{position:sticky;top:0;background:var(--surface);z-index:1}
+.dl-tbl th small{display:block;font-weight:500;color:var(--muted)}
+.dl-tbl input[type=number]{width:76px;min-height:38px;padding:4px 8px;font-size:15px}
+.dl-skipc{text-align:center}
+.dl-skipc input{width:22px;height:22px}
+.dl-revt{max-height:none;overflow-x:auto;overflow-y:visible}
+.dl-more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.dl-sum{margin:0}
+.dl-map{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:6px}
+.dl-set h3{margin:0 0 4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.dl-uprow span,.dl-uprow b,.dl-card b,.page-title h1,.dl-sum{overflow-wrap:anywhere;min-width:0}
+.dl-uprow>span{flex:1}
+.page-title button.back{background:none;border:0;padding:0;font-family:inherit;color:var(--link,var(--accent));cursor:pointer;box-shadow:none}
 
 /* Report for your AI */
 .rpt{display:grid;gap:12px}
@@ -4116,7 +4156,7 @@ const starHtml = n => `<span class="stars" aria-label="${n || 0} of 5 stars">${[
 /* =========================================================
    State and storage
    ========================================================= */
-const S = {config:null, months:{}, notes:[], expenses:[], photos:[]};
+const S = {config:null, months:{}, notes:[], expenses:[], photos:[], devlogs:{}};
 const APP = {mode:'connecting', db:null, uid:null, loaded:false, dirty:new Set(), pending:new Set(), timer:null, writing:false, again:false, note:'', mcp:null, downloads:null, assets:null, undo:null, syncState:'loading'};
 const UI = {logFilter:'all', logItem:'', logLimit:80, reefGroup:'livestock', range:'month', from:'', to:'', chartView:'params', aParams:null, aActs:['water','media','maint'], taskKind:'all', album:'all', libGroup:'Fish', expScope:'tank', expRange:'year', guideTab:'food', guideItem:''};
 const LS_KEY = 'reef-tank-log-v1';
@@ -4144,7 +4184,7 @@ function migrate(c){
   return c;
 }
 function saveLocal(){
-  const str = JSON.stringify({config:S.config, months:S.months, notes:S.notes, expenses:S.expenses, photos:S.photos}, SAVE_SKIP);
+  const str = JSON.stringify({config:S.config, months:S.months, notes:S.notes, expenses:S.expenses, photos:S.photos, devlogs:S.devlogs}, SAVE_SKIP);
   if (STANDALONE && IDB.ok) { idbSave(str).catch(() => { try { localStorage.setItem(LS_KEY, str); } catch (e) { toast('This device’s storage is full. Export a backup in Settings.'); } }); return; }
   try { localStorage.setItem(LS_KEY, str); }
   catch (e) { toast('This browser’s storage is full. Export a backup in Settings.'); }
@@ -4161,6 +4201,7 @@ function docBody(k){
   if (k === 'notes') return {list:clone(S.notes)};
   if (k === 'expenses') return {list:clone(S.expenses)};
   if (k === 'photos') return {list:clone(S.photos)};
+  if (k.startsWith('dev-')) { const d = (S.devlogs || {})[k.slice(4)]; return d && (Object.keys(d.days || {}).length || Object.keys(d.hours || {}).length) && dlDev(k.slice(4)) ? {days:clone(d.days || {}), hours:clone(d.hours || {})} : null; }
   const arr = S.months[k.slice(4)] || [];
   return arr.length ? {entries:clone(arr)} : null;
 }
@@ -4207,12 +4248,13 @@ function syncErrorText(e){
 function startLocal(note){
   APP.mode = 'local'; APP.note = note || '';
   const saved = loadLocal();
-  if (saved && saved.config) { S.config = migrate(saved.config); S.months = saved.months || {}; S.notes = saved.notes || []; S.expenses = saved.expenses || []; S.photos = saved.photos || []; }
+  if (saved && saved.config) { S.config = migrate(saved.config); S.months = saved.months || {}; S.notes = saved.notes || []; S.expenses = saved.expenses || []; S.photos = saved.photos || []; S.devlogs = saved.devlogs || {}; }
   APP.loaded = true; setSync('local'); render();
 }
 function adoptDoc(k, body){
   if (k === 'config') { const c = migrate(body); if (JSON.stringify(c) === JSON.stringify(S.config)) return false; S.config = c; return true; }
   if (k === 'notes' || k === 'expenses' || k === 'photos') { const list = Array.isArray(body.list) ? body.list : []; if (JSON.stringify(list) === JSON.stringify(S[k])) return false; S[k] = list; return true; }
+  if (k.startsWith('dev-')) { const id = k.slice(4); const nd = {days:body.days && typeof body.days === 'object' ? body.days : {}, hours:body.hours && typeof body.hours === 'object' ? body.hours : {}}; S.devlogs = S.devlogs || {}; if (JSON.stringify(nd) === JSON.stringify(S.devlogs[id] || null)) return false; S.devlogs[id] = nd; return true; }
   if (k.startsWith('log-')) { const arr = Array.isArray(body.entries) ? body.entries : []; const mk = k.slice(4); if (JSON.stringify(arr) === JSON.stringify(S.months[mk] || [])) return false; S.months[mk] = arr; return true; }
   return false;
 }
@@ -4224,7 +4266,7 @@ function startCloud(db, id){
     for (const ch of snap.docChanges()) {
       const k = ch.doc.id;
       if (APP.dirty.has(k) || APP.pending.has(k)) continue;
-      if (ch.type === 'removed') { if (k.startsWith('log-')) { delete S.months[k.slice(4)]; changed = true; } continue; }
+      if (ch.type === 'removed') { if (k.startsWith('log-')) { delete S.months[k.slice(4)]; changed = true; } if (k.startsWith('dev-') && S.devlogs) { delete S.devlogs[k.slice(4)]; changed = true; } continue; }
       if (adoptDoc(k, clone(ch.doc.data() || {}))) changed = true;
     }
     let first = false;
@@ -4421,7 +4463,7 @@ function starterConfig(){
 /* =========================================================
    Routing and rendering
    ========================================================= */
-const ROUTES = ['today','tasks','reef','charts','more','cultures','identify','report','light','pests','display','deblue','timeline','gallery','notes','wishlist','expenses','tools','library','procedures','layout','guide','hub','emergency','newtank','icp','sensors'];
+const ROUTES = ['today','tasks','reef','charts','more','cultures','identify','report','light','pests','display','deblue','timeline','gallery','notes','wishlist','expenses','tools','library','procedures','layout','guide','hub','emergency','newtank','icp','sensors','devlogs'];
 let ROUTE = 'today';
 const tabOf = r => ['today','tasks','reef','charts'].includes(r) ? r : 'more';
 function route(){ const h = (location.hash || '').slice(1); ROUTE = ROUTES.includes(h) ? h : 'today'; }
@@ -4441,7 +4483,7 @@ function render(){
   if (!S.config) { m.innerHTML = note + (APP.loaded ? viewSetup() : viewLoading()); return; }
   if (ANIM.list.length) animStop();
   CHARTS = {};
-  const views = {display:viewDisplay, deblue:viewDeblue, pests:viewPests, light:viewLight, report:viewReport, identify:viewIdentify, cultures:viewCultures, today:viewToday, tasks:viewTasks, reef:viewReef, charts:viewCharts, more:viewMore, timeline:viewTimeline, gallery:viewGallery, notes:viewNotes, wishlist:viewWish, expenses:viewExpenses, tools:viewTools, library:viewLibrary, procedures:viewProcedures, layout:viewLayout, guide:viewGuide, hub:viewHub, emergency:viewEmergency, newtank:viewNewTank, icp:viewIcp, sensors:viewSensors};
+  const views = {devlogs:viewDevlogs, display:viewDisplay, deblue:viewDeblue, pests:viewPests, light:viewLight, report:viewReport, identify:viewIdentify, cultures:viewCultures, today:viewToday, tasks:viewTasks, reef:viewReef, charts:viewCharts, more:viewMore, timeline:viewTimeline, gallery:viewGallery, notes:viewNotes, wishlist:viewWish, expenses:viewExpenses, tools:viewTools, library:viewLibrary, procedures:viewProcedures, layout:viewLayout, guide:viewGuide, hub:viewHub, emergency:viewEmergency, newtank:viewNewTank, icp:viewIcp, sensors:viewSensors};
   m.innerHTML = note + views[ROUTE]();
   if (ROUTE !== 'layout' && EQ3.r) eqDispose();
   document.documentElement.classList.toggle('wall', ROUTE === 'display'); if (ROUTE === 'display') wallStart(); else wallStop();
@@ -4465,6 +4507,7 @@ function renderHeader(){
 }
 function viewLoading(){ return `<div class="section"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>`; }
 function viewSetup(){
+  if (STANDALONE) return viewSetupPublic();
   return `<section class="setup card">
     <h1>Set up your tank</h1>
     <p>Start with the reef systems below, start a freshwater tank, or start empty and add everything yourself. You can edit or delete any of it later.</p>
@@ -4478,6 +4521,32 @@ function viewSetup(){
     <div class="card"><h3>Freshwater aquarium</h3><p class="muted">One freshwater tank: tests for ammonia, nitrite, nitrate, pH, GH and KH, weekly water changes and filter care. Add your fish, shrimp and plants after.</p></div>
     <div class="row"><button class="btn primary" type="button" data-action="setup-starter">Set up these reef systems</button><button class="btn" type="button" data-action="setup-fresh">Start a freshwater tank</button><button class="btn" type="button" data-action="setup-empty">Start empty</button></div>
   </section>`;
+}
+/* Public version (website and Android app): a plain starting point for anyone, plus restoring a backup */
+function viewSetupPublic(){
+  return `<section class="setup card">
+    <h1>Set up your tank</h1>
+    <p>Pick how you'd like to start. You can rename, edit or delete any of it later, and add more tanks any time.</p>
+    <div class="setup-grid">
+      <div class="card"><h3>Reef tank</h3><p class="muted">One saltwater system</p>
+        <ul><li>Alk, Ca and Mg tests every week</li><li>Nitrate and phosphate tests every week</li><li>Water change every 2 weeks</li><li>Add your volume, gear, corals and fish after</li></ul>
+        <div class="row" style="margin-top:12px"><button class="btn primary" type="button" data-action="setup-reef">Start a reef tank</button></div></div>
+      <div class="card"><h3>Freshwater aquarium</h3><p class="muted">One freshwater tank</p>
+        <ul><li>Ammonia, nitrite and nitrate tests every week</li><li>pH, GH and KH tests every 2 weeks</li><li>Weekly water changes and filter care</li><li>Add your volume, fish, shrimp and plants after</li></ul>
+        <div class="row" style="margin-top:12px"><button class="btn" type="button" data-action="setup-fresh">Start a freshwater tank</button></div></div>
+    </div>
+    <div class="row"><button class="btn" type="button" data-action="setup-empty">Start empty</button><label class="btn" for="importFile">Restore a backup</label><input id="importFile" type="file" accept=".json,application/json" hidden></div>
+    <div id="dataMsg" class="small" role="status"></div>
+    <p class="muted small">Your data stays on this device. Moving from another phone or computer? Export a backup there (Settings → Your data), then tap Restore a backup.</p>
+  </section>`;
+}
+function starterReef(){
+  const t = {id:uid(), name:'My Reef', displayGal:'', sumpGal:'', netGal:''};
+  S.config = baseConfig([t]); const c = S.config;
+  c.tasks.push(mkTask({tank:t.id, kind:'test', title:'Test Alk, Ca, Mg', every:7, params:['alk','ca','mg']}));
+  c.tasks.push(mkTask({tank:t.id, kind:'test', title:'Test nitrate and phosphate', every:7, params:['no3','po4']}));
+  c.tasks.push(mkTask({tank:t.id, kind:'water', title:'Water change', every:14}));
+  return c;
 }
 const pageHead = (title, sub) => `<div class="page-title"><a class="back" href="#more">← More</a><h1>${esc(title)}</h1>${sub ? `<p class="muted">${sub}</p>` : ''}</div>`;
 function quickLog(){
@@ -4701,7 +4770,7 @@ function viewReef(){
   return `
   <section class="section">
     <div class="seg" role="group" aria-label="Category">${seg}</div>
-    <div class="sec-head"><h2>${esc(G.label)}</h2><div class="row">${g === 'livestock' || g === 'equipment' ? `<a class="btn small" href="#identify">Identify with camera</a>` : ''}${g === 'livestock' ? `<a class="btn small" href="#library">Species library</a>` : ''}${g === 'equipment' ? `<a class="btn small" href="#layout">Layout &amp; plumbing</a>` : ''}${g === 'livestock' ? `<button class="btn small" type="button" data-action="go-stock">Stocking</button>` : ''}${g === 'livestock' || g === 'food' || g === 'additive' ? `<a class="btn small" href="#guide" data-action="guide-tab" data-t="${g === 'additive' ? 'supp' : 'food'}">${g === 'additive' ? 'Supplement guide' : 'Food guide'}</a>` : ''}<a class="btn small" href="#wishlist">Wish list${S.config.wish.length ? ` (${S.config.wish.length})` : ''}</a><button class="btn small" type="button" data-action="order-import">From a photo or receipt</button><button class="btn small primary" type="button" data-action="add-item" data-group="${g}">Add ${esc(G.one)}</button></div></div>
+    <div class="sec-head"><h2>${esc(G.label)}</h2><div class="row">${g === 'livestock' || g === 'equipment' ? `<a class="btn small" href="#identify">Identify with camera</a>` : ''}${g === 'livestock' ? `<a class="btn small" href="#library">Species library</a>` : ''}${g === 'equipment' ? `<a class="btn small" href="#layout">Layout &amp; plumbing</a><button class="btn small" type="button" data-action="dl-home">Device logs</button>` : ''}${g === 'livestock' ? `<button class="btn small" type="button" data-action="go-stock">Stocking</button>` : ''}${g === 'livestock' || g === 'food' || g === 'additive' ? `<a class="btn small" href="#guide" data-action="guide-tab" data-t="${g === 'additive' ? 'supp' : 'food'}">${g === 'additive' ? 'Supplement guide' : 'Food guide'}</a>` : ''}<a class="btn small" href="#wishlist">Wish list${S.config.wish.length ? ` (${S.config.wish.length})` : ''}</a><button class="btn small" type="button" data-action="order-import">From a photo or receipt</button><button class="btn small primary" type="button" data-action="add-item" data-group="${g}">Add ${esc(G.one)}</button></div></div>
     ${blocks || `<div class="empty"><span>${emptyText}</span></div>`}
     ${past.length ? `<details class="past"><summary>${g === 'livestock' ? 'Past livestock (died or sold)' : 'Sold or retired'} · ${past.length}</summary><div class="items">${past.map(itemCard).join('')}</div></details>` : ''}
   </section>`;
@@ -4933,6 +5002,8 @@ function onChartPointer(e){
   if (c.type === 'line') {
     if (!c.P.length) return; const best = near(c.P); showLine(best.x); const ci = g.querySelector('circle'); ci.setAttribute('cx', best.x); ci.setAttribute('cy', best.y);
     if (ro) ro.textContent = `${fmtDateY(best.d.t)} ${fmtTime(best.d.t)} · ${fmtNum(best.d.v, c.p.dec)} ${c.p.unit}`;
+  } else if (c.type === 'dev') {
+    if (!c.P.length) return; const best = near(c.P); showLine(best.x); const ci = g.querySelector('circle'); ci.setAttribute('cx', best.x); ci.setAttribute('cy', best.y); if (ro) ro.textContent = best.text;
   } else if (c.type === 'bar') {
     const best = near(c.bars); showLine(best.x); if (ro) ro.textContent = `${best.label} · ${c.dec ? fmtAmt(best.value) : best.value} ${c.unit}`;
   } else if (c.marks && c.marks.length) {
@@ -4976,6 +5047,7 @@ function viewMore(){
     ${tile('sensors','sensors','Live sensors', (() => { const sm = sensSummary(tank.id); return sm.list.length ? (sm.bad.length ? `${sm.bad.length} alert${sm.bad.length > 1 ? 's' : ''} now` : `${sm.list.length} sensor${sm.list.length > 1 ? 's' : ''} · ${sm.newest ? 'last reading ' + agoTxt(Date.now() - sm.newest) : 'waiting'}`) : 'Temperature, leak and ATO level, live'; })())}
     ${tile('cultures','cultures','Cultures', cultMoreSub())}
     ${tile('layout','layout','Equipment layout','3D model of your tank, stand, sump, gear and livestock, plus the plumbing diagram')}
+    ${tile('devlogs','chart','Equipment logs', dlDevs().length ? `${dlDevs().length} device${dlDevs().length > 1 ? 's' : ''} · graphs and estimates` : 'ReefBeat, Hydros, Apex and Hanna logs, graphed', 'dl-home')}
     ${tile('emergency','emergency','Emergency & vacation', (() => { const v = vacationState(); const n = (S.config.contacts || []).length; return v && !v.past ? (v.now ? 'Vacation mode is on' : 'Trip planned · sitter sheet ready') : n ? `${n} contact${n > 1 ? 's' : ''} · outage plan` : 'Sitter, service and outage plan'; })())}
     ${tile('wishlist','wishlist','Wish list', S.config.wish.length ? `${S.config.wish.length} item${S.config.wish.length > 1 ? 's' : ''}` : 'Livestock and gear you want')}`)}
   ${grp('Records', `${tile('report','report','Report for your AI','Week, month or year, for any AI app')}
@@ -6393,6 +6465,375 @@ function viewEq3d(){
     ${eqListsHtml(md)}`;
 }
 function lfMapPanels(){ return lfMapHtml(true); }
+
+/* =========================================================
+   Equipment logs: log exports, screenshots or photos from Red Sea
+   ReefBeat, Hydros, Neptune Apex, Hanna and anything else, kept per
+   device. Graphs by day, week, month and year, plus estimates: when
+   the fleece roll runs out, how the skimmer is running, how fast the
+   top-off water goes. Every value can be edited or deleted.
+   ========================================================= */
+const DL_BRANDS = [
+  {k:'redsea', n:'Red Sea ReefBeat', tip:'In ReefBeat, open the device (ReefSkim, ReefATO+, ReefMat, ReefDose, ReefRun or ReefLED), open its log or graph and use Export or Share to save a CSV file. A screenshot of the log works too.'},
+  {k:'hydros', n:'Hydros', tip:'Open the graph or log for the input or output in the Hydros app, set the time range, and take a screenshot. If you export a file, upload that instead.'},
+  {k:'apex', n:'Neptune Apex', tip:'In Apex Fusion, open a graph or the log for the probe or outlet and download it, or take a screenshot of the graph.'},
+  {k:'hanna', n:'Hanna', tip:'Take a photo of the checker’s display after a test, or export the log from the Hanna Lab app as a CSV file. Readings can also be saved as water tests.'},
+  {k:'ghl', n:'GHL (myGHL)', tip:'Export the data from myGHL or GHL Control Center, or take a screenshot of the chart.'},
+  {k:'mobius', n:'EcoTech Mobius', tip:'Take a screenshot of the device’s status or schedule screen in Mobius.'},
+  {k:'reeffactory', n:'Reef Factory', tip:'Export the history from the Reef Factory app, or take a screenshot of the chart.'},
+  {k:'focustronic', n:'Focustronic', tip:'Take a screenshot of the Alkatronic or Mastertronic history, or export it if the app offers a file.'},
+  {k:'other', n:'Other brand', tip:'Upload a CSV export, or a screenshot or photo of the log or graph.'}];
+const DL_KINDS = {
+  skimmer:{n:'Protein skimmer', m:[['speed', 'Pump speed', '%', 'avg']]},
+  ato:{n:'Auto top-off', m:[['used', 'Water topped off', 'gal', 'sum'], ['fills', 'Fills', '', 'sum']]},
+  mat:{n:'Roller mat', m:[['used', 'Fleece used', 'in', 'sum']]},
+  doser:{n:'Doser', m:[['dosed', 'Dosed', 'ml', 'sum']]},
+  pump:{n:'Pump or wavemaker', m:[['speed', 'Speed', '%', 'avg']]},
+  light:{n:'Light', m:[['level', 'Intensity', '%', 'avg']]},
+  heater:{n:'Heater or temperature', m:[['temp', 'Temperature', '°F', 'avg']]},
+  probe:{n:'Probe or sensor', m:[['value', 'Reading', '', 'avg']]},
+  tester:{n:'Test checker', m:[]},
+  other:{n:'Other device', m:[['value', 'Value', '', 'avg']]}};
+const DL_ITEM_TYPE = {skimmer:'skimmer', ato:'ato', mat:'roller', doser:'doser', pump:'pump', light:'light', heater:'heater', probe:'controller', tester:'testkit'};
+const DL_ROLLS = {rm250:['ReefMat 250', 1260], rm500:['ReefMat 500', 1102], rm1200:['ReefMat 1200', 1378]};
+const DL_COLORS = ['alk', 'ca', 'temp', 'po', 'mg', 'no', 'ph', 'sal'];
+const DL = {dev:'', per:'week', at:'', pend:[], rev:null, busy:false};
+const dlDevs = () => (S.config.devices = Array.isArray(S.config.devices) ? S.config.devices : []);
+const dlDev = id => dlDevs().find(d => d.id === id) || null;
+const dlData = id => { S.devlogs = S.devlogs || {}; const d = S.devlogs[id] || (S.devlogs[id] = {days:{}, hours:{}}); d.days = d.days || {}; d.hours = d.hours || {}; return d; };
+const dlSave = id => markDirty('dev-' + id);
+const dlBrand = k => DL_BRANDS.find(b => b.k === k) || DL_BRANDS[DL_BRANDS.length - 1];
+const dlDk = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const dlDate = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const dlSlug = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 24) || 'value';
+const dlFmt = (v, u) => v == null || !isFinite(v) ? '–' : `${fmtNum(v, Number.isInteger(+(+v).toFixed(6)) || Math.abs(v) >= 100 || u === '%' ? 0 : Math.abs(v) >= 10 ? 1 : 2)}${u ? (u === '%' ? '%' : ' ' + u) : ''}`;
+const dlUnit = s => { s = String(s || '').toLowerCase(); if (/^\s*°?f\s*$/.test(s)) return '°F'; if (/^\s*°?c\s*$/.test(s)) return '°C'; if (/%/.test(s)) return '%'; if (/gallon|\bgal\b/.test(s)) return 'gal'; if (/\bml\b|millilit/.test(s)) return 'ml'; if (/litre|liter|\bl\b/.test(s)) return 'L'; if (/inch|\bin\b|"/.test(s)) return 'in'; if (/\bcm\b/.test(s)) return 'cm'; if (/°\s*f|\bdeg f\b|fahrenheit/.test(s)) return '°F'; if (/°\s*c|celsius/.test(s)) return '°C'; if (/dkh/.test(s)) return 'dKH'; if (/ppm/.test(s)) return 'ppm'; if (/ppb/.test(s)) return 'ppb'; if (/\bmv\b/.test(s)) return 'mV'; if (/ppt|psu/.test(s)) return 'ppt'; if (/\bsg\b/.test(s)) return 'SG'; if (/gph/.test(s)) return 'gph'; if (/watt|\bw\b/.test(s)) return 'W'; return ''; };
+const dlNum = s => { if (s == null) return null; const t = String(s).trim(); if (!t || /^[-–—]+$/.test(t) || /^n\/?a$/i.test(t)) return null; const m = t.replace(/(\d),(\d{3})\b/g, '$1$2').replace(/(\d),(\d)/, '$1.$2').match(/-?\d+(\.\d+)?/); return m ? +m[0] : null; };
+function dlCsv(text){
+  const first = (text.split(/\r?\n/).find(l => l.trim()) || ''); const cnt = ch => first.split(ch).length - 1; const delim = [',', ';', '\t'].reduce((a, c) => cnt(c) > cnt(a) ? c : a, ',');
+  const out = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) { const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true; else if (c === delim) { row.push(cur); cur = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cur); out.push(row); row = []; cur = ''; } else cur += c; }
+  if (cur || row.length) { row.push(cur); out.push(row); }
+  return out.map(r => r.map(x => String(x).trim())).filter(r => r.some(Boolean));
+}
+/* fold readings into hours and days; avg metrics keep min and max, sum metrics add up */
+function dlFold(metrics){
+  const days = {}, hours = {}, acc = {};
+  const add = (dayK, hourK, vals, mn, mx, stop) => {
+    const a = acc[dayK] || (acc[dayK] = {s:{}, c:{}, mn:{}, mx:{}, n:0, z:0}); a.n++; if (stop) a.z++;
+    const h = hourK ? (hours[hourK] = hours[hourK] || {v:{}, c:{}, mn:{}}) : null;
+    metrics.forEach(m => { const v = vals[m.k]; if (v == null) return; a.s[m.k] = (a.s[m.k] || 0) + v; a.c[m.k] = (a.c[m.k] || 0) + 1;
+      const lo = mn && mn[m.k] != null ? mn[m.k] : v, hi = mx && mx[m.k] != null ? mx[m.k] : v; a.mn[m.k] = a.mn[m.k] == null ? lo : Math.min(a.mn[m.k], lo); a.mx[m.k] = a.mx[m.k] == null ? hi : Math.max(a.mx[m.k], hi);
+      if (h) { h.v[m.k] = (h.v[m.k] || 0) + v; h.c[m.k] = (h.c[m.k] || 0) + 1; h.mn[m.k] = h.mn[m.k] == null ? lo : Math.min(h.mn[m.k], lo); } }); };
+  const done = () => {
+    for (const [k, a] of Object.entries(acc)) { const d = {v:{}, mn:{}, mx:{}, n:a.n, z:a.z}; metrics.forEach(m => { if (a.c[m.k] == null) return; d.v[m.k] = m.agg === 'sum' ? +a.s[m.k].toFixed(3) : +(a.s[m.k] / a.c[m.k]).toFixed(2); if (m.agg !== 'sum') { d.mn[m.k] = a.mn[m.k]; d.mx[m.k] = a.mx[m.k]; } }); if (!days[k]) days[k] = d; else { days[k].n = a.n; days[k].z = a.z; metrics.forEach(m => { if (days[k].v[m.k] == null && d.v[m.k] != null) days[k].v[m.k] = d.v[m.k]; if (m.agg !== 'sum') { if (days[k].mn[m.k] == null) days[k].mn[m.k] = d.mn[m.k]; if (days[k].mx[m.k] == null) days[k].mx[m.k] = d.mx[m.k]; } }); } }
+    for (const h of Object.values(hours)) { metrics.forEach(m => { if (h.c[m.k] == null) return; if (m.agg !== 'sum') h.v[m.k] = +(h.v[m.k] / h.c[m.k]).toFixed(2); else h.v[m.k] = +h.v[m.k].toFixed(3); }); delete h.c; if (!Object.keys(h.mn).length || metrics.every(m => m.agg === 'sum')) delete h.mn; }
+    return {days, hours}; };
+  return {add, done, days};
+}
+/* Red Sea ReefBeat exports: a row per day (date, then the day's figures) followed by its hourly or 15-minute rows */
+function dlParseReefBeat(rows, fname){
+  const h = rows[0] || []; if (!/^date$/i.test(h[0] || '') || !/^time$/i.test(h[1] || '')) return null;
+  const cols = h.slice(2); const fn = String(fname || '').toLowerCase();
+  const ex = (() => { const m = fn.match(/_(\d{1,2})_(\d{1,2})_(\d{4})/); const d = m ? new Date(+m[3], +m[1] - 1, +m[2]) : new Date(); d.setHours(23, 59, 0, 0); return d; })();
+  const iMin = cols.findIndex(c => /^min/i.test(c)), iMax = cols.findIndex(c => /^max/i.test(c)), iAvg = cols.findIndex(c => /^av/i.test(c)); const mma = iMin >= 0 && iMax >= 0 && iAvg >= 0;
+  let kind = /skim/.test(fn) ? 'skimmer' : /ato/.test(fn) || cols.some(c => /fill/i.test(c)) ? 'ato' : /mat/.test(fn) ? 'mat' : /dos/.test(fn) ? 'doser' : /led|light/.test(fn) ? 'light' : /run|wave|pump/.test(fn) ? 'pump' : mma ? 'pump' : 'other';
+  const units = {}; let metrics;
+  if (mma) { const k = kind === 'light' ? 'level' : 'speed'; metrics = [{k, l:kind === 'light' ? 'Intensity' : kind === 'skimmer' ? 'Pump speed' : 'Speed', u:'%', agg:'avg'}]; }
+  else metrics = cols.map((c, i) => ({k:/fill/i.test(c) ? 'fills' : /^used$/i.test(c) ? 'used' : dlSlug(c), l:/fill/i.test(c) ? 'Fills' : /^used$/i.test(c) ? 'Used' : c, u:'', agg:/fill|used|dos|total|vol|count/i.test(c) ? 'sum' : 'avg', i}));
+  const read = r => { const v = {}, mn = {}, mx = {}; let any = false;
+    if (mma) { const k = metrics[0].k; const a = dlNum(r[2 + iAvg]), lo = dlNum(r[2 + iMin]), hi = dlNum(r[2 + iMax]); if (a != null) { v[k] = a; any = true; } if (lo != null) mn[k] = lo; if (hi != null) mx[k] = hi; }
+    else metrics.forEach(m => { const cell = r[2 + m.i]; const x = dlNum(cell); if (x != null) { v[m.k] = x; any = true; const u = dlUnit(cell); if (u) units[m.k] = u; } });
+    return {v, mn, mx, any}; };
+  const F = dlFold(metrics); const sums = {}; let cur = null; const order = [];
+  for (const r of rows.slice(1)) {
+    const c0 = r[0] || '', c1 = r[1] || '';
+    if (c0) { const m = c0.match(/^(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?$/); if (!m) { cur = null; continue; }
+      let y = m[3] ? (+m[3] < 100 ? 2000 + +m[3] : +m[3]) : ex.getFullYear(); let d = new Date(y, +m[1] - 1, +m[2]); if (!m[3] && d > ex) d = new Date(y - 1, +m[1] - 1, +m[2]);
+      cur = dlDk(d); order.push(cur); const x = read(r); sums[cur] = x; continue; }
+    if (!cur || !/^\d{1,2}:\d{2}/.test(c1)) continue; const x = read(r); if (!x.any) continue;
+    const hk = cur + 'T' + pad(+c1.split(':')[0]); const stop = mma && ((x.mn[metrics[0].k] != null ? x.mn[metrics[0].k] : x.v[metrics[0].k]) === 0);
+    F.add(cur, hk, x.v, x.mn, x.mx, stop); }
+  const out = F.done();
+  // day summary rows win: "Daily Total" for sums, the day's min / max / avg for a skimmer or pump
+  for (const k of order) { const sm = sums[k]; if (!sm || !sm.any) continue; const d = out.days[k] || (out.days[k] = {v:{}, mn:{}, mx:{}, n:0, z:0}); metrics.forEach(m => { if (sm.v[m.k] != null) d.v[m.k] = sm.v[m.k]; if (sm.mn[m.k] != null) d.mn[m.k] = sm.mn[m.k]; if (sm.mx[m.k] != null) d.mx[m.k] = sm.mx[m.k]; }); }
+  // for counters a "-" day is zero once the device has started logging; before that it wasn't set up
+  if (!mma) { const asc = order.slice().sort(); const first = asc.find(k => out.days[k] && Object.keys(out.days[k].v).length); if (first) asc.filter(k => k > first && !out.days[k]).forEach(k => { out.days[k] = {v:Object.fromEntries(metrics.map(m => [m.k, 0])), mn:{}, mx:{}, n:0, z:0}; }); }
+  const exK = dlDk(ex); if (out.days[exK] && /_(\d{1,2})_(\d{1,2})_(\d{4})/.test(fn)) out.days[exK].part = 1;
+  metrics.forEach(m => { if (units[m.k]) m.u = units[m.k]; delete m.i; });
+  if (kind === 'other') { const u = (metrics.find(m => m.k === 'used') || {}).u; if (u === 'in' || u === 'cm') kind = 'mat'; else if (u === 'gal' || u === 'L') kind = 'ato'; else if (u === 'ml') kind = 'doser'; }
+  if (kind === 'mat') metrics.forEach(m => { if (m.k === 'used') m.l = 'Fleece used'; }); if (kind === 'ato') metrics.forEach(m => { if (m.k === 'used') m.l = 'Water topped off'; });
+  return {fmt:'Red Sea ReefBeat export', brand:'redsea', kind, metrics, ...out};
+}
+function dlTs(s){
+  s = String(s || '').trim(); if (!s) return null; let m;
+  if ((m = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?/))) return new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0));
+  if ((m = s.match(/^(\d{1,2})[\/](\d{1,2})[\/](\d{2,4})(?:,?\s+(\d{1,2}):(\d{2})(?::\d{2})?\s*([ap]\.?m\.?)?)?/i))) { let hh = +(m[4] || 0); if (m[6]) { const pm = /p/i.test(m[6]); if (pm && hh < 12) hh += 12; if (!pm && hh === 12) hh = 0; } const y = +m[3] < 100 ? 2000 + +m[3] : +m[3]; return new Date(y, +m[1] - 1, +m[2], hh, +(m[5] || 0)); }
+  if ((m = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{2,4})(?:\s+(\d{1,2}):(\d{2}))?/))) { const y = +m[3] < 100 ? 2000 + +m[3] : +m[3]; return new Date(y, +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0)); }
+  const t = Date.parse(s); return isNaN(t) ? null : new Date(t);
+}
+/* any other CSV: a date/time column plus number columns (wide), or a name column with one value column (long) */
+function dlParseGeneric(rows){
+  const h = rows[0] || []; const data = rows.slice(1); if (!data.length) return null;
+  let tc = h.map((c, i) => i).filter(i => /date|time|stamp|day|datum|zeit/i.test(h[i]));
+  if (!tc.length && data.slice(0, 5).every(r => dlTs(r[0]))) tc = [0];
+  if (!tc.length) return null;
+  const rest = h.map((c, i) => i).filter(i => !tc.includes(i));
+  const numCols = rest.filter(i => { const vals = data.map(r => r[i]).filter(Boolean); return vals.length && vals.filter(v => dlNum(v) != null && !/[a-z]{4,}/i.test(v.replace(/gallons?|liters?|litres?|inch(es)?/ig, ''))).length / vals.length >= 0.6; });
+  const txtCols = rest.filter(i => !numCols.includes(i));
+  const units = {}; let metrics, rowVals;
+  const aggOf = c => /total|used|dos|vol|fill|consum|count|amount/i.test(c) ? 'sum' : 'avg';
+  const nameCol = numCols.length === 1 ? txtCols.find(i => { const s = new Set(data.map(r => r[i]).filter(Boolean)); return s.size >= 1 && s.size <= 30 && !/unit/i.test(h[i]); }) : undefined;
+  const unitCol = txtCols.find(i => /unit/i.test(h[i]));
+  if (nameCol != null) { const names = [...new Set(data.map(r => r[nameCol]).filter(Boolean))]; metrics = names.map(n => ({k:dlSlug(n), l:n, u:dlUnit(n), agg:aggOf(n)}));
+    rowVals = r => { const n = r[nameCol]; if (!n) return null; const v = dlNum(r[numCols[0]]); if (v == null) return null; const k = dlSlug(n); const u = dlUnit(unitCol != null ? r[unitCol] : r[numCols[0]]); if (u) units[k] = u; return {[k]:v}; }; }
+  else { metrics = numCols.map(i => ({k:dlSlug(h[i]), l:h[i] || 'Value', u:dlUnit(h[i]), agg:aggOf(h[i]), i}));
+    rowVals = r => { const v = {}; let any = false; metrics.forEach(m => { const x = dlNum(r[m.i]); if (x != null) { v[m.k] = x; any = true; if (!m.u) { const u = dlUnit(r[m.i]); if (u) units[m.k] = u; } } }); return any ? v : null; }; }
+  if (!metrics.length) return null;
+  const F = dlFold(metrics); let n = 0;
+  for (const r of data) { const t = dlTs(tc.map(i => r[i]).join(' ')); if (!t) continue; const v = rowVals(r); if (!v) continue; n++; F.add(dlDk(t), dlDk(t) + 'T' + pad(t.getHours()), v); }
+  if (!n) return null; const out = F.done(); metrics.forEach(m => { if (units[m.k] && !m.u) m.u = units[m.k]; delete m.i; });
+  return {fmt:'CSV file', brand:'', kind:'', metrics, ...out};
+}
+function dlParseText(text, fname){ const rows = dlCsv(String(text || '').replace(/^\uFEFF/, '')); if (rows.length < 2) return null; const rb = dlParseReefBeat(rows, fname); return rb && Object.keys(rb.days).length ? rb : dlParseGeneric(rows); }
+/* screenshots and photos: Claude reads the numbers */
+function dlReadPrompt(dev){
+  return `You read screenshots and photos of aquarium equipment logs and graphs (Red Sea ReefBeat, Hydros, Neptune Apex, GHL, EcoTech Mobius, Reef Factory, Focustronic, Hanna checkers and the Hanna Lab app, and others). Today is ${todayStr()}.${dev ? ` The picture is from: ${dev.name} (${DL_KINDS[dev.kind] ? DL_KINDS[dev.kind].n : dev.kind}, ${dlBrand(dev.brand).n}).` : ''}
+Return only JSON: {"brand":"redsea|hydros|apex|hanna|ghl|mobius|reeffactory|focustronic|other","kind":"skimmer|ato|mat|doser|pump|light|heater|probe|tester|other","name":"short device name if shown","metrics":[{"key":"short_key","label":"what it measures","unit":"%|gal|L|in|cm|ml|°F|°C|dKH|ppm|ppb|mV|ppt|SG|","agg":"avg|sum"}],"days":[{"date":"YYYY-MM-DD","values":{"short_key":number},"min":{},"max":{}}],"hours":[{"date":"YYYY-MM-DD","hour":0,"values":{}}],"note":"one sentence on what you read and anything you were unsure of"}
+Rules: use "sum" for amounts per period (water topped off, fleece used, ml dosed, fills) and "avg" for levels (pump speed %, temperature, pH). Read numbers that are visible. From a graph, give one value per day (or per hour when the graph covers a single day) read from the curve, and say in the note that they are read from a graph. Work out the year from the dates shown and today's date. Never invent days that aren't shown. For a Hanna checker photo give one day with the reading, keyed by the parameter (alk, ca, mg, po4, no3, no2, nh3, cu, ph), with the unit shown.`;
+}
+function dlFromAI(r){
+  const metrics = (Array.isArray(r.metrics) ? r.metrics : []).filter(m => m && m.key).map(m => ({k:dlSlug(m.key), l:String(m.label || m.key), u:dlUnit(m.unit) || String(m.unit || '').slice(0, 6), agg:m.agg === 'sum' ? 'sum' : 'avg'}));
+  const days = {}, hours = {};
+  (Array.isArray(r.days) ? r.days : []).forEach(d => { if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date || '')) return; const v = {}, mn = {}, mx = {}; for (const [k, x] of Object.entries(d.values || {})) if (isFinite(+x)) v[dlSlug(k)] = +x; for (const [k, x] of Object.entries(d.min || {})) if (isFinite(+x)) mn[dlSlug(k)] = +x; for (const [k, x] of Object.entries(d.max || {})) if (isFinite(+x)) mx[dlSlug(k)] = +x; if (Object.keys(v).length) days[d.date] = {v, mn, mx, n:0, z:0}; });
+  (Array.isArray(r.hours) ? r.hours : []).forEach(x => { if (!/^\d{4}-\d{2}-\d{2}$/.test(x.date || '') || !(x.hour >= 0 && x.hour < 24)) return; const v = {}; for (const [k, y] of Object.entries(x.values || {})) if (isFinite(+y)) v[dlSlug(k)] = +y; if (Object.keys(v).length) hours[x.date + 'T' + pad(+x.hour)] = {v}; });
+  Object.keys(hours).forEach(hk => { const dk = hk.slice(0, 10); if (days[dk]) return; const hs = Object.entries(hours).filter(([k]) => k.startsWith(dk)).map(([, h]) => h.v); const v = {}; metrics.forEach(m => { const xs = hs.map(o => o[m.k]).filter(x => x != null); if (xs.length) v[m.k] = m.agg === 'sum' ? xs.reduce((a, b) => a + b, 0) : xs.reduce((a, b) => a + b, 0) / xs.length; }); days[dk] = {v, mn:{}, mx:{}, n:hs.length, z:0}; });
+  metrics.forEach(m => { if (!metrics.length) return; }); const keys = new Set(); Object.values(days).forEach(d => Object.keys(d.v).forEach(k => keys.add(k))); keys.forEach(k => { if (!metrics.some(m => m.k === k)) metrics.push({k, l:k, u:'', agg:'avg'}); });
+  return {fmt:'Screenshot or photo', brand:DL_BRANDS.some(b => b.k === r.brand) ? r.brand : '', kind:DL_KINDS[r.kind] ? r.kind : '', name:String(r.name || '').slice(0, 60), note:String(r.note || ''), metrics, days, hours};
+}
+/* ---- uploads: one or more files, each reviewed before it's saved ---- */
+async function dlFiles(files, devId){
+  files = [...files].slice(0, 8); const imgs = files.filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|heic|webp)$/i.test(f.name)); const texts = files.filter(f => !imgs.includes(f));
+  DL.pend = texts.map(f => ({f, dev:devId})); if (imgs.length) DL.pend.push({imgs, dev:devId}); dlNext(); }
+async function dlNext(){
+  const job = DL.pend.shift(); if (!job) return;
+  if (job.f) { let txt = ''; try { txt = await job.f.text(); } catch (e) {}
+    const p = dlParseText(txt, job.f.name); if (!p || !Object.keys(p.days).length) { toast(`${job.f.name}: no dated readings found in that file`); dlNext(); return; }
+    p.file = job.f.name; dlReview(p, job.dev); return; }
+  const dev = job.dev ? dlDev(job.dev) : null; let canImg = false; if (APP.sample) { try { const lim = APP.sample.limits ? await APP.sample.limits() : {images:true}; canImg = !!(lim && lim.images); } catch (e) { canImg = false; } }
+  if (!canImg) { openSheet('Reading pictures isn’t available here', `<div class="form"><p>Reading a screenshot needs an AI key (Settings → AI features). You can upload the log as a file, or add the numbers by hand with “Add a day”.</p><div class="form-actions"><button class="btn primary" type="button" data-action="close-sheet">OK</button></div></div>`); return; }
+  openSheet('Reading the log', `<div class="hub-wait" role="status"><span class="spin" aria-hidden="true"></span>Reading the numbers in your ${job.imgs.length > 1 ? 'pictures' : 'picture'}…</div>`);
+  try { const lim = await sampleImgLimits(); const prep = await prepImages(job.imgs, lim && lim.maxCount); if (!prep.blobs.length) throw {code:'image_rejected'};
+    const res = await APP.sample.json(dlReadPrompt(dev) + tileNote(prep), {images:prep.blobs, modelTier:'default'});
+    const p = dlFromAI(res || {}); if (!Object.keys(p.days).length) throw {code:'empty'}; p.file = job.imgs.map(f => f.name || 'photo').join(', '); p.photo = true; dlReview(p, job.dev); }
+  catch (err) { openSheet('Couldn’t read that picture', `<div class="form"><p>${esc(err && err.code === 'empty' ? 'No dated readings could be read from it. A closer screenshot of the log, with the dates visible, reads best.' : sampleErrText(err, 'the picture'))}</p><p class="small muted">You can still add the numbers yourself with “Add a day” on the device.</p><div class="form-actions"><button class="btn primary" type="button" data-action="close-sheet">OK</button></div></div>`); }
+}
+function dlGuessName(p){ const f = String(p.file || '').replace(/\.[a-z]+$/i, '').replace(/ReefBeat_?/i, '').replace(/_log.*$/i, '').replace(/[_-]+/g, ' ').replace(/\b(RS)?(MAT|ATO)\b\s*\d*/i, '').replace(/\d{6,}/g, '').trim();
+  const k = DL_KINDS[p.kind] ? DL_KINDS[p.kind].n : 'Device'; const b = p.brand === 'redsea' ? ({skimmer:'ReefSkim', ato:'ReefATO+', mat:'ReefMat', doser:'ReefDose', pump:'ReefRun', light:'ReefLED'}[p.kind] || 'Red Sea') : '';
+  return (p.name || (f && !/^skim$/i.test(f) ? f.replace(/\bskim\b/i, 'skimmer') : '') || `${b || k}`).slice(0, 48); }
+function dlReview(p, devId){
+  DL.rev = p; const devs = dlDevs(); const match = devId ? dlDev(devId) : devs.find(d => d.kind === p.kind && (!p.brand || d.brand === p.brand) && (!d.file || d.file === dlFileKey(p.file))) || null;
+  const keys = Object.keys(p.days).sort(); const from = keys[0], to = keys[keys.length - 1];
+  const kindOpts = Object.entries(DL_KINDS).map(([k, v]) => [k, v.n]); const brandOpts = DL_BRANDS.map(b => [b.k, b.n]);
+  const items = S.config.items.filter(i => i.group === 'equipment' && !i.gone);
+  const params = getParams(S.config.active);
+  const mapRow = m => { const g = params.find(x => x.key === m.k) || params.find(x => new RegExp(x.key + '|' + x.short.replace(/[^a-z0-9]/gi, ''), 'i').test(m.k + ' ' + m.l)) || null; return `<div class="grid2">${field(`${esc(m.l)}${m.u ? ' (' + esc(m.u) + ')' : ''} is`, `<select name="map_${esc(m.k)}" id="dlmap-${esc(m.k)}"><option value="">Not a water test</option>${opts(params.map(x => [x.key, `${x.name}${x.unit ? ' (' + x.unit + ')' : ''}`]), g ? g.key : '')}</select>`, 'dlmap-' + m.k)}<span></span></div>`; };
+  const head = `<p class="dl-sum"><b>${esc(p.fmt)}</b>${p.kind ? ` · ${esc(DL_KINDS[p.kind].n)}` : ''} · ${keys.length} day${keys.length > 1 ? 's' : ''}, ${fmtDateY(dlDate(from))}${from !== to ? ` to ${fmtDateY(dlDate(to))}` : ''}${Object.keys(p.hours).length ? ` · hour by hour too` : ''}</p>${p.note ? `<p class="small muted">${esc(p.note)}</p>` : ''}`;
+  const row = k => { const d = p.days[k]; return `<tr><th scope="row">${esc(fmtDate(dlDate(k)))}</th>${p.metrics.map(m => `<td><input type="number" step="any" inputmode="decimal" name="v_${k}_${esc(m.k)}" value="${d.v[m.k] != null ? d.v[m.k] : ''}" aria-label="${esc(m.l)} on ${esc(fmtDate(dlDate(k)))}"></td>`).join('')}<td class="dl-skipc"><input type="checkbox" name="x_${k}" aria-label="Skip ${esc(fmtDate(dlDate(k)))}"></td></tr>`; };
+  const thead = `<thead><tr><th scope="col">Day</th>${p.metrics.map(m => `<th scope="col">${esc(m.l)}${m.u ? `<small>${esc(m.u)}</small>` : ''}</th>`).join('')}<th scope="col">Skip</th></tr></thead>`;
+  const desc = keys.slice().reverse(); const top = desc.slice(0, 14), more = desc.slice(14);
+  const rows = `<div class="dl-tablewrap dl-revt"><table class="tbl dl-tbl">${thead}<tbody>${top.map(row).join('')}</tbody></table></div>${more.length ? `<details class="dl-more"><summary>Show the other ${more.length} days</summary><div class="dl-tablewrap dl-revt"><table class="tbl dl-tbl">${thead}<tbody>${more.map(row).join('')}</tbody></table></div></details>` : ''}`;
+  openSheet('Check the log before saving', `<form class="form dl-rev" data-form="dl-save">
+    ${head}
+    ${field('Save to', `<select name="dev" id="dl-dev">${opts([['', '+ A new device']].concat(devs.map(d => [d.id, `${d.name} · ${dlBrand(d.brand).n}`])), match ? match.id : '')}</select>`, 'dl-dev')}
+    <div id="dlNew"${match ? ' hidden' : ''}>
+      <div class="grid2">${field('Device name', `<input name="name" id="dl-name" value="${esc(dlGuessName(p))}" maxlength="60">`, 'dl-name')}${field('System', tankSelect(S.config.active, 'dl-tank'), 'dl-tank')}</div>
+      <div class="grid2">${field('Brand', `<select name="brand" id="dl-brand">${opts(brandOpts, p.brand || 'other')}</select>`, 'dl-brand')}${field('What it is', `<select name="kind" id="dl-kind">${opts(kindOpts, p.kind || 'other')}</select>`, 'dl-kind')}</div>
+      ${items.length ? field('Matches this equipment in My Reef', `<select name="item" id="dl-item"><option value="">Not linked</option>${opts(items.map(i => [i.id, `${i.name} · ${(tankById(i.tank) || {}).name || ''}`]), (items.find(i => i.type === DL_ITEM_TYPE[p.kind] && i.tank === S.config.active) || {}).id || '')}</select>`, 'dl-item') : ''}
+    </div>
+    ${p.kind === 'tester' || (match && match.kind === 'tester') ? `<fieldset class="dl-map"><legend>Save readings as water tests</legend>${p.metrics.map(mapRow).join('')}<label class="check"><input type="checkbox" name="astest" checked> <span>Also add these as water tests</span></label></fieldset>` : ''}
+    ${rows}
+    <p class="small muted">Change any number before you save, or tick Skip for a day that’s wrong. Days already saved for this device are replaced by these.</p>
+    <div class="form-actions">${DL.pend.length ? `<button class="btn" type="button" data-action="dl-skipfile">Skip this file</button>` : `<button class="btn" type="button" data-action="close-sheet">Cancel</button>`}<button class="btn primary" type="submit">Save ${keys.length} day${keys.length > 1 ? 's' : ''}</button></div>
+  </form>`);
+}
+const dlFileKey = f => String(f || '').replace(/_?log.*$/i, '').replace(/[^a-z0-9]+/gi, '').toLowerCase().slice(0, 40);
+function dlSubmit(f){
+  const p = DL.rev; if (!p) return; const v = formVals(f); let dev = v.dev ? dlDev(v.dev) : null;
+  if (!dev) { const kind = DL_KINDS[v.kind] ? v.kind : 'other'; dev = {id:uid(), name:(v.name || '').trim() || dlGuessName(p), brand:v.brand || 'other', kind, tank:v.tank || S.config.active, item:v.item || '', file:dlFileKey(p.file), metrics:[], uploads:[], set:{}, created:nowStr()}; dlDevs().push(dev); }
+  // metrics: keep the device's, add new ones, take units the file knows; the kind's main measure first
+  const ord = (DL_KINDS[dev.kind] || DL_KINDS.other).m.map(x => x[0]); const pm = p.metrics.slice().sort((a, b) => (ord.indexOf(a.k) + 1 || 99) - (ord.indexOf(b.k) + 1 || 99));
+  pm.forEach((m, i) => { const ex = dev.metrics.find(x => x.k === m.k); if (ex) { if (!ex.u && m.u) ex.u = m.u; } else dev.metrics.push({k:m.k, l:m.l, u:m.u, agg:m.agg, c:DL_COLORS[(dev.metrics.length) % DL_COLORS.length]}); });
+  const D = dlData(dev.id); const up = {id:uid(), at:nowStr(), name:p.file || p.fmt, how:p.photo ? 'photo' : 'file', days:0, from:'', to:''};
+  const kept = Object.keys(p.days).filter(k => !f.elements['x_' + k] || !f.elements['x_' + k].checked).sort();
+  kept.forEach(k => { const d = p.days[k]; const vv = {}; p.metrics.forEach(m => { const el = f.elements[`v_${k}_${m.k}`]; const x = el ? dlNum(el.value) : d.v[m.k]; if (x != null) vv[m.k] = x; });
+    if (!Object.keys(vv).length) return; const edited = p.metrics.some(m => d.v[m.k] !== vv[m.k]);
+    const old = D.days[k] || {}; D.days[k] = {v:{...(old.v || {}), ...vv}, mn:{...(old.mn || {}), ...(edited ? {} : d.mn || {})}, mx:{...(old.mx || {}), ...(edited ? {} : d.mx || {})}, n:d.n || old.n || 0, z:d.z || 0, src:up.id, ...(edited ? {e:1} : {}), ...(d.part ? {part:1} : {})}; up.days++; });
+  Object.entries(p.hours).forEach(([hk, h]) => { if (kept.includes(hk.slice(0, 10))) D.hours[hk] = h; });
+  dlPrune(D);
+  if (up.days) { up.from = kept[0]; up.to = kept[kept.length - 1]; dev.uploads = [up].concat(dev.uploads || []).slice(0, 60); }
+  // Hanna and other checkers: readings into water tests too
+  let tests = 0; if (dev.kind === 'tester' && v.astest) { const map = Object.fromEntries(p.metrics.map(m => [m.k, v['map_' + m.k] || ''])); kept.forEach(k => { const vals = {}; for (const [mk, pk] of Object.entries(map)) { if (!pk) continue; const el = f.elements[`v_${k}_${mk}`]; const x = el ? dlNum(el.value) : p.days[k].v[mk]; if (x != null) vals[pk] = x; } if (!Object.keys(vals).length) return;
+      const at = k + 'T12:00'; const dup = entriesFor(dev.tank, null, null, 'test').some(e => e.at.slice(0, 10) === k && Object.entries(vals).every(([pk, x]) => e.values && +e.values[pk] === x)); if (dup) return; addEntry({t:'test', at, tank:dev.tank, values:vals, note:`From ${dev.name} log`, src:dlBrand(dev.brand).n}); tests++; }); }
+  saveConfig(); dlSave(dev.id); closeSheet(); DL.rev = null; DL.dev = dev.id; DL.at = ''; 
+  toast(`${up.days} day${up.days === 1 ? '' : 's'} saved to ${dev.name}${tests ? ` · ${tests} water test${tests > 1 ? 's' : ''} added` : ''}`);
+  if (ROUTE !== 'devlogs') location.hash = '#devlogs'; else render();
+  if (DL.pend.length) setTimeout(dlNext, 350);
+}
+function dlPrune(D){ const ks = Object.keys(D.hours).sort(); if (ks.length > 24 * 75) ks.slice(0, ks.length - 24 * 75).forEach(k => delete D.hours[k]); const ds = Object.keys(D.days).sort(); if (ds.length > 1100) ds.slice(0, ds.length - 1100).forEach(k => delete D.days[k]); }
+/* ---- what the numbers say ---- */
+const dlMed = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : null; };
+function dlRange(D, n, end){ end = end || dlDate(Object.keys(D.days).sort().pop() || todayStr()); const out = []; for (let i = n - 1; i >= 0; i--) { const d = addDays(startOfDay(end), -i); const k = dlDk(d); out.push({k, d, x:D.days[k] || null}); } return out; }
+function dlInsights(dev){
+  const D = dlData(dev.id); const ks = Object.keys(D.days).sort(); if (!ks.length) return [];
+  const last = ks[ks.length - 1]; const lastD = dlDate(last); const today = startOfDay(new Date()); const stale = Math.round((today - lastD) / DAY); const out = [];
+  if (stale > 2) out.push({t:'Log is out of date', big:`${stale} days old`, sub:`The newest day saved is ${fmtDate(lastD)}. Upload a newer log to keep the estimates right.`, cls:'warn'});
+  const M = k => dev.metrics.find(m => m.k === k);
+  if (dev.kind === 'mat' && M('used')) { const m = M('used'); const toIn = x => m.u === 'cm' ? x / 2.54 : x;
+    const last30 = dlRange(D, 30).filter(r => r.x && r.x.v.used != null && !r.x.part); const avg = last30.length ? last30.reduce((a, r) => a + toIn(r.x.v.used), 0) / last30.length : null; const med = dlMed(last30.map(r => toIn(r.x.v.used)));
+    const big = last30.filter(r => med != null && toIn(r.x.v.used) > Math.max(med * 5, med + 2)); const top = big.slice().sort((a, b) => b.x.v.used - a.x.v.used)[0];
+    const s = dev.set || {}; const L = s.roll === 'custom' ? num(s.rollIn) : s.roll && DL_ROLLS[s.roll] ? DL_ROLLS[s.roll][1] : null;
+    if (!L) out.push({t:'When to change the roll', big:'Set your roll size', sub:'Pick your ReefMat model below (or type the roll length) and say when the roll was new, and the app works out when it runs out.', cls:'', act:'dl-set'});
+    else { const at = s.rollAt || ks[0]; const pct = s.rollPct != null && s.rollPct !== '' ? +s.rollPct : 100; const used = ks.filter(k => k > at).reduce((a, k) => a + toIn(D.days[k].v.used || 0), 0); const left = Math.max(0, L * pct / 100 - used);
+      const days = avg ? left / avg : null; const when = days != null ? addDays(today, Math.round(days)) : null;
+      out.push({t:'Fleece roll', big:days == null ? `${Math.round(left / 12)} ft left` : left <= 0 ? 'Change the roll now' : `Change about ${fmtDate(when)}`, sub:`About ${Math.round(left / 12)} ft (${Math.round(left / L * 100)}%) left of the ${Math.round(L / 12)} ft roll${days != null && left > 0 ? `, about ${Math.round(days)} days at your recent rate` : ''}. Counted from ${s.rollAt ? `${pct}% on ${fmtDate(dlDate(at))}` : `${fmtDate(dlDate(at))}, the first day in your log (set the real date below)`}.`, cls:days != null && days < 7 ? 'bad' : days != null && days < 14 ? 'warn' : 'ok'}); }
+    if (avg != null) out.push({t:'Fleece use', big:`${dlFmt(avg, 'in')} a day`, sub:`Average over the last ${last30.length} days. A normal day uses ${dlFmt(med, 'in')}${big.length ? `; ${big.length} day${big.length > 1 ? 's' : ''} used a lot more (most: ${dlFmt(toIn(top.x.v.used), 'in')} on ${fmtDate(top.d)}). Big jumps mean the fleece clogged fast: heavy feeding, a dirty overflow or a lot of detritus` : ', with no big jumps'}.`, cls:big.length > 3 ? 'warn' : 'ok'}); }
+  if (dev.kind === 'ato' && M('used')) { const m = M('used'); const u = m.u || 'gal';
+    const all30 = dlRange(D, 30).filter(r => r.x && !r.x.part); const streaks = []; let cur = null;
+    all30.forEach(r => { if (!(r.x.v.used > 0)) { if (!cur) cur = {a:r.d, b:r.d, n:0}; cur.b = r.d; cur.n++; } else { if (cur && cur.n >= 3) streaks.push(cur); cur = null; } }); const openRun = cur; if (cur && cur.n >= 2) streaks.push(cur);
+    const inStreak = d => streaks.some(x => d >= x.a && d <= x.b); const r14 = all30.filter(r => !inStreak(r.d)).slice(-14); const vals = r14.map(r => r.x.v.used || 0);
+    const avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null; const med = dlMed(vals.filter(x => x > 0));
+    const tk = tankById(dev.tank); const gal = tk ? num(tankGal(tk)) : null; const perDayGal = avg != null ? (u === 'L' ? avg / 3.785 : avg) : null;
+    if (avg != null) out.push({t:'Evaporation', big:`${dlFmt(avg, u)} a day`, sub:`Average top-off over ${r14.length} full days when the ATO was working${gal && perDayGal ? `, about ${fmtNum(perDayGal / gal * 100, 2)}% of ${tk.name}’s water each day` : ''}.${M('fills') ? ` About ${fmtNum(r14.reduce((a, r) => a + (r.x.v.fills || 0), 0) / Math.max(1, r14.length), 1)} fills a day.` : ''}`, cls:'ok'});
+    if (openRun && openRun.n >= 2) out.push({t:'No top-off', big:`${openRun.n} days`, sub:`The ATO hasn’t added water since ${fmtDate(addDays(openRun.a, -1))}. Check that the reservoir has water and the ATO isn’t paused or in an alarm; without top-off, salinity climbs as water evaporates.`, cls:openRun.n >= 4 ? 'bad' : 'warn'});
+    streaks.filter(x => x !== openRun).slice(-2).forEach(x => out.push({t:'ATO was idle', big:`${x.n} days`, sub:`No top-off from ${fmtDate(x.a)} to ${fmtDate(x.b)}. Water still evaporated, so salinity rose in that time unless you topped off by hand. An empty reservoir, a paused ATO or a stuck sensor are the usual causes.`, cls:'warn'}));
+    const spikes = r14.filter(r => med && r.x.v.used > Math.max(med * 3, med + (u === 'L' ? 1.5 : 0.4)));
+    if (spikes.length) out.push({t:'Unusual days', big:`${spikes.length} high`, sub:`${spikes.map(r => `${fmtDate(r.d)} ${dlFmt(r.x.v.used, u)}${streaks.some(x => r.d > x.b && (r.d - x.b) / DAY <= 3) ? ' (catching up after the idle days)' : ''}`).join(', ')}. A big top-off follows a water change or a day the ATO was off; if it keeps happening, look for a leak, a siphon or the return chamber running low.`, cls:'warn'});
+    const s = dev.set || {}; if (num(s.res) && avg) { const at = s.resAt || ks[0]; const used = ks.filter(k => k >= at).reduce((a, k) => a + (D.days[k].v.used || 0), 0); const left = Math.max(0, num(s.res) - used); const days = left / avg;
+      out.push({t:'Top-off reservoir', big:left <= 0 ? 'Refill now' : `Refill about ${fmtDate(addDays(today, Math.floor(days)))}`, sub:`About ${dlFmt(left, u)} left of ${dlFmt(num(s.res), u)} filled on ${fmtDate(dlDate(at))}.`, cls:days < 2 ? 'bad' : days < 4 ? 'warn' : 'ok'}); }
+    else out.push({t:'Top-off reservoir', big:'Set its size', sub:'Enter the reservoir size and when you last filled it (below) to see when it will need refilling.', cls:'', act:'dl-set'}); }
+  const avgM = dev.metrics.filter(m => m.agg !== 'sum');
+  if (['skimmer', 'pump', 'light'].includes(dev.kind) && avgM.length) { const m = avgM[0]; const k = m.k;
+    const r7 = dlRange(D, 7).filter(r => r.x && r.x.v[k] != null); const avg7 = r7.length ? r7.reduce((a, r) => a + r.x.v[k], 0) / r7.length : null;
+    const per = Math.max(24, ...ks.slice(-14).map(x => D.days[x].n || 0)); const mins = 1440 / per;
+    const stops = ks.slice(-30).filter(x => D.days[x].z > 0 || D.days[x].mn[k] === 0);
+    const nn = r7.reduce((a, r) => a + (r.x.n || 0), 0); const up7 = nn ? r7.reduce((a, r) => a + Math.max(0, (r.x.n || 0) - (r.x.z || 0)), 0) / nn : null;
+    if (avg7 != null) out.push({t:dev.kind === 'skimmer' ? 'Skimmer pump' : m.l, big:`${dlFmt(avg7, m.u)} average`, sub:`Last 7 days${up7 != null ? `; running ${Math.min(100, Math.round(up7 * 100))}% of the time` : ''}. Latest day: ${dlFmt(D.days[last].v[k], m.u)}${D.days[last].mn[k] != null && D.days[last].mx[k] != null && D.days[last].mn[k] !== D.days[last].mx[k] ? ` (${dlFmt(D.days[last].mn[k], m.u)} to ${dlFmt(D.days[last].mx[k], m.u)})` : ''}.`, cls:up7 != null && up7 < 0.9 ? 'warn' : 'ok'});
+    // set point: the steady value it sits at, and when that changed
+    const steady = ks.slice(-30).map(x => ({x, d:D.days[x]})).filter(o => o.d.mn[k] != null && o.d.mn[k] === o.d.mx[k] && o.d.mn[k] > 0);
+    const chg = []; for (let i = 1; i < steady.length; i++) if (steady[i].d.mn[k] !== steady[i - 1].d.mn[k]) chg.push(steady[i]);
+    const lastSteady = steady[steady.length - 1]; const moving = ks.slice(-14).filter(x => { const d = D.days[x]; return d.mn[k] != null && d.mx[k] - Math.max(d.mn[k], 1) >= 10 && !(d.z > 0); });
+    if (lastSteady || moving.length) out.push({t:'Speed setting', big:lastSteady ? `Steady at ${dlFmt(lastSteady.d.mn[k], m.u)}` : 'Changing on its own', sub:`${chg.length ? (() => { const c = chg[chg.length - 1]; const pv = steady[steady.indexOf(c) - 1]; const nv = c.d.mn[k]; const hs = Object.keys(D.hours).filter(h => h.slice(0, 10) > pv.x && h.slice(0, 10) <= c.x).sort(); const at = hs.findIndex((h, i) => hs.slice(i, i + 4).length === 4 && hs.slice(i, i + 4).every(x => D.hours[x].v[k] === nv && (!D.hours[x].mn || D.hours[x].mn[k] == null || D.hours[x].mn[k] === nv))); return `Changed from ${dlFmt(pv.d.mn[k], m.u)} to ${dlFmt(nv, m.u)} ${at >= 0 ? `on ${fmtDate(dlDate(hs[at].slice(0, 10)))} around ${+hs[at].slice(11)}:00` : `by ${fmtDate(dlDate(c.x))}`}. `; })() : ''}${moving.length ? `On ${moving.length} of the last 14 days the speed moved by 10% or more within the day (${moving.slice(-3).map(x => fmtDate(dlDate(x))).join(', ')}), which is the ${dev.kind === 'skimmer' ? 'skimmer adjusting to the foam or water level, or a schedule or feed mode' : 'schedule, a feed mode or someone changing it'}.` : 'No swings within a day recently.'}`, cls:'ok'});
+    if (dev.kind === 'skimmer') { if (stops.length) { const gaps = []; for (let i = 1; i < stops.length; i++) gaps.push((dlDate(stops[i]) - dlDate(stops[i - 1])) / DAY); const g = dlMed(gaps); const lastStop = stops[stops.length - 1]; const z = D.days[lastStop].z;
+        out.push({t:'Stops', big:`${stops.length} in 30 days`, sub:`Last stop ${fmtDate(dlDate(lastStop))}${z ? ` for about ${Math.round(z * mins)} min` : ''}. A skimmer stops when the cup is full, for cleaning, during feed mode or when the water level drops${g ? `; your stops come about every ${Math.round(g)} days, so the next is likely around ${fmtDate(addDays(dlDate(lastStop), Math.round(g)))}. Empty the cup before then` : ''}.`, cls:'ok'}); }
+      else out.push({t:'Stops', big:'None in 30 days', sub:'The skimmer didn’t stop in the logged days. Check the cup anyway: a full cup that isn’t detected can overflow.', cls:'ok'}); }
+    const off = []; for (let i = 1; i < ks.length; i++) { const gap = Math.round((dlDate(ks[i]) - dlDate(ks[i - 1])) / DAY); if (gap > 1) off.push([ks[i - 1], gap - 1]); }
+    const recentOff = off.filter(([k]) => (today - dlDate(k)) / DAY < 31); if (recentOff.length) out.push({t:'Missing days', big:`${recentOff.reduce((a, o) => a + o[1], 0)} days`, sub:`No data for ${recentOff.map(([k, g]) => `${g} day${g > 1 ? 's' : ''} after ${fmtDate(dlDate(k))}`).join(', ')}. The device was offline, unplugged or not connected to Wi-Fi.`, cls:'warn'}); }
+  if (!out.length || ['heater', 'probe', 'doser', 'tester', 'other'].includes(dev.kind)) dev.metrics.slice(0, 4).forEach(m => { const r = dlRange(D, 7).filter(x => x.x && x.x.v[m.k] != null); if (!r.length) return; const vals = r.map(x => x.x.v[m.k]); const a = vals.reduce((x, y) => x + y, 0) / vals.length;
+    out.push({t:m.l, big:m.agg === 'sum' ? `${dlFmt(a, m.u)} a day` : dlFmt(vals[vals.length - 1], m.u), sub:m.agg === 'sum' ? `Average over the last ${vals.length} logged days; ${dlFmt(vals.reduce((x, y) => x + y, 0), m.u)} in all.` : `Latest logged day. 7-day average ${dlFmt(a, m.u)}, low ${dlFmt(Math.min(...vals), m.u)}, high ${dlFmt(Math.max(...vals), m.u)}.`, cls:'ok'}); });
+  return out;
+}
+/* ---- graphs ---- */
+function dlPeriod(dev){ const D = dlData(dev.id); const ks = Object.keys(D.days).sort(); const anchor = DL.at ? dlDate(DL.at) : ks.length ? dlDate(ks[ks.length - 1]) : startOfDay(new Date());
+  if (DL.per === 'day') return {kind:'hour', from:anchor, n:24, label:fmtDateY(anchor), anchor};
+  if (DL.per === 'year') { const s = new Date(anchor.getFullYear(), anchor.getMonth() - 11, 1); return {kind:'month', from:s, n:12, label:`${s.toLocaleString(undefined, {month:'short', year:'numeric'})} to ${anchor.toLocaleString(undefined, {month:'short', year:'numeric'})}`, anchor}; }
+  const n = DL.per === 'month' ? 30 : 7; const s = addDays(startOfDay(anchor), -(n - 1)); return {kind:'day', from:s, n, label:`${fmtDate(s)} to ${fmtDateY(anchor)}`, anchor}; }
+function dlPoints(dev, m, P){ const D = dlData(dev.id); const pts = [];
+  if (P.kind === 'hour') { const base = dlDk(P.from); for (let h = 0; h < 24; h++) { const x = D.hours[base + 'T' + pad(h)]; const v = x && x.v[m.k] != null ? x.v[m.k] : m.agg === 'sum' && D.days[base] ? 0 : null; pts.push({lab:`${pad(h)}:00`, tick:h % 6 === 0 ? `${h}h` : '', full:`${fmtDate(P.from)} ${pad(h)}:00`, v, mn:x && x.mn ? x.mn[m.k] : null, mx:null}); } return pts; }
+  if (P.kind === 'month') { for (let i = 0; i < 12; i++) { const s = new Date(P.from.getFullYear(), P.from.getMonth() + i, 1); const e = new Date(s.getFullYear(), s.getMonth() + 1, 1); const ds = Object.entries(D.days).filter(([k]) => { const d = dlDate(k); return d >= s && d < e; }).map(([, d]) => d).filter(d => d.v[m.k] != null);
+      const v = ds.length ? (m.agg === 'sum' ? ds.reduce((a, d) => a + d.v[m.k], 0) : ds.reduce((a, d) => a + d.v[m.k], 0) / ds.length) : null; const mns = ds.map(d => d.mn[m.k]).filter(x => x != null), mxs = ds.map(d => d.mx[m.k]).filter(x => x != null);
+      pts.push({lab:s.toLocaleString(undefined, {month:'short'}), tick:s.toLocaleString(undefined, {month:'narrow'}), full:s.toLocaleString(undefined, {month:'long', year:'numeric'}) + (m.agg === 'sum' && ds.length ? ` (${ds.length} days)` : ''), v, mn:mns.length ? Math.min(...mns) : null, mx:mxs.length ? Math.max(...mxs) : null}); } return pts; }
+  for (let i = 0; i < P.n; i++) { const d = addDays(P.from, i); const k = dlDk(d); const x = D.days[k]; pts.push({lab:fmtDate(d), tick:P.n <= 7 ? d.toLocaleString(undefined, {weekday:'narrow'}) : (i % 7 === 0 ? `${d.getMonth() + 1}/${d.getDate()}` : ''), full:fmtDateY(d), v:x && x.v[m.k] != null ? x.v[m.k] : null, mn:x ? x.mn[m.k] : null, mx:x ? x.mx[m.k] : null, ed:x && x.e}); } return pts; }
+function dlChart(id, m, pts){
+  const W = 320, H = 150, L = 40, R = 10, T = 12, B = 24, iw = W - L - R, ih = H - T - B; const col = `var(--c-${m.c || 'alk'})`;
+  const vals = pts.flatMap(p => [p.v, p.mn, p.mx]).filter(v => v != null); const has = pts.some(p => p.v != null);
+  let lo = m.agg === 'sum' || m.u === '%' ? 0 : Math.min(...vals), hi = Math.max(...vals, m.u === '%' ? 100 : 0); if (!vals.length) { lo = 0; hi = 1; } if (m.agg !== 'sum' && m.u !== '%' && vals.length) { const sp = (hi - lo) || Math.abs(hi) * 0.1 || 1; lo -= sp * 0.15; hi += sp * 0.15; }
+  const {ticks, step} = niceTicks(lo, hi > lo ? hi : lo + 1, 4); const y0 = ticks[0], y1 = ticks[ticks.length - 1]; const td = tickDec(step);
+  const n = pts.length, bw = iw / n; const X = i => L + bw * (i + 0.5), Y = v => T + (1 - (v - y0) / (y1 - y0)) * ih;
+  let s = `<svg viewBox="0 0 ${W} ${H}" class="chart" data-chart="${id}" role="img" aria-label="${esc(m.l)}${m.u ? ' in ' + esc(m.u) : ''} for the selected period">`;
+  for (const v of ticks) s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--line);stroke-width:1"/><text x="${L - 6}" y="${Y(v) + 3.5}" text-anchor="end">${v.toFixed(td)}</text>`;
+  pts.forEach((p, i) => { if (p.tick) s += `<text x="${X(i).toFixed(1)}" y="${H - 6}" text-anchor="middle">${esc(p.tick)}</text>`; });
+  const P = [];
+  if (m.agg === 'sum') { const w = Math.max(2, bw * 0.66); pts.forEach((p, i) => { if (p.v == null) return; const y = Y(Math.max(y0, p.v)); s += `<rect x="${(X(i) - w / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(p.v > 0 ? 1.5 : 0, Y(y0) - y).toFixed(1)}" rx="1.5" style="fill:${col}${p.ed ? ';opacity:.6' : ''}"/>`; P.push({x:X(i), y, text:`${p.full} · ${dlFmt(p.v, m.u)}`}); }); }
+  else { const band = pts.map((p, i) => p.mn != null && p.mx != null && p.mx > p.mn ? {i, a:Y(p.mx), b:Y(p.mn)} : null).filter(Boolean);
+    if (band.length) s += band.map(b => `<rect x="${(X(b.i) - Math.max(1.5, bw * 0.3)).toFixed(1)}" y="${b.a.toFixed(1)}" width="${Math.max(3, bw * 0.6).toFixed(1)}" height="${(b.b - b.a).toFixed(1)}" rx="1.5" style="fill:${col};opacity:.18"/>`).join('');
+    let seg = ''; pts.forEach((p, i) => { if (p.v == null) return; const q = {x:X(i), y:Y(p.v)}; seg += `${seg && pts[i - 1] && pts[i - 1].v != null ? 'L' : 'M'}${q.x.toFixed(1)} ${q.y.toFixed(1)} `; P.push({...q, text:`${p.full} · ${dlFmt(p.v, m.u)}${p.mn != null && p.mx != null && p.mx !== p.mn ? ` (${dlFmt(p.mn, m.u)}–${dlFmt(p.mx, m.u)})` : ''}`}); });
+    if (seg) s += `<path d="${seg}" style="fill:none;stroke:${col};stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round"/>`;
+    P.forEach((q, i) => { s += `<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${i === P.length - 1 ? 3.8 : 2.4}" style="fill:${i === P.length - 1 ? col : 'var(--surface)'};stroke:${col};stroke-width:1.6"/>`; }); }
+  if (!has) s += `<text x="${L + iw / 2}" y="${T + ih / 2 + 4}" text-anchor="middle">No data in this period</text>`;
+  s += `<g class="cursor" style="display:none"><line y1="${T}" y2="${T + ih}" style="stroke:var(--ink);stroke-width:1;opacity:.45"/><circle r="5" style="fill:none;stroke:var(--ink);stroke-width:2"/></g>`;
+  CHARTS[id] = {type:'dev', W, P}; return s + '</svg>';
+}
+/* ---- pages ---- */
+function dlHeadline(dev){ const ins = dlInsights(dev).filter(x => x.t !== 'Log is out of date'); const D = dlData(dev.id); const ks = Object.keys(D.days).sort(); return {ins:ins[0] || null, last:ks[ks.length - 1] || ''}; }
+function dlCard(dev){ const {ins, last} = dlHeadline(dev); const tk = tankById(dev.tank); const it = dev.item ? itemById(dev.item) : null;
+  return `<article class="card dl-card"><button class="dl-open" type="button" data-action="dl-open" data-id="${esc(dev.id)}"><span class="dl-k">${esc(DL_KINDS[dev.kind] ? DL_KINDS[dev.kind].n : 'Device')}${tk && S.config.tanks.length > 1 ? ` · ${esc(tk.name)}` : ''}</span><b>${esc(dev.name)}</b>
+    ${ins ? `<span class="dl-big ${ins.cls || ''}">${esc(ins.big)}</span><span class="small muted">${esc(ins.t)}</span>` : `<span class="small muted">No data yet</span>`}
+    <span class="small muted">${last ? `Logged to ${esc(fmtDate(dlDate(last)))}` : 'Upload a log to start'}${it ? ` · ${esc(it.name)}` : ''}</span></button>
+    <div class="row"><label class="btn small primary dl-up">Upload log<input type="file" accept=".csv,.txt,text/csv,image/*" multiple hidden data-dl="${esc(dev.id)}"></label><button class="btn small" type="button" data-action="dl-open" data-id="${esc(dev.id)}">Graphs</button></div></article>`; }
+function viewDevlogs(){
+  const dev = DL.dev ? dlDev(DL.dev) : null; if (dev) return dlDevView(dev);
+  const devs = dlDevs(); const groups = DL_BRANDS.map(b => ({b, list:devs.filter(d => d.brand === b.k)}));
+  return `${pageHead('Equipment logs', 'Upload the logs your gear keeps, as a file, a screenshot or a photo. See how each device runs by day, week, month and year, and when the roll, the reservoir or the skimmer cup need you.')}
+  <section class="section"><div class="card dl-intro"><div><b>Upload logs</b><span class="small muted">Red Sea ReefBeat CSV exports are read exactly. Screenshots and photos from any app are read by AI (needs an AI key), and you check every number before it’s saved.</span></div>
+    <div class="row"><label class="btn primary">Upload files or pictures<input type="file" id="dlFile" accept=".csv,.txt,text/csv,image/*" multiple hidden></label><button class="btn" type="button" data-action="dl-new">Add a device</button></div></div></section>
+  ${groups.map(({b, list}) => `<section class="section"><div class="sec-head"><h2>${esc(b.n)}</h2><button class="btn small" type="button" data-action="dl-new" data-b="${b.k}">Add</button></div>
+    ${list.length ? `<div class="dl-grid">${list.map(dlCard).join('')}</div>` : `<p class="small muted dl-tip">${esc(b.tip)}</p>`}</section>`).join('')}`;
+}
+function dlDevView(dev){
+  const D = dlData(dev.id); const ks = Object.keys(D.days).sort(); const P = dlPeriod(dev); const ins = dlInsights(dev); const tk = tankById(dev.tank); const it = dev.item ? itemById(dev.item) : null;
+  const pers = [['day', 'Day'], ['week', 'Week'], ['month', 'Month'], ['year', 'Year']].map(([k, l]) => `<button type="button" data-action="dl-per" data-v="${k}" aria-pressed="${DL.per === k}">${l}</button>`).join('');
+  const charts = dev.metrics.map((m, i) => { const pts = dlPoints(dev, m, P); const vs = pts.map(p => p.v).filter(v => v != null); const tot = vs.reduce((a, b) => a + b, 0);
+    return `<article class="card chart-card dl-chart" style="--pc:var(--c-${m.c || 'alk'})"><header class="cc-head"><div><h3>${esc(m.l)}</h3><span class="muted small">${m.agg === 'sum' ? `${P.kind === 'hour' ? 'Per hour' : P.kind === 'month' ? 'Per month' : 'Per day'}${m.u ? ', ' + esc(m.u) : ''}` : `${P.kind === 'hour' ? 'Hourly average' : P.kind === 'month' ? 'Monthly average' : 'Daily average'}, with the low-to-high range`}</span></div>
+      <div class="cc-last">${vs.length ? `<span class="num">${esc(dlFmt(m.agg === 'sum' ? tot : tot / vs.length, m.u))}</span><span class="unit">${m.agg === 'sum' ? 'total' : 'avg'}</span>` : ''}</div></header>
+      ${dlChart(`dl-${dev.id}-${m.k}`, m, pts)}
+      <div class="cc-foot"><span id="ro-dl-${dev.id}-${m.k}" class="readout">${vs.length ? 'Tap the graph for values' : ''}</span><button class="btn small ghost" type="button" data-action="dl-metric" data-id="${esc(dev.id)}" data-k="${esc(m.k)}">Edit</button></div></article>`; }).join('');
+  const tableKeys = P.kind === 'hour' ? Object.keys(D.hours).filter(k => k.startsWith(dlDk(P.from))).sort().reverse() : ks.filter(k => { const d = dlDate(k); return d >= P.from && (P.kind === 'month' ? d <= P.anchor : d <= addDays(P.from, P.n - 1)); }).reverse();
+  const table = tableKeys.length ? `<div class="dl-tablewrap"><table class="tbl dl-tbl"><thead><tr><th scope="col">${P.kind === 'hour' ? 'Hour' : 'Day'}</th>${dev.metrics.map(m => `<th scope="col">${esc(m.l)}${m.u ? `<small>${esc(m.u)}</small>` : ''}</th>`).join('')}</tr></thead><tbody>${tableKeys.map(k => { const x = P.kind === 'hour' ? D.hours[k] : D.days[k]; return `<tr><th scope="row">${P.kind === 'hour' ? `${k.slice(11)}:00` : `<button class="tbl-edit" type="button" data-action="dl-day" data-id="${esc(dev.id)}" data-d="${k}">${esc(fmtDate(dlDate(k)))}${ICON_EDIT}</button>`}</th>${dev.metrics.map(m => `<td>${x.v[m.k] != null ? esc(dlFmt(x.v[m.k], '')) : '–'}${x.e && P.kind !== 'hour' ? '' : ''}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div>` : `<p class="small muted">No ${P.kind === 'hour' ? 'hour-by-hour data for this day. It’s kept for the last 75 days of each upload' : 'days logged in this period'}.</p>`;
+  const set = dev.set || {};
+  const settings = dev.kind === 'mat' ? `<form class="form card dl-set" data-form="dl-set" data-id="${esc(dev.id)}" id="dlSet"><h3>Roll</h3><div class="grid2">${field('ReefMat model', `<select name="roll" id="dl-roll">${opts([['', 'Choose'], ...Object.entries(DL_ROLLS).map(([k, v]) => [k, `${v[0]} (${Math.round(v[1] / 12)} ft roll)`]), ['custom', 'Another length']], set.roll || '')}</select>`, 'dl-roll')}${field('Roll length (inches)', `<input name="rollIn" id="dl-rollin" type="number" step="any" inputmode="decimal" value="${esc(set.rollIn || '')}" placeholder="Only for another length">`, 'dl-rollin')}</div>
+      <div class="grid2">${field('Roll level on', `<input name="rollAt" id="dl-rollat" type="date" value="${esc(set.rollAt || '')}">`, 'dl-rollat', 'The day you put a new roll in, or the day ReefBeat showed the % on the right')}${field('Percent left that day', `<input name="rollPct" id="dl-rollpct" type="number" min="0" max="100" step="any" inputmode="decimal" value="${esc(set.rollPct != null ? set.rollPct : '')}" placeholder="100 for a new roll">`, 'dl-rollpct')}</div><div class="form-actions"><button class="btn primary small" type="submit">Save roll</button></div></form>`
+    : dev.kind === 'ato' ? `<form class="form card dl-set" data-form="dl-set" data-id="${esc(dev.id)}" id="dlSet"><h3>Reservoir</h3><div class="grid2">${field(`Reservoir size (${esc((dev.metrics.find(m => m.k === 'used') || {}).u || 'gal')})`, `<input name="res" id="dl-res" type="number" step="any" inputmode="decimal" value="${esc(set.res || '')}">`, 'dl-res')}${field('Last filled', `<input name="resAt" id="dl-resat" type="date" value="${esc(set.resAt || '')}">`, 'dl-resat')}</div><div class="form-actions"><button class="btn small" type="button" data-action="dl-filled" data-id="${esc(dev.id)}">I filled it today</button><button class="btn primary small" type="submit">Save reservoir</button></div></form>` : '';
+  return `<div class="page-title"><button class="back" type="button" data-action="dl-back">← Equipment logs</button><h1>${esc(dev.name)}</h1><p class="muted">${esc(dlBrand(dev.brand).n)} · ${esc(DL_KINDS[dev.kind] ? DL_KINDS[dev.kind].n : 'Device')}${tk ? ` · ${esc(tk.name)}` : ''}${it ? ` · ${esc(it.name)}` : ''}</p></div>
+  <section class="section"><div class="row dl-acts"><label class="btn primary small">Upload log<input type="file" accept=".csv,.txt,text/csv,image/*" multiple hidden data-dl="${esc(dev.id)}"></label><button class="btn small" type="button" data-action="dl-day" data-id="${esc(dev.id)}" data-d="">Add a day</button><button class="btn small" type="button" data-action="dl-edit" data-id="${esc(dev.id)}">Edit device</button>${it ? `<button class="btn small" type="button" data-action="open-item" data-id="${esc(it.id)}">Equipment</button>` : ''}</div></section>
+  ${ins.length ? `<section class="section"><div class="dl-ins">${ins.map(x => `<div class="card dl-i ${x.cls || ''}"><span class="small muted">${esc(x.t)}</span><b>${esc(x.big)}</b><span class="small">${esc(x.sub)}</span>${x.act ? `<a class="small" href="#dlSet" data-action="dl-goset">Set it</a>` : ''}</div>`).join('')}</div><p class="small muted">Estimates come from your logs and can be off when the device was offline or a log is missing days.</p></section>` : `<section class="section"><div class="empty"><span>No data yet. Upload a log file, a screenshot or a photo, or add a day by hand.</span></div></section>`}
+  ${ks.length ? `<section class="section"><div class="seg" role="group" aria-label="Period">${pers}</div><div class="dl-nav"><button class="icon-btn" type="button" data-action="dl-move" data-d="-1" aria-label="Earlier">‹</button><span>${esc(P.label)}</span><button class="icon-btn" type="button" data-action="dl-move" data-d="1" aria-label="Later">›</button></div><div class="charts dl-charts">${charts}</div></section>
+  <section class="section"><div class="sec-head"><h2>${P.kind === 'hour' ? 'Hours' : 'Days'} in this period</h2></div>${table}</section>` : ''}
+  ${settings ? `<section class="section">${settings}</section>` : ''}
+  <section class="section"><div class="sec-head"><h2>Uploads</h2></div>${(dev.uploads || []).length ? `<div class="place-list">${dev.uploads.map(u => `<div class="place-row dl-uprow"><span><b>${esc(u.name)}</b><small class="muted">${esc(fmtDate(parseLocal(u.at)))} · ${u.how === 'photo' ? 'picture' : u.how === 'manual' ? 'typed in' : 'file'} · ${u.days} day${u.days === 1 ? '' : 's'}${u.from ? `, ${esc(fmtDate(dlDate(u.from)))}${u.to !== u.from ? '–' + esc(fmtDate(dlDate(u.to))) : ''}` : ''}</small></span><button class="btn small danger" type="button" data-action="dl-delup" data-id="${esc(dev.id)}" data-u="${esc(u.id)}" aria-label="Delete upload ${esc(u.name)}">Delete</button></div>`).join('')}</div>` : '<p class="small muted">Nothing uploaded yet.</p>'}</section>`;
+}
+/* ---- sheets ---- */
+function dlDevForm(dev, brand){
+  const d = dev || {brand:brand || 'redsea', kind:'skimmer', tank:S.config.active, item:''}; const items = S.config.items.filter(i => i.group === 'equipment' && !i.gone);
+  openSheet(dev ? 'Edit device' : 'Add a device', `<form class="form" data-form="dl-dev"${dev ? ` data-id="${esc(dev.id)}"` : ''}>
+    <div class="grid2">${field('Brand', `<select name="brand" id="dd-brand">${opts(DL_BRANDS.map(b => [b.k, b.n]), d.brand)}</select>`, 'dd-brand')}${field('What it is', `<select name="kind" id="dd-kind">${opts(Object.entries(DL_KINDS).map(([k, v]) => [k, v.n]), d.kind)}</select>`, 'dd-kind')}</div>
+    <div class="grid2">${field('Name', `<input name="name" id="dd-name" value="${esc(d.name || '')}" maxlength="60" required placeholder="Frag tank skimmer">`, 'dd-name')}${field('System', tankSelect(d.tank, 'dd-tank'), 'dd-tank')}</div>
+    ${items.length ? field('Matches this equipment in My Reef', `<select name="item" id="dd-item"><option value="">Not linked</option>${opts(items.map(i => [i.id, `${i.name} · ${(tankById(i.tank) || {}).name || ''}`]), d.item || '')}</select>`, 'dd-item') : ''}
+    ${!dev ? `<p class="small muted">What it measures comes from the first log you upload. For a typed-in log, add a measure below.</p><div class="grid2">${field('Measure (optional)', `<input name="ml" id="dd-ml" placeholder="Pump speed">`, 'dd-ml')}${field('Unit', `<input name="mu" id="dd-mu" placeholder="%" maxlength="8">`, 'dd-mu')}</div>` : ''}
+    <div class="form-actions">${dev ? `<button class="btn danger" type="button" data-action="dl-deldev" data-id="${esc(dev.id)}">Delete device</button>` : ''}<button class="btn primary" type="submit">${dev ? 'Save' : 'Add device'}</button></div></form>`);
+}
+function dlSubmitDev(f){ const v = formVals(f); const id = f.dataset.id; let dev = id ? dlDev(id) : null;
+  if (!dev) { dev = {id:uid(), metrics:[], uploads:[], set:{}, created:nowStr()}; dlDevs().push(dev); const def = (DL_KINDS[v.kind] || DL_KINDS.other).m; if (v.ml) dev.metrics.push({k:dlSlug(v.ml), l:v.ml, u:v.mu || '', agg:/used|dosed|fill|total/i.test(v.ml) ? 'sum' : 'avg', c:DL_COLORS[0]}); else def.forEach((m, i) => dev.metrics.push({k:m[0], l:m[1], u:m[2], agg:m[3], c:DL_COLORS[i % DL_COLORS.length]})); }
+  Object.assign(dev, {name:(v.name || '').trim() || 'Device', brand:v.brand || 'other', kind:DL_KINDS[v.kind] ? v.kind : 'other', tank:v.tank || S.config.active, item:v.item || ''});
+  saveConfig(); closeSheet(); DL.dev = dev.id; if (ROUTE !== 'devlogs') location.hash = '#devlogs'; else render(); toast(id ? 'Device saved' : `${dev.name} added`); }
+function dlDayForm(dev, k){ const D = dlData(dev.id); const x = k ? D.days[k] : null; if (!dev.metrics.length) { toast('Add a measure first: Edit on a graph, or upload a log'); return; }
+  openSheet(k ? `Edit ${fmtDate(dlDate(k))}` : 'Add a day', `<form class="form" data-form="dl-day" data-id="${esc(dev.id)}" data-d="${esc(k || '')}">
+    ${field('Day', `<input type="date" name="day" id="dd-day" value="${esc(k || todayStr())}" max="${todayStr()}" required>`, 'dd-day')}
+    ${dev.metrics.map(m => `<div class="grid2">${field(`${esc(m.l)}${m.u ? ' (' + esc(m.u) + ')' : ''}${m.agg === 'sum' ? ', total for the day' : ', average'}`, `<input type="number" step="any" inputmode="decimal" name="v_${esc(m.k)}" id="dd-v-${esc(m.k)}" value="${x && x.v[m.k] != null ? x.v[m.k] : ''}">`, 'dd-v-' + m.k)}${m.agg === 'sum' ? '<span></span>' : `<div class="grid2">${field('Low', `<input type="number" step="any" inputmode="decimal" name="mn_${esc(m.k)}" id="dd-mn-${esc(m.k)}" value="${x && x.mn[m.k] != null ? x.mn[m.k] : ''}">`, 'dd-mn-' + m.k)}${field('High', `<input type="number" step="any" inputmode="decimal" name="mx_${esc(m.k)}" id="dd-mx-${esc(m.k)}" value="${x && x.mx[m.k] != null ? x.mx[m.k] : ''}">`, 'dd-mx-' + m.k)}</div>`}</div>`).join('')}
+    <div class="form-actions">${k ? `<button class="btn danger" type="button" data-action="dl-delday" data-id="${esc(dev.id)}" data-d="${esc(k)}">Delete day</button>` : ''}<button class="btn primary" type="submit">Save</button></div></form>`); }
+function dlSubmitDay(f){ const dev = dlDev(f.dataset.id); if (!dev) return; const v = formVals(f); const k = v.day; if (!/^\d{4}-\d{2}-\d{2}$/.test(k || '')) return; const D = dlData(dev.id); const old = f.dataset.d;
+  const vv = {}, mn = {}, mx = {}; dev.metrics.forEach(m => { const x = dlNum(v['v_' + m.k]); if (x != null) vv[m.k] = x; const a = dlNum(v['mn_' + m.k]), b = dlNum(v['mx_' + m.k]); if (a != null) mn[m.k] = a; if (b != null) mx[m.k] = b; });
+  if (!Object.keys(vv).length) { toast('Type at least one number'); return; } const prev = D.days[old || k] || {};
+  if (old && old !== k) delete D.days[old];
+  D.days[k] = {v:vv, mn, mx, n:prev.n || 0, z:prev.z || 0, src:prev.src || 'manual', e:1}; if (!old) { const up = (dev.uploads || []).find(u => u.how === 'manual'); if (up) { up.days++; up.at = nowStr(); up.from = up.from && up.from < k ? up.from : k; up.to = up.to && up.to > k ? up.to : k; } else dev.uploads = [{id:'manual', at:nowStr(), name:'Typed in', how:'manual', days:1, from:k, to:k}].concat(dev.uploads || []); D.days[k].src = 'manual'; }
+  saveConfig(); dlSave(dev.id); closeSheet(); render(); toast('Saved'); }
+function dlMetricForm(dev, k){ const m = dev.metrics.find(x => x.k === k); if (!m) return;
+  openSheet('Edit measure', `<form class="form" data-form="dl-metric" data-id="${esc(dev.id)}" data-k="${esc(k)}"><div class="grid2">${field('Name', `<input name="l" id="dm-l" value="${esc(m.l)}" maxlength="40" required>`, 'dm-l')}${field('Unit', `<input name="u" id="dm-u" value="${esc(m.u || '')}" maxlength="8">`, 'dm-u')}</div>
+    <div class="grid2">${field('Each day is', `<select name="agg" id="dm-agg">${opts([['avg', 'An average (speed, temperature, pH)'], ['sum', 'A total (water, fleece, ml dosed)']], m.agg)}</select>`, 'dm-agg')}${field('Color', `<select name="c" id="dm-c">${opts(DL_COLORS.map((c, i) => [c, ['Blue', 'Teal', 'Orange', 'Purple', 'Green', 'Rose', 'Indigo', 'Cyan'][i] || c]), m.c || 'alk')}</select>`, 'dm-c')}</div>
+    <div class="form-actions"><button class="btn danger" type="button" data-action="dl-delmetric" data-id="${esc(dev.id)}" data-k="${esc(k)}">Delete measure</button><button class="btn primary" type="submit">Save</button></div></form>`); }
 
 /* =========================================================
    Report for your AI: one plain-text (Markdown) file with everything
@@ -8729,7 +9170,7 @@ function openSettings(){
       <div id="dataMsg" class="small" role="status"></div></div>
     ${aboutBlock()}`);
 }
-function exportJSON(){ return JSON.stringify({app:'bbr-console', v:2, exported:nowStr(), config:S.config, months:S.months, notes:S.notes, expenses:S.expenses, photos:S.photos}, null, 1); }
+function exportJSON(){ return JSON.stringify({app:'bbr-console', v:2, exported:nowStr(), config:S.config, months:S.months, notes:S.notes, expenses:S.expenses, photos:S.photos, devlogs:S.devlogs || {}}, null, 1); }
 function exportCSV(tankId, from, to){
   const ps = allParams(); const q = s => { s = String(s ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   const rows = [['date','time','system','type','item','detail','amount','unit'].concat(ps.map(p => p.name + (p.unit ? ` (${p.unit})` : ''))).concat(['note'])];
@@ -10679,7 +11120,7 @@ function aiBlock(){
 }
 async function deleteAllData(){
   clearTimeout(APP.timer); clearTimeout(APP.lsTimer); if (APP.dirty) APP.dirty.clear();
-  const keys = ['config', 'notes', 'expenses', 'photos', ...Object.keys(S.months).map(k => 'log-' + k)];
+  const keys = ['config', 'notes', 'expenses', 'photos', ...Object.keys(S.months).map(k => 'log-' + k), ...Object.keys(S.devlogs || {}).map(k => 'dev-' + k)];
   const assets = (S.photos || []).filter(p => p.asset).map(p => p.asset); let failed = 0;
   if (APP.mode === 'cloud' && APP.db && APP.uid) {
     for (const k of keys) { try { await APP.db.doc('data/users/' + APP.uid + '/' + k).delete(); } catch (e) { failed++; } }
@@ -10687,7 +11128,7 @@ async function deleteAllData(){
   }
   try { for (const k of [LS_KEY, SENS_LS, 'bbr-task-notified', 'bbr-ai']) localStorage.removeItem(k); } catch (e) {}
   if (STANDALONE) await idbClear();
-  S.config = null; S.months = {}; S.notes = []; S.expenses = []; S.photos = []; SENS.cache = {}; SENS.found = []; APP.sample = STANDALONE ? null : APP.sample;
+  S.config = null; S.months = {}; S.notes = []; S.expenses = []; S.photos = []; S.devlogs = {}; DL.dev = ''; SENS.cache = {}; SENS.found = []; APP.sample = STANDALONE ? null : APP.sample;
   closeSheet(); if (location.hash && location.hash !== '#today') location.hash = '#today'; render();
   toast(failed ? 'Most of your data was deleted, but some couldn’t be reached. Try again when you’re online.' : 'All your data was deleted.');
 }
@@ -12475,6 +12916,7 @@ const ACTIONS = {
   'setup-starter': () => { starterConfig(); markDirty('config'); render(); toast('Your systems are set up'); },
   'setup-fresh': () => { starterFresh(); markDirty('config'); render(); openVolume(); toast('Your freshwater tank is set up. Enter its volume.'); },
   'add-supp': () => openItemForm('additive'),
+  'setup-reef': () => { starterReef(); markDirty('config'); render(); openVolume(); toast('Your reef tank is set up. Enter its volume.'); },
   'setup-empty': () => { S.config = baseConfig([{id:uid(), name:'My Reef', displayGal:'', sumpGal:'', netGal:''}]); markDirty('config'); render(); openVolume(); },
   'log-test': () => openTestForm(),
   'tp-import-all': () => { const f = TP.file; if (!f) return; const tank = ($('#f-tank') || {}).value || S.config.active; openHubImport(''); const t = $('#hubTank'); if (t) t.value = tank; hubImpFile(f); },
@@ -12620,6 +13062,22 @@ const ACTIONS = {
   'pwr-open': () => openPower(),
   'cult-new': el => openCultForm('', el.dataset.kind),
   'sc-edit': () => openScEdit(),
+  'dl-home': () => { DL.dev = ''; DL.at = ''; if (ROUTE === 'devlogs') render(); else location.hash = '#devlogs'; },
+  'dl-open': el => { DL.dev = el.dataset.id; DL.at = ''; if (ROUTE === 'devlogs') { render(); window.scrollTo(0, 0); } else location.hash = '#devlogs'; },
+  'dl-back': () => { DL.dev = ''; DL.at = ''; render(); window.scrollTo(0, 0); },
+  'dl-new': el => dlDevForm(null, el.dataset.b),
+  'dl-edit': el => { const d = dlDev(el.dataset.id); if (d) dlDevForm(d); },
+  'dl-deldev': el => { const d = dlDev(el.dataset.id); if (!d) return; confirmSheet('Delete ' + d.name + '?', 'Its logs, graphs and settings are deleted. Water tests saved from it stay.', 'Delete', () => { S.config.devices = dlDevs().filter(x => x.id !== d.id); if (S.devlogs) delete S.devlogs[d.id]; saveConfig(); markDirty('dev-' + d.id); DL.dev = ''; closeSheet(); render(); toast('Deleted ' + d.name); }); },
+  'dl-per': el => { DL.per = el.dataset.v; render(); },
+  'dl-move': el => { const d = dlDev(DL.dev); if (!d) return; const P = dlPeriod(d); const dir = +el.dataset.d; const a = P.anchor; const nx = DL.per === 'day' ? addDays(a, dir) : DL.per === 'week' ? addDays(a, 7 * dir) : DL.per === 'month' ? addDays(a, 30 * dir) : new Date(a.getFullYear() + dir, a.getMonth(), Math.min(a.getDate(), 28)); const t = startOfDay(new Date()); DL.at = dlDk(nx > t ? t : nx); render(); },
+  'dl-day': el => { const d = dlDev(el.dataset.id); if (d) dlDayForm(d, el.dataset.d || ''); },
+  'dl-delday': el => { const d = dlDev(el.dataset.id); const k = el.dataset.d; if (!d || !k) return; confirmSheet(`Delete ${fmtDate(dlDate(k))}?`, 'This day is removed from the graphs and estimates.', 'Delete', () => { const D = dlData(d.id); delete D.days[k]; Object.keys(D.hours).filter(h => h.startsWith(k)).forEach(h => delete D.hours[h]); dlSave(d.id); closeSheet(); render(); toast('Day deleted'); }); },
+  'dl-metric': el => { const d = dlDev(el.dataset.id); if (d) dlMetricForm(d, el.dataset.k); },
+  'dl-delmetric': el => { const d = dlDev(el.dataset.id); const k = el.dataset.k; if (!d) return; confirmSheet('Delete this measure?', 'Its numbers are removed from every day of this device.', 'Delete', () => { d.metrics = d.metrics.filter(m => m.k !== k); const D = dlData(d.id); Object.values(D.days).forEach(x => { delete x.v[k]; if (x.mn) delete x.mn[k]; if (x.mx) delete x.mx[k]; }); Object.values(D.hours).forEach(x => { delete x.v[k]; if (x.mn) delete x.mn[k]; }); saveConfig(); dlSave(d.id); closeSheet(); render(); toast('Measure deleted'); }); },
+  'dl-delup': el => { const d = dlDev(el.dataset.id); const u = d && (d.uploads || []).find(x => x.id === el.dataset.u); if (!u) return; confirmSheet('Delete this upload?', u.id === 'manual' ? 'The days you typed in are removed.' : `The ${u.days} day${u.days === 1 ? '' : 's'} it added or last updated are removed. Days you edited by hand stay.`, 'Delete', () => { const D = dlData(d.id); const gone = Object.keys(D.days).filter(k => D.days[k].src === u.id && (u.id === 'manual' || !D.days[k].e)); gone.forEach(k => { delete D.days[k]; Object.keys(D.hours).filter(h => h.startsWith(k)).forEach(h => delete D.hours[h]); }); d.uploads = d.uploads.filter(x => x.id !== u.id); saveConfig(); dlSave(d.id); closeSheet(); render(); toast(`Upload deleted · ${gone.length} day${gone.length === 1 ? '' : 's'} removed`); }); },
+  'dl-skipfile': () => { closeSheet(); DL.rev = null; setTimeout(dlNext, 200); },
+  'dl-filled': el => { const d = dlDev(el.dataset.id); if (!d) return; d.set = d.set || {}; d.set.resAt = todayStr(); saveConfig(); render(); toast('Reservoir marked as filled today'); },
+  'dl-goset': () => { const f = $('#dlSet'); if (f) f.scrollIntoView({behavior:'smooth', block:'center'}); },
   'eq-view': el => { EQV.view = el.dataset.v; render(); },
   'eq-labels': () => { EQV.labels = !EQV.labels; const b = document.querySelector('[data-action=eq-labels]'); if (b) { b.setAttribute('aria-pressed', EQV.labels); b.textContent = EQV.labels ? 'Hide names' : 'Show names'; } const l = $('#eq3dLabels'); if (l && !EQV.labels) l.innerHTML = ''; if (EQV.labels && EQ3.cam) eqLabels(); eqKick(); },
   'eq-heat': () => { EQV.heat = !EQV.heat; render(); },
@@ -12792,6 +13250,11 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.id === 'syncChip' && e.target.dataset.action) { e.preventDefault(); ACTIONS['retry-sync'](); } });
 const FORMS = {
+  'dl-save': f => dlSubmit(f),
+  'dl-dev': f => dlSubmitDev(f),
+  'dl-day': f => dlSubmitDay(f),
+  'dl-metric': f => { const d = dlDev(f.dataset.id); const m = d && d.metrics.find(x => x.k === f.dataset.k); if (!m) return; const v = formVals(f); m.l = (v.l || '').trim() || m.l; m.u = (v.u || '').trim(); m.agg = v.agg === 'sum' ? 'sum' : 'avg'; m.c = DL_COLORS.includes(v.c) ? v.c : m.c; saveConfig(); closeSheet(); render(); toast('Saved'); },
+  'dl-set': f => { const d = dlDev(f.dataset.id); if (!d) return; const v = formVals(f); d.set = d.set || {}; ['roll', 'rollIn', 'rollAt', 'rollPct', 'res', 'resAt'].forEach(k => { if (k in v) d.set[k] = v[k]; }); saveConfig(); render(); toast('Saved'); },
   cultlogedit: f => submitCultLogEdit(f),
   pestedit: f => submitPestEdit(f),
   albumren: f => { const v = formVals(f); const a = S.config.albums.find(x => x.id === v.id); if (!a || !v.name) return; a.name = v.name; saveConfig(); closeSheet(); render(); toast('Album renamed'); },
@@ -12885,6 +13348,8 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => {
   const el = e.target;
+  if ((el.id === 'dlFile' || (el.dataset && el.dataset.dl != null)) && el.files && el.files.length) { const files = [...el.files]; const dev = el.dataset.dl || ''; el.value = ''; dlFiles(files, dev); return; }
+  if (el.id === 'dl-dev') { const n = $('#dlNew'); if (n) n.hidden = !!el.value; return; }
   if (el.dataset && el.dataset.tp === 'cap' && el.files && el.files.length) { const files = [...el.files]; el.value = ''; testPhotoFiles(files, el.closest('form')); return; }
   if (el.dataset && el.dataset.tp === 'file' && el.files && el.files[0]) { const file = el.files[0]; el.value = ''; testFileRead(file, el.closest('form')); return; }
   if (el.dataset && el.dataset.db === 'cap' && el.files && el.files[0]) { const f0 = el.files[0]; el.value = ''; dbLoad(f0); return; }
@@ -12928,8 +13393,8 @@ document.addEventListener('change', e => {
     rd.onload = () => { let data; try { data = JSON.parse(rd.result); } catch (err) { $('#dataMsg').textContent = 'That file isn’t a BBR Console backup.'; return; }
       if (!data || !data.config || !data.months) { $('#dataMsg').textContent = 'That file isn’t a BBR Console backup.'; return; }
       confirmSheet('Replace your data?', 'Everything here will be replaced by the backup from ' + esc(data.exported || 'the file') + '.', 'Replace', () => {
-        const oldKeys = Object.keys(S.months); S.config = migrate(data.config); S.months = data.months || {}; S.notes = data.notes || []; S.expenses = data.expenses || []; S.photos = data.photos || [];
-        ['config','notes','expenses','photos'].forEach(markDirty); for (const k of new Set(oldKeys.concat(Object.keys(S.months)))) markDirty('log-' + k);
+        const oldKeys = Object.keys(S.months), oldDev = Object.keys(S.devlogs || {}); S.config = migrate(data.config); S.months = data.months || {}; S.notes = data.notes || []; S.expenses = data.expenses || []; S.photos = data.photos || []; S.devlogs = data.devlogs || {};
+        ['config','notes','expenses','photos'].forEach(markDirty); for (const k of new Set(oldKeys.concat(Object.keys(S.months)))) markDirty('log-' + k); for (const k of new Set(oldDev.concat(Object.keys(S.devlogs)))) markDirty('dev-' + k);
         closeSheet(); render(); toast('Backup imported'); }); };
     rd.readAsText(file);
   }
