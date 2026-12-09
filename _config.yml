@@ -1,0 +1,2 @@
+# Tells GitHub Pages to publish the .well-known folder, which the Android app needs.
+include: [".well-known"]
