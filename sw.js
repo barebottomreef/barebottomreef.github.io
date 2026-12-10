@@ -1,6 +1,6 @@
 /* BBR Console service worker: keeps the app working offline and shows alerts.
    Change VERSION whenever you upload a new index.html so phones pick up the update. */
-const VERSION = 'bbr-console-1.0.2';
+const VERSION = 'bbr-console-1.0.3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './privacy.html'];
 
 self.addEventListener('install', e => {

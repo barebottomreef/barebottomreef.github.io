@@ -87,9 +87,12 @@ p{margin:0}
 .vol.missing{color:var(--accent);border-bottom-color:var(--accent)}
 .icon-btn{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;flex:0 0 auto}
 .icon-btn svg{width:20px;height:20px}
-.sync{font-size:calc(13px*var(--fz));font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);white-space:nowrap}
+.sync{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:34px;min-width:34px;padding:0 7px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-family:inherit;font-weight:700;font-size:calc(13px*var(--fz));line-height:1;white-space:nowrap;cursor:pointer;flex:0 0 auto}
+.sync svg{width:18px;height:18px;flex:none}
+.sync .sync-t{display:none}
 .sync.ok{color:var(--ok)}
-.sync.err{color:var(--bad);border-color:var(--bad);cursor:pointer}
+.sync.err{color:var(--bad);border-color:var(--bad);padding:0 10px 0 8px}
+.sync.err .sync-t{display:inline}
 
 /* main */
 main{max-width:1040px;margin:0 auto;padding:16px;display:grid;gap:22px}
@@ -108,6 +111,8 @@ main{max-width:1040px;margin:0 auto;padding:16px;display:grid;gap:22px}
 .summary .big{font:700 calc(40px*var(--fz))/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
 .summary .big .bad{color:var(--bad)}
 .summary .sub{color:var(--muted)}
+.nw{white-space:nowrap}
+p,.summary .sub,.task-meta,.empty span,small{text-wrap:pretty}
 
 /* buttons */
 .btn{min-height:44px;padding:0 16px;border-radius:11px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:calc(15px*var(--fz));cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink);white-space:nowrap}
@@ -156,6 +161,7 @@ main{max-width:1040px;margin:0 auto;padding:16px;display:grid;gap:22px}
 .pill.bad{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
 .pill.neutral{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
 .delta{font-size:calc(13px*var(--fz));color:var(--muted);font-variant-numeric:tabular-nums}
+.vial .delta,.vial .pdate{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* media */
 .media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
@@ -201,6 +207,9 @@ main{max-width:1040px;margin:0 auto;padding:16px;display:grid;gap:22px}
 .entry .ephotos{display:flex;gap:6px;flex-wrap:wrap}
 .entry .ephotos img{width:76px;height:76px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips-scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips-scroll::-webkit-scrollbar{display:none}
+.chips-scroll .chip-btn{flex:0 0 auto;white-space:nowrap}
 .chip-btn{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:calc(14px*var(--fz));cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
 .chip-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip-btn input{width:16px;height:16px;min-height:0;margin:0}
@@ -712,7 +721,10 @@ body.con-open{overflow:hidden}
 .ord-alts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 
 /* v12: auto animation, arrange (drag and drop), ICP */
-.sum-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sum-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.sum-ic{display:flex;gap:6px;margin-left:auto}
+.btn.icon-only{width:40px;min-width:40px;padding:0;gap:0}
+.btn.icon-only .pi{width:16px;height:16px;vertical-align:0}
 .motion-btn .pi,.btn .pi{width:14px;height:14px;fill:currentColor;vertical-align:-2px}
 .motion-btn .i-stop{display:none}
 .motion-btn[aria-pressed="true"] .i-play{display:none}
@@ -1058,7 +1070,10 @@ a{text-underline-offset:.18em}
 .sc{position:relative;display:grid;justify-items:center;gap:6px;text-align:center;text-decoration:none;color:var(--ink);background:none;border:0;padding:4px 2px;border-radius:14px;cursor:pointer;font:inherit;min-height:44px}
 .sc .gi{--gs:50px;transition:transform .15s}
 .sc:active .gi{transform:scale(.94)}
-.sc-l{font-size:calc(12.5px*var(--fz));line-height:1.2;font-weight:600}
+.sc-l{font-size:calc(12.5px*var(--fz));line-height:1.2;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.t-s{display:none}
+@media (max-width:520px){.sc-l{font-size:calc(clamp(10px,3.1vw,11.5px)*var(--fz))}}
+@media (max-width:400px){.has-t > .t-n{display:none}.has-t > .t-s{display:inline}}
 .sc-new{position:absolute;top:-2px;right:calc(50% - 34px);font:700 10px/1 var(--body,inherit);font-style:normal;padding:3px 6px;border-radius:999px;background:#7048e8;color:#fff;box-shadow:0 0 0 2px var(--bg)}
 .sc-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .sc-opt{display:flex;align-items:center;gap:10px;padding:6px 8px;border:1px solid var(--line);border-radius:12px;cursor:pointer;min-height:48px}
@@ -1462,6 +1477,15 @@ html.wall #main{max-width:none;padding:0}
 .rpt-alt{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .rpt-chartrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .rpt-chartrow p{margin:0}
+.charts-head{gap:8px}
+.chem-sec{gap:10px}
+.chem-sec .sec-head{row-gap:8px}
+.info-btn{display:inline-grid;place-items:center;width:24px;height:24px;margin-left:6px;vertical-align:3px;border-radius:50%;border:1.5px solid var(--muted);background:transparent;color:var(--muted);font:italic 700 14px/1 Georgia,serif;cursor:pointer;padding:0;position:relative}
+.info-btn::after{content:'';position:absolute;inset:-10px}
+.info-btn[aria-expanded="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.info-note{margin:0}
+.cc-head .muted.small{white-space:nowrap}
+@media (max-width:520px){.charts-head .seg{padding:3px}.charts-head .seg button{min-height:36px}.charts-head .rpt-chartrow .btn{min-height:34px}}
 
 /* Identify */
 .idf-quick{display:inline-flex;align-items:center;gap:6px}
@@ -1496,7 +1520,7 @@ html.wall #main{max-width:none;padding:0}
     <div class="top-row">
       <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6M10 3v11.5a2 2 0 0 0 4 0V3"/><path d="M10 10h4"/><path d="M4 20c2-1.4 4-1.4 6 0s4 1.4 6 0 3-1.2 4-.6"/></svg><span>BBR Console</span></div>
       <div class="top-actions">
-        <span id="syncChip" class="sync" role="status">Connecting…</span>
+        <button id="syncChip" class="sync" type="button" data-action="sync-info" aria-label="Connecting…" title="Connecting…"><span class="sync-t">Connecting…</span></button>
         <button class="icon-btn" type="button" data-action="search" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
         <button class="icon-btn" type="button" id="themeBtn" data-action="theme-toggle" aria-label="Switch to dark mode"></button>
         <button class="icon-btn" type="button" data-action="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h3M11 17h9"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="8.5" cy="17" r="2.3"/></svg></button>
@@ -4234,10 +4258,20 @@ function setSync(state){
   const c = $('#syncChip'); if (!c) return;
   const map = {loading:['Loading…',''], saving:['Saving…',''], synced:['Synced','ok'], local:['On this device',''], error:['Not saved · Retry','err']};
   const [txt, cls] = map[state] || ['',''];
-  c.textContent = txt; c.className = 'sync ' + cls;
-  if (state === 'error') { c.setAttribute('data-action','retry-sync'); c.setAttribute('role','button'); c.tabIndex = 0; }
-  else { c.removeAttribute('data-action'); c.setAttribute('role','status'); c.removeAttribute('tabindex'); }
+  const note = {loading:'Loading your data…', saving:'Saving your latest change…', synced:'Synced to your Claude account, so it’s the same on your phone and computer.', local:LOCAL_NOTE, error:'Your last change wasn’t saved. Tap to try again.'}[state] || txt;
+  const ic = {loading:SYNC_IC.busy, saving:SYNC_IC.busy, synced:SYNC_IC.cloud, local:SYNC_IC.device, error:SYNC_IC.err}[state] || SYNC_IC.busy;
+  APP.syncNote = note;
+  c.innerHTML = ic + `<span class="sync-t">${state === 'error' ? 'Retry' : esc(txt)}</span>`; c.className = 'sync ' + cls;
+  c.setAttribute('aria-label', txt + (note !== txt ? '. ' + note : '')); c.title = note;
+  c.setAttribute('data-action', state === 'error' ? 'retry-sync' : 'sync-info');
 }
+const LOCAL_NOTE = 'Saved on this device only. Export a backup now and then so nothing is lost.';
+const SYNC_IC = {
+  device:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18h2"/></svg>',
+  cloud:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19a4.5 4.5 0 0 1-.7-8.95A6 6 0 0 1 17.8 9.1 4.8 4.8 0 0 1 17.2 19Z"/><path d="m9.3 14 1.9 1.9 3.6-3.7"/></svg>',
+  busy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19a4.5 4.5 0 0 1-.7-8.95A6 6 0 0 1 17.8 9.1 4.8 4.8 0 0 1 17.2 19Z"/><path d="M9 14.5h.01M12 14.5h.01M15 14.5h.01" stroke-width="2.6"/></svg>',
+  err:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19a4.5 4.5 0 0 1-.7-8.95A6 6 0 0 1 17.8 9.1 4.8 4.8 0 0 1 17.2 19Z"/><path d="M12 11v3.2M12 16.6h.01"/></svg>',
+};
 function syncErrorText(e){
   const code = e && e.code;
   if (code === 'quota_exceeded') return 'Storage is full. Export a backup, then delete old entries or photos.';
@@ -4579,7 +4613,7 @@ function vialTile(p, tank){
   const span = (p.hi - p.lo) || 1; const dmin = p.lo - span * 0.8, dmax = p.hi + span * 0.8;
   const pos = v => clamp((v - dmin) / (dmax - dmin) * 100, 0, 100);
   let delta = '';
-  if (r.v != null && r.prev) { const days = (r.at - r.prev.at) / DAY; if (days > 0.2) { const d = (r.v - r.prev.v) / days; const dd = Math.min(3, p.dec + 1); delta = Math.abs(d) < Math.pow(10, -dd) / 2 ? 'Steady since last test' : `${d >= 0 ? '+' : '−'}${fmtNum(Math.abs(d), dd)}${p.unit ? ' ' + esc(p.unit) : ''}/day since last`; } }
+  if (r.v != null && r.prev) { const days = (r.at - r.prev.at) / DAY; if (days > 0.2) { const d = (r.v - r.prev.v) / days; const dd = Math.min(3, p.dec + 1); delta = Math.abs(d) < Math.pow(10, -dd) / 2 ? 'Steady' : `${d >= 0 ? '+' : '−'}${fmtNum(Math.abs(d), dd)}${p.unit ? ' ' + esc(p.unit) : ''}/day`; } }
   return `<button class="vial" type="button" data-action="${r.v != null ? 'param-open' : 'log-test'}" data-k="${esc(p.key)}" data-skey="vials" data-sid="${p.key}" style="--pc:var(--c-${p.color})" aria-label="${esc(p.name)}${r.v != null ? ' ' + fmtNum(r.v, p.dec) + ' ' + esc(p.unit) : ' not tested'}">
     <span class="sw"></span>
     <span class="vin">
@@ -4587,7 +4621,7 @@ function vialTile(p, tank){
       ${r.v != null ? `<span class="pval">${fmtNum(r.v, p.dec)}<small>${esc(p.unit)}</small></span>` : `<span class="pval none">—</span>`}
       <span class="ruler" data-min="${dmin}" data-max="${dmax}"><span class="band" style="left:${pos(p.lo)}%;right:${100 - pos(p.hi)}%"></span>${r.v != null ? `<span class="mark" style="left:${pos(r.v)}%"></span>` : ''}</span>
       <span class="pdate">${r.v != null ? `${fmtDateY(r.at)} · ${(() => { const d = Math.round((startOfDay(new Date()) - startOfDay(r.at)) / DAY); return d <= 0 ? fmtTime(r.at) : d === 1 ? 'yesterday' : `<span class="${d > 14 ? 'due warn' : ''}">${d} days ago</span>`; })()}` : `Target ${fmtNum(p.lo, p.dec)}–${fmtNum(p.hi, p.dec)}`}</span>
-      ${delta ? `<span class="delta">${delta}</span>` : ''}
+      <span class="delta" title="${delta ? 'Change per day since the test before' : ''}">${delta || '&nbsp;'}</span>
     </span>
   </button>`;
 }
@@ -4620,21 +4654,20 @@ function viewToday(){
     past.length ? `<b class="due bad">${past.length} past due</b>` : '',
     readings.length ? (off.length ? `${off.map(x => esc(x.p.short) + ' ' + status(x.p, x.r.v).label.toLowerCase()).join(', ')}` : `All ${readings.length} tested parameters in range`) : 'No water tests logged yet',
     lastTest ? `last test ${fmtDate(parseLocal(lastTest.at))}` : '',
-  ].filter(Boolean).join(' · ');
+  ].filter(Boolean).map(x => `<span class="nw">${x}</span>`).join(' · ');
   const list = (arr) => `<div class="list">${arr.map(t => taskRow(t, {showTank:true})).join('')}</div>`;
   const W = (id, h) => h && h.trim() ? `<div class="tsec" data-skey="today" data-sid="${id}">${h}</div>` : '';
   return `
   <section class="summary">
     <div class="big">${dueN ? `<span class="${past.length ? 'bad' : ''}">${dueN}</span> due today` : 'All caught up'}</div>
     <div class="sub">${sub}</div>
-    <div class="sum-acts">${motionBtn('animation')}${arrangeBtn()}</div>
+    <div class="sum-acts"><button class="btn small primary" type="button" data-action="log-test"><span aria-hidden="true">+</span> Log a test</button><span class="sum-ic">${motionBtn('animation', true)}${arrangeBtn(true)}</span></div>
   </section>
   ${vacationBanner()}
   <div id="sensAlertSlot">${sensAlertBanner(tank)}</div>
   <div class="tsecs">
   ${W('shortcuts', shortcutsHtml())}
   ${W('setup', setupTodayHtml(tank))}
-  ${W('quick', quickLog())}
   ${W('past', past.length ? `<section class="section"><div class="sec-head"><h2>Past due</h2></div>${list(past)}</section>` : '')}
   ${W('tasks', `<section class="section">
     <div class="sec-head"><h2>Today’s tasks</h2><a class="small" href="#tasks">All tasks</a></div>
@@ -4690,7 +4723,7 @@ function viewTasks(){
   return `
   <section class="section">
     <div class="sec-head"><h2>Tasks &amp; activities</h2><div class="row">${arrangeBtn()}<button class="btn small primary" type="button" data-action="add-task">Add task</button>${APP.mcp && notInCal ? `<button class="btn small" type="button" data-action="cal-all">Add ${notInCal} to Google Calendar</button>` : ''}</div></div>
-    <div class="chips">${chip('all','All')}${TASK_KINDS.map(x => chip(x, KINDS[x].label)).join('')}</div>
+    <div class="chips chips-scroll" role="group" aria-label="Show">${chip('all','All')}${TASK_KINDS.map(x => chip(x, KINDS[x].label)).join('')}</div>
     <div class="strip-wrap" tabindex="0" role="region" aria-label="Next two weeks"><div class="strip">${strip}</div></div>
     <p class="muted small">Tap a task to see its instructions, history and calendar options. For alerts on your phone, add tasks to Google Calendar.</p>
   </section>
@@ -4912,7 +4945,7 @@ function rangeControls(){
 function viewCharts(){
   const tank = activeTank(); const {from, to} = rangeBounds(); const bins = makeBins(from, to);
   const seg = [['params','Parameters'],['analytics','Analytics'],['activity','Dosing & activity']].map(([k, l]) => `<button type="button" data-action="chart-view" data-v="${k}" aria-pressed="${k === UI.chartView}">${l}</button>`).join('');
-  const head = `<section class="section"><div class="seg" role="group" aria-label="Chart view">${seg}</div>${rangeControls()}<div class="rpt-chartrow"><p class="muted small">${esc(tank.name)} · ${fmtDateY(from)} to ${fmtDateY(to)}</p><a class="btn small" href="#report">Report for your AI</a></div></section>`;
+  const head = `<section class="section charts-head"><div class="seg" role="group" aria-label="Chart view">${seg}</div>${rangeControls()}<div class="rpt-chartrow"><p class="muted small">${esc(tank.name)} · ${fmtDateY(from)} to ${fmtDateY(to)}</p><a class="btn small has-t" href="#report" aria-label="Report for your AI"><span class="t-n">Report for your AI</span><span class="t-s">AI report</span></a></div></section>`;
   if (UI.chartView === 'analytics') return head + chartsAnalytics(tank, from, to, bins);
   if (UI.chartView === 'activity') return head + chartsActivity(tank, from, to, bins);
   return head + chartsParams(tank, from, to, bins);
@@ -4932,7 +4965,7 @@ function chartsParams(tank, from, to, bins){
   }).join('');
   const shown = params.filter(p => tests.some(e => e.values && e.values[p.key] != null));
   const table = tests.length ? `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Time</th>${shown.map(p => `<th>${esc(p.short)}</th>`).join('')}</tr></thead><tbody>${tests.slice().reverse().map(e => { const d = parseLocal(e.at); return `<tr><td><button class="tbl-edit" type="button" data-action="open-entry" data-id="${esc(e.id)}" aria-label="Edit the test from ${fmtDateY(d)} at ${fmtTime(d)}">${fmtDateY(d)}${ICON_EDIT}</button></td><td>${fmtTime(d)}</td>${shown.map(p => { const v = e.values[p.key]; const st = v != null ? status(p, +v) : null; return `<td class="${st && st.cls !== 'ok' ? 'oor' : ''}">${v != null ? fmtNum(v, p.dec) : ''}</td>`; }).join('')}</tr>`; }).join('')}</tbody></table></div>` : `<div class="empty">No tests in this period.</div>`;
-  return `<section class="section"><div class="sec-head"><h2>Water chemistry</h2><span class="sec-acts">${shown.length ? `<button class="btn small" type="button" data-action="chart-play-all" aria-pressed="false"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l10.5-6.5z"/><path class="i-stop" d="M7 7h10v10H7z"/></svg><span> Play all</span></button><button class="btn small" type="button" data-action="chart-console">Console</button>` : ''}<button class="btn small" type="button" data-action="log-test">Log a test</button></span></div><p class="muted small">Shaded bands are your targets; red-ringed points are out of range. Tap ▶ to watch a chart move through your readings in date order, or open the console to see them all at once.</p><div class="chart-grid">${chem}</div></section>
+  return `<section class="section chem-sec"><div class="sec-head"><h2>Water chemistry <button class="info-btn" type="button" data-action="info-toggle" aria-controls="chemInfo" aria-expanded="false" aria-label="How to read these charts">i</button></h2><span class="sec-acts">${shown.length ? `<button class="btn small" type="button" data-action="chart-play-all" aria-pressed="false"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l10.5-6.5z"/><path class="i-stop" d="M7 7h10v10H7z"/></svg><span> Play all</span></button><button class="btn small" type="button" data-action="chart-console">Console</button>` : ''}<button class="btn small" type="button" data-action="log-test">Log a test</button></span></div><p class="muted small info-note" id="chemInfo" hidden>Shaded bands are your targets; red-ringed points are out of range. Tap ▶ to watch a chart move through your readings in date order, or open the console to see them all at once.</p><div class="chart-grid">${chem}</div></section>
   ${chartsRodi(from, to, bins)}
   <section class="section"><div class="sec-head"><h2>Test readings</h2><span class="muted small">Out-of-range values in red · tap a date to fix or delete it</span></div>${table}</section>`;
 }
@@ -5218,14 +5251,18 @@ const SC_CAT = {
   pests:['pests', 'Pests', '#pests'], display:['display', 'Wall display', '#display'], deblue:['deblue', 'Photo fix', '#deblue'], tools:['tools', 'Calculators', '#tools'], sensors:['sensors', 'Sensors', '#sensors'], hub:['hub', 'Devices', '#hub'], icp:['icp', 'ICP tests', '#icp'],
   expenses:['expenses', 'Expenses', '#expenses'], wishlist:['wishlist', 'Wish list', '#wishlist'], timeline:['timeline', 'Timeline', '#timeline'], layout:['layout', 'Layout', '#layout'],
 };
+const SC_SHORT = {light:'Lighting', test:'Test', share:'Share', water:'Water chg', display:'Display', tools:'Calcs', icp:'ICP', deblue:'Photo fix', emergency:'Emergency', wishlist:'Wish list', maint:'Maint.', media:'Media', logmisc:'Log other'};
+const SC_TINY = {emergency:'SOS'};
+Object.assign(SC_CAT, {maint:['tools', 'Log maintenance', '', 'log-maint'], media:['layout', 'Log media change', '', 'log-media'], logmisc:['notes', 'Log something else', '', 'log-misc']});
 const SC_DEF = ['light', 'identify', 'reef', 'test', 'dose', 'share', 'notes', 'emergency', 'report', 'cultures'];
 const SC_NEW = {light:1, share:1, pests:1, display:1, deblue:1};
 function scList(){ const pr = S.config.prefs || {}; const l = Array.isArray(pr.sc) ? pr.sc : SC_DEF; return l.filter(k => SC_CAT[k]); }
 function scSeen(k){ const pr = S.config.prefs; if (!pr) return; pr.seen = pr.seen || {}; if (!pr.seen[k]) { pr.seen[k] = 1; saveConfig(); } }
 function scTile(k){
   const [ic, label, href, act] = SC_CAT[k]; const isNew = SC_NEW[k] && !((S.config.prefs.seen || {})[k]);
-  const inner = `${gIcon(ic)}<span class="sc-l">${esc(label)}</span>${isNew ? '<i class="sc-new">New</i>' : ''}`;
-  return act ? `<button class="sc" type="button" data-action="${act}" data-sc="${k}" data-skey="sc" data-sid="${k}">${inner}</button>` : `<a class="sc" href="${href}" data-sc="${k}" data-skey="sc" data-sid="${k}">${inner}</a>`;
+  const sl = SC_SHORT[k] || label; const al = sl !== label ? ` aria-label="${esc(label)}" title="${esc(label)}"` : '';
+  const tiny = SC_TINY[k]; const inner = `${gIcon(ic)}<span class="sc-l${tiny ? ' has-t' : ''}">${tiny ? `<span class="t-n">${esc(sl)}</span><span class="t-s">${esc(tiny)}</span>` : esc(sl)}</span>${isNew ? '<i class="sc-new">New</i>' : ''}`;
+  return act ? `<button class="sc" type="button" data-action="${act}" data-sc="${k}" data-skey="sc" data-sid="${k}"${al}>${inner}</button>` : `<a class="sc" href="${href}" data-sc="${k}" data-skey="sc" data-sid="${k}"${al}>${inner}</a>`;
 }
 function shortcutsHtml(){
   const l = scList(); if (!l.length) return `<section class="section sc-sec"><div class="sec-head"><h2>Shortcuts</h2><button class="btn small" type="button" data-action="sc-edit">Add shortcuts</button></div></section>`;
@@ -9140,7 +9177,7 @@ function openSettings(){
       <div class="grid3">${field('Display (gal)', `<input name="displayGal" id="t-d-${esc(t.id)}" type="number" step="any" inputmode="decimal" value="${esc(t.displayGal)}">`, 't-d-' + t.id)}${field('Sump (gal)', `<input name="sumpGal" id="t-s-${esc(t.id)}" type="number" step="any" inputmode="decimal" value="${esc(t.sumpGal)}">`, 't-s-' + t.id)}${field('Actual water', `<input name="netGal" id="t-w-${esc(t.id)}" type="number" step="any" inputmode="decimal" value="${esc(t.netGal || '')}" placeholder="Optional">`, 't-w-' + t.id)}</div>
       <div class="form-actions">${c.tanks.length > 1 ? `<button class="btn small danger" type="button" data-action="delete-tank" data-id="${esc(t.id)}">Delete system</button>` : '<span></span>'}<button class="btn small primary" type="submit">Save</button></div>
     </form>`).join('');
-  const where = APP.mode === 'cloud' ? 'Saved to your Claude account, so it’s the same on your phone and computer. Only you can see it.' : 'Saved on this device only. Export a backup now and then so nothing is lost.';
+  const where = APP.mode === 'cloud' ? 'Saved to your Claude account, so it’s the same on your phone and computer. Only you can see it.' : LOCAL_NOTE;
   const fsNow = document.documentElement.getAttribute('data-fs') || 'm';
   openSheet('Settings', `
     <div class="settings-block"><h3>Animations</h3><div class="seg" role="group" aria-label="Animations">${[['on', 'On'], ['off', 'Off']].map(([k, l]) => `<button type="button" data-action="anim-pref" data-v="${k}" aria-pressed="${(k === 'on') === motionOn()}">${l}</button>`).join('')}</div><small class="muted">Water chemistry, tank health, filter media and charts move on their own when on.</small></div>
@@ -10475,8 +10512,8 @@ async function submitOrder(f){
 const MOTION = {timer:0, V:[], steps:[], i:0, dir:1, hist:null, counts:[]};
 const motionOn = () => { const p = S.config && S.config.prefs && S.config.prefs.anim; if (p === 'off') return false; if (p === 'on') return true; return !reduceMotion(); };
 function applyMotionPref(){ document.documentElement.classList.toggle('no-motion', !motionOn() || ARR.on); }
-function motionBtn(label){ const on = motionOn(); return `<button class="btn small motion-btn" type="button" data-action="motion-toggle" aria-pressed="${on}" aria-label="${on ? 'Stop animations' : 'Play animations'}"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l10.5-6.5z"/><path class="i-stop" d="M7 7h10v10H7z"/></svg><span>${on ? 'Stop' : 'Play'}${label ? ' ' + label : ''}</span></button>`; }
-function updateMotionBtns(){ const on = motionOn(); document.querySelectorAll('[data-action="motion-toggle"]').forEach(b => { b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Stop animations' : 'Play animations'); const s = b.querySelector('span'); if (s) s.textContent = s.textContent.replace(/^(Stop|Play)/, on ? 'Stop' : 'Play'); }); document.querySelectorAll('[data-action="anim-pref"]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.v === 'on') === on))); }
+function motionBtn(label, iconOnly){ const on = motionOn(); const tip = on ? 'Stop the animations' : 'Play the animations (chemistry, tank health and media move on their own)'; return `<button class="btn small motion-btn${iconOnly ? ' icon-only' : ''}" type="button" data-action="motion-toggle" aria-pressed="${on}" aria-label="${on ? 'Stop animations' : 'Play animations'}"${iconOnly ? ` title="${tip}"` : ''}><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l10.5-6.5z"/><path class="i-stop" d="M7 7h10v10H7z"/></svg>${iconOnly ? '' : `<span>${on ? 'Stop' : 'Play'}${label ? ' ' + label : ''}</span>`}</button>`; }
+function updateMotionBtns(){ const on = motionOn(); document.querySelectorAll('[data-action="motion-toggle"]').forEach(b => { b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Stop animations' : 'Play animations'); if (b.classList.contains('icon-only')) b.title = on ? 'Stop the animations' : 'Play the animations (chemistry, tank health and media move on their own)'; const s = b.querySelector('span'); if (s) s.textContent = s.textContent.replace(/^(Stop|Play)/, on ? 'Stop' : 'Play'); }); document.querySelectorAll('[data-action="anim-pref"]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.v === 'on') === on))); }
 function setMotion(on){ if (S.config) { S.config.prefs.anim = on ? 'on' : 'off'; saveConfig(); } motionStop(); animStop(); applyMotionPref(); if (on) motionAfterRender(); updateMotionBtns(); toast(on ? 'Animations on' : 'Animations stopped. Tap Play to start them again.'); }
 function motionStop(){
   clearTimeout(MOTION.timer); MOTION.timer = 0;
@@ -10551,7 +10588,7 @@ function motionTick(){
    ========================================================= */
 const ARR = {on:false, drag:null, lp:null, suppress:false};
 const GRIP_SVG = '<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>';
-const arrangeBtn = () => `<button class="btn small" type="button" data-action="arrange-on">${GRIP_SVG.replace('class="gi"', 'class="pi"')}<span>Arrange</span></button>`;
+const arrangeBtn = iconOnly => iconOnly ? `<button class="btn small icon-only" type="button" data-action="arrange-on" aria-label="Arrange this page" title="Arrange: drag sections into the order you want">${GRIP_SVG.replace('class="gi"', 'class="pi"')}</button>` : `<button class="btn small" type="button" data-action="arrange-on">${GRIP_SVG.replace('class="gi"', 'class="pi"')}<span>Arrange</span></button>`;
 function applyOrders(root){
   if (!root || !S.config) return; const O = S.config.order || {}; const groups = new Map();
   root.querySelectorAll('[data-skey]').forEach(el => { const p = el.parentElement; if (p && !groups.has(p)) groups.set(p, el.dataset.skey); });
@@ -12912,6 +12949,8 @@ const ACTIONS = {
   'lse-discard': () => { LSE.orig = ''; LSE.ls = null; closeSheet(); toast('Changes discarded'); },
   'settings': () => openSettings(),
   'volume': () => openVolume(),
+  'sync-info': () => { if (APP.syncNote) toast(APP.syncNote); },
+  'info-toggle': el => { const t = document.getElementById(el.getAttribute('aria-controls')); if (!t) return; const open = t.hidden; t.hidden = !open; el.setAttribute('aria-expanded', String(open)); },
   'retry-sync': () => { if (APP.mode === 'cloud') { APP.dirty.add('config'); scheduleFlush(); } },
   'setup-starter': () => { starterConfig(); markDirty('config'); render(); toast('Your systems are set up'); },
   'setup-fresh': () => { starterFresh(); markDirty('config'); render(); openVolume(); toast('Your freshwater tank is set up. Enter its volume.'); },
@@ -13248,7 +13287,7 @@ document.addEventListener('click', e => {
   if (el.tagName === 'A' && el.getAttribute('href') && !el.getAttribute('href').startsWith('#')) return;
   e.preventDefault(); fn(el, e);
 });
-document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.id === 'syncChip' && e.target.dataset.action) { e.preventDefault(); ACTIONS['retry-sync'](); } });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.id === 'syncChip' && e.target.dataset.action === 'retry-sync') { e.preventDefault(); ACTIONS['retry-sync'](); } });
 const FORMS = {
   'dl-save': f => dlSubmit(f),
   'dl-dev': f => dlSubmitDev(f),
@@ -13418,7 +13457,7 @@ if (mqDark && mqDark.addEventListener) mqDark.addEventListener('change', updateT
 applyTheme();
 
 /* ---- Scroll-edge fades: show that a row of chips or tabs scrolls sideways ---- */
-const SCROLL_ROWS = '.quick,.seg,.con-seg,.strip-wrap,.hub-strip';
+const SCROLL_ROWS = '.quick,.seg,.con-seg,.strip-wrap,.hub-strip,.chips-scroll';
 const seenRows = new WeakSet();
 function updateRowFade(el){
   const max = el.scrollWidth - el.clientWidth;
