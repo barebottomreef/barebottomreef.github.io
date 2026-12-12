@@ -1,7 +1,7 @@
 {
   "name": "BBR Console",
   "short_name": "BBR Console",
-  "description": "Reef and aquarium log: water tests, tasks, dosing, livestock, gear, ICP results and live sensors.",
+  "description": "Reef and aquarium log: water tests, tasks, dosing, livestock, gear, ICP results and equipment logs.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -19,6 +19,6 @@
   "shortcuts": [
     {"name": "Today", "url": "./#today", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
     {"name": "Tasks", "url": "./#tasks", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
-    {"name": "Live sensors", "url": "./#sensors", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
+    {"name": "Equipment logs", "url": "./#devlogs", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
   ]
 }

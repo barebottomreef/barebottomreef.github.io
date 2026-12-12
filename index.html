@@ -4261,7 +4261,8 @@ function migrate(c){
   if (c.layout && Array.isArray(c.layout.nodes)) for (const n of c.layout.nodes) { delete n._g; delete n._by; }
   { let ch = 0; if (typeof dedupeTasks === 'function' && dedupeTasks(c)) ch = 1;
     if (!c.prefs.b21) { c.prefs.b21 = 1; ch = 1; if (c.prefs.fs === 's') c.prefs.fs = 'm'; if (c.order && c.order.today) delete c.order.today;
-      if (c.sensors && Array.isArray(c.sensors.list) && c.sensors.list.some(x => x && !x.demo)) c.prefs.expSensors = true; }
+      }
+    if (!c.prefs.b22) { c.prefs.b22 = 1; ch = 1; c.prefs.expSensors = false; }
     if (ch && typeof MIG === 'object' && MIG) MIG.save = true; }
   if (!c.tanks.some(t => t.id === c.active)) c.active = c.tanks[0].id;
   return c;
@@ -4566,6 +4567,7 @@ let CHARTS = {};
 function applyFs(v){ const r = document.documentElement; if (!v || v === 'm') r.removeAttribute('data-fs'); else r.setAttribute('data-fs', v); try { if (!v || v === 'm') localStorage.removeItem('reef-fs'); else localStorage.setItem('reef-fs', v); } catch (e) {} }
 function setTextSize(v){ applyFs(v); if (S.config) { S.config.prefs.fs = v; saveConfig(); } document.querySelectorAll('[data-action="text-size"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v))); }
 function render(){
+  if (ROUTE === 'sensors' && S.config && !expSensors()) { ROUTE = 'today'; try { history.replaceState(null, '', '#today'); } catch (e) {} }
   if (S.config && S.config.prefs.theme && S.config.prefs.theme !== THEME.pref) setTheme(S.config.prefs.theme, false);
   if (S.config && S.config.prefs.fs && !APP.fsChecked) { APP.fsChecked = true; let ls = null; try { ls = localStorage.getItem('reef-fs'); } catch (e) {} if (!ls && S.config.prefs.fs !== (document.documentElement.getAttribute('data-fs') || 'm')) applyFs(S.config.prefs.fs); }
   renderHeader();
@@ -11337,7 +11339,7 @@ function sensErrText(e){
   return 'Couldn’t read the sensors' + (code ? ` (${code})` : '') + '.';
 }
 function sensTick(){
-  if (!S.config || document.hidden) return;
+  if (!S.config || document.hidden || !expSensors()) return;
   const demos = sensCfg().list.filter(sensIsDemo);
   if (demos.length) { const t = Date.now(); sensIngest(demos.map(sn => [t, sn.key, demoValue(sn.key, t)]), true); }
   if (sensFeedOn()) sensFetch(false); else { sensEvaluate(); if (demos.length) sensRefresh(); }
@@ -11345,10 +11347,11 @@ function sensTick(){
 }
 function sensAfterRender(){
   if (!S.config) return;
+  if (!expSensors()) { if (SENS.timer) { clearInterval(SENS.timer); SENS.timer = null; SENS.ms = 0; } return; }
   const want = Math.max(1, +sensCfg().feed.every || 2) * 60000; const demo = sensCfg().list.some(sensIsDemo); const ms = demo ? Math.min(want, 30000) : want;
   if (!SENS.timer || SENS.ms !== ms) { clearInterval(SENS.timer); SENS.ms = ms; SENS.timer = setInterval(sensTick, ms); if (!SENS.started) { SENS.started = true; setTimeout(sensTick, 1200); } }
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && S.config && SENS.started) sensTick(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.config && SENS.started && expSensors()) sensTick(); });
 
 /* ---------- State and alerts ---------- */
 function sensState(sn){
