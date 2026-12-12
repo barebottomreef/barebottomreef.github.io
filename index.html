@@ -24,7 +24,7 @@
 /* Layout idea: an instrument panel for a reef. Condensed numerals read like a controller display; each
    water parameter carries its own reagent-style color, and every reading sits on a ruler against its target. */
 :root{
-  --bg:#edf2f2; --surface:#ffffff; --surface-2:#f4f8f8; --ink:#0c2128; --muted:#55696f; --line:#d3dfe1;
+  --bg:#edf2f2; --surface:#ffffff; --surface-2:#f4f8f8; --ink:#0c2128; --muted:#4a5e64; --line:#d3dfe1;
   --accent:#3438c9; --accent-ink:#ffffff; --accent-soft:#e6e7fa;
   --ok:#0e6a40; --warn:#8f5b00; --bad:#b02a2a;
   --c-alk:#c58500; --c-ca:#d9503a; --c-mg:#7656d2; --c-ph:#0f9883; --c-no3:#c93589; --c-po4:#2775b6; --c-sal:#5a7584; --c-temp:#5f9020;
@@ -36,7 +36,7 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#071217; --surface:#0e1e25; --surface-2:#122630; --ink:#e2edef; --muted:#8fa4ab; --line:#20363f;
+    --bg:#071217; --surface:#0e1e25; --surface-2:#122630; --ink:#e2edef; --muted:#a9bcc2; --line:#20363f;
     --accent:#9a9dff; --accent-ink:#0b0f33; --accent-soft:#1c2152;
     --ok:#3fcf8e; --warn:#e9a83b; --bad:#ff6d6d;
     --c-alk:#e9b33c; --c-ca:#ff7a5f; --c-mg:#a88eff; --c-ph:#3fd2b7; --c-no3:#f26db4; --c-po4:#5ba9ee; --c-sal:#96afbc; --c-temp:#9dc852;
@@ -46,7 +46,7 @@
   }
 }
 :root[data-theme="dark"]{
-  --bg:#071217; --surface:#0e1e25; --surface-2:#122630; --ink:#e2edef; --muted:#8fa4ab; --line:#20363f;
+  --bg:#071217; --surface:#0e1e25; --surface-2:#122630; --ink:#e2edef; --muted:#a9bcc2; --line:#20363f;
   --accent:#9a9dff; --accent-ink:#0b0f33; --accent-soft:#1c2152;
   --ok:#3fcf8e; --warn:#e9a83b; --bad:#ff6d6d;
   --c-alk:#e9b33c; --c-ca:#ff7a5f; --c-mg:#a88eff; --c-ph:#3fd2b7; --c-no3:#f26db4; --c-po4:#5ba9ee; --c-sal:#96afbc; --c-temp:#9dc852;
@@ -1446,6 +1446,61 @@ html.wall #main{max-width:none;padding:0}
 .dl-uprow span,.dl-uprow b,.dl-card b,.page-title h1,.dl-sum{overflow-wrap:anywhere;min-width:0}
 .dl-uprow>span{flex:1}
 .page-title button.back{background:none;border:0;padding:0;font-family:inherit;color:var(--link,var(--accent));cursor:pointer;box-shadow:none}
+
+/* Build 21: photo fallbacks, combined reminders, More grid, tables, polish */
+.fb{display:grid;place-items:center;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;flex:none;overflow:hidden}
+.fb svg{width:54%;height:54%}
+.thumb.fb{width:58px;height:58px;border-radius:10px;border:0}
+.photo-grid .fb{width:100%;height:100%}
+.ephotos .fb{width:76px;height:76px;border-radius:9px}
+.hero-photo.fb{width:100%;height:170px;border-radius:12px}
+.hero-photo.fb svg{width:64px;height:64px}
+.cam-tile .fb,.cam-big .fb,.cam-hist .fb{width:100%;height:100%;min-height:90px}
+.lib-card{grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:start}
+.lib-tx{display:grid;gap:5px;min-width:0}
+.lib-ic .fb,.lib-ic img{width:42px;height:42px;border-radius:11px;object-fit:cover;display:block}
+.task-meta .grp{font-weight:700;color:var(--ink)}
+.dupn{margin-left:4px;vertical-align:1px}
+.tiles.more2{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:1100px){.tiles.more2{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.more2 .tile{min-height:64px;grid-template-columns:32px minmax(0,1fr);column-gap:10px;row-gap:4px;align-items:center;align-content:center;padding:10px 12px}
+.more2 .tile .gi{--gs:32px;border-radius:9px}
+.more2 .tile b{font-size:calc(16.5px*var(--fz));line-height:1.08;overflow-wrap:anywhere}
+.more2 .tile > span:last-child{grid-column:1 / -1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:calc(13px*var(--fz))}
+.eqp-legend li{background:var(--surface-2);border-radius:999px;padding:3px 10px 3px 8px;white-space:normal;overflow-wrap:anywhere}
+.eqp-ctrl .hub-strip,[data-sid="devices"] .hub-strip{flex-wrap:wrap;overflow:visible}
+[data-sid="devices"] .hub-chip{max-width:100%;white-space:normal;text-align:left}
+.eqp-ctrl .hub-chip{max-width:100%;white-space:normal;text-align:left}
+.eqp-now small:last-child{max-width:none}
+.hc{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;text-align:left;cursor:pointer;align-items:center;width:100%}
+.hc-s{display:flex;align-items:center;gap:8px;min-width:0}
+.hc-s .ring{width:44px;height:44px}
+.hc-s > span{display:grid;gap:3px;min-width:0}
+.hc-f,.hc-n{grid-column:1 / -1;font-size:calc(14px*var(--fz));color:var(--muted);overflow-wrap:anywhere}
+.hc-f b,.hc-n b{color:var(--ink)}
+.sum-chip{border:0;background:none;padding:0;margin:0;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;min-height:28px}
+.exp-list{display:grid;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.exp-row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:11px 14px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;color:var(--ink);width:100%;min-height:52px;font:inherit}
+.exp-row:last-child{border-bottom:0}
+.exp-row:hover{background:var(--surface-2)}
+.er-l{display:grid;gap:2px;min-width:0}
+.er-l b{font-weight:700;overflow-wrap:anywhere}
+.er-l small,.er-r small{color:var(--muted);font-size:calc(13px*var(--fz))}
+.er-r{display:grid;gap:2px;text-align:right;flex:none;max-width:46%}
+.er-r b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.er-r b.bad{color:var(--bad)} .er-r b.ok{color:var(--ok)}
+.exp-priv{justify-content:flex-end}
+.exp-priv .btn svg{width:18px;height:18px}
+.sticky1 th:first-child,.sticky1 td:first-child{position:sticky;left:0;z-index:1;background:var(--surface);box-shadow:1px 0 0 var(--line)}
+.sticky1 thead th:first-child{z-index:3;top:0}
+.sticky1 tr.actrow td:first-child{background:color-mix(in srgb,var(--kc) 9%,var(--surface))}
+.eq3d-coach{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(5,10,16,.74);color:#eef4fa;font-weight:700;pointer-events:none;transition:opacity .45s;animation:coachIn .5s .6s ease both;white-space:nowrap;z-index:2;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.eq3d-coach.out{opacity:0}
+.eq3d-coach svg{width:26px;height:26px;flex:none}
+@keyframes coachIn{from{opacity:0;transform:translate(-50%,-38%)}}
+@media (prefers-reduced-motion:reduce){.eq3d-coach{animation:none}}
+.ai-card{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ai-card > div{display:grid;gap:2px;min-width:0;flex:1 1 220px}
 
 /* Report for your AI */
 .rpt{display:grid;gap:12px}
@@ -4155,7 +4210,7 @@ function fmtNum(v, dec){ if (v == null || isNaN(v)) return '–'; return dec == 
 const PLURAL = {cup:'cups', cube:'cubes', pinch:'pinches', scoop:'scoops', sheet:'sheets'};
 const un = (u, n) => (n != null && +n !== 1 && PLURAL[u]) ? PLURAL[u] : (u || '');
 function fmtAmt(v){ if (v == null || isNaN(v)) return '–'; v = +v; return v < 10 ? String(+v.toFixed(1)) : String(Math.round(v)); }
-const money = v => (+v || 0).toLocaleString('en-US', {style:'currency', currency:'USD'});
+const money = v => moneyHidden() ? '$•••' : (+v || 0).toLocaleString('en-US', {style:'currency', currency:'USD'});
 function everyLabel(n){ n = +n; if (n === 1) return 'day'; if (n === 7) return 'week'; if (n === 14) return '2 weeks'; if (n === 30) return 'month'; if (n === 365) return 'year'; if (n % 30 === 0) return `${n/30} months`; return `${n} days`; }
 function relDue(d){
   const now = new Date(); const diff = Math.round((startOfDay(d) - startOfDay(now)) / DAY);
@@ -4204,6 +4259,10 @@ function migrate(c){
   }
   for (const t of c.tasks) { t.sched = t.sched || 'dynamic'; }
   if (c.layout && Array.isArray(c.layout.nodes)) for (const n of c.layout.nodes) { delete n._g; delete n._by; }
+  { let ch = 0; if (typeof dedupeTasks === 'function' && dedupeTasks(c)) ch = 1;
+    if (!c.prefs.b21) { c.prefs.b21 = 1; ch = 1; if (c.prefs.fs === 's') c.prefs.fs = 'm'; if (c.order && c.order.today) delete c.order.today;
+      if (c.sensors && Array.isArray(c.sensors.list) && c.sensors.list.some(x => x && !x.demo)) c.prefs.expSensors = true; }
+    if (ch && typeof MIG === 'object' && MIG) MIG.save = true; }
   if (!c.tanks.some(t => t.id === c.active)) c.active = c.tanks[0].id;
   return c;
 }
@@ -4419,7 +4478,7 @@ function advanceTask(t, at){
   else t.nextDue = toLocalStr(atTime(addDays(startOfDay(atD), t.every), t.time));
   if (t.until && parseLocal(t.nextDue) >= addDays(parseLocal(t.until + 'T00:00'), 1)) t.ended = true;
 }
-function completeTask(t, at){ t.lastDone = at; if (t.kind !== 'media') advanceTask(t, at); if (t.rodiStage != null) rodiStageDone(t, at); saveConfig(); }
+function completeTask(t, at){ t.lastDone = at; if (t.kind !== 'media') advanceTask(t, at); if (t.rodiStage != null) rodiStageDone(t, at); grpFollow(t, at); saveConfig(); }
 function dueByEndOfToday(t){ return parseLocal(t.nextDue) < addDays(startOfDay(new Date()), 1); }
 function itemExpCat(it){
   if (it.group === 'livestock') return ({fish:'fish', sps:'corals', lps:'corals', soft:'corals', invert:'inverts', macro:'plants', phyto:'plants', pods:'inverts'})[it.type] || 'misc';
@@ -4501,7 +4560,7 @@ const ROUTES = ['today','tasks','reef','charts','more','cultures','identify','re
 let ROUTE = 'today';
 const tabOf = r => ['today','tasks','reef','charts'].includes(r) ? r : 'more';
 function route(){ const h = (location.hash || '').slice(1); ROUTE = ROUTES.includes(h) ? h : 'today'; }
-window.addEventListener('hashchange', () => { route(); render(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => onRouteChange());
 let CHARTS = {};
 
 function applyFs(v){ const r = document.documentElement; if (!v || v === 'm') r.removeAttribute('data-fs'); else r.setAttribute('data-fs', v); try { if (!v || v === 'm') localStorage.removeItem('reef-fs'); else localStorage.setItem('reef-fs', v); } catch (e) {} }
@@ -4527,6 +4586,8 @@ function render(){
   if (ARR.on) decorateSortables();
   motionAfterRender();
   sensAfterRender();
+  b21After();
+  tabCacheSave();
 }
 function renderHeader(){
   const sel = $('#tankSel'), vol = $('#tankVol');
@@ -4589,7 +4650,13 @@ function quickLog(){
 }
 function taskRow(t, opts = {}){
   const d = parseLocal(t.nextDue); const r = relDue(d); const tank = tankById(t.tank);
+  const g = opts.group; const ids = g ? g.tasks.map(x => x.id) : null; const miss = t.ended ? 0 : Math.max(0, ...(g ? g.tasks : [t]).map(taskMissed)); const tit = itemById(t.item);
+  const others = g ? [...new Set(g.tasks.filter(x => normT(x.title) !== normT(t.title)).map(x => x.title))] : [];
+  const inames = g ? [...new Set(g.tasks.map(x => (itemById(x.item) || {}).name).filter(Boolean))] : (tit && !normT(t.title).includes(normT(tit.name)) ? [tit.name] : []);
   const meta = [
+    g ? `<span class="grp">${g.tasks.length} reminders combined</span>` : '',
+    inames.length ? esc(inames.length > 3 ? inames.slice(0, 3).join(', ') + ` +${inames.length - 3} more` : inames.join(', ')) : '',
+    others.length ? 'also covers ' + esc(others.join(', ')) : '',
     t.kind === 'feed' && t.food ? esc(t.food) : '',
     t.amount != null && t.amount !== '' ? `${fmtNum(t.amount)} ${esc(un(t.unit, t.amount))}` : '',
     t.kind === 'media' ? (t.lastDone ? '' : 'Log the last change') : `every ${everyLabel(t.every)}`,
@@ -4601,9 +4668,9 @@ function taskRow(t, opts = {}){
     <span class="stripe"></span>
     <button class="task-main" type="button" data-action="open-task" data-id="${esc(t.id)}">
       <span class="task-title">${esc(t.title)}</span>
-      <span class="task-meta">${t.ended ? '<span class="pill neutral">Ended</span>' : `<span class="due ${r.cls}">${r.label}</span>`}${meta ? ' · ' + meta : ''}${opts.compact ? cal : ''}</span>
+      <span class="task-meta">${t.ended ? '<span class="pill neutral">Ended</span>' : miss ? `<span class="due bad">Due · ${miss} missed</span>` : `<span class="due ${r.cls}">${r.label}</span>`}${meta ? ' · ' + meta : ''}${opts.compact ? cal : ''}</span>
     </button>
-    ${opts.compact ? (opts.edit ? `<div class="task-acts"><button class="btn small" type="button" data-action="edit-task" data-id="${esc(t.id)}" aria-label="Edit ${esc(t.title)}">Edit</button></div>` : '') : `<div class="task-acts"><button class="btn small primary" type="button" data-action="done" data-id="${esc(t.id)}">Done</button><button class="btn small ghost" type="button" data-action="skip" data-id="${esc(t.id)}" aria-label="Skip ${esc(t.title)}">Skip</button></div>`}
+    ${opts.compact ? (opts.edit ? `<div class="task-acts"><button class="btn small" type="button" data-action="edit-task" data-id="${esc(t.id)}" aria-label="Edit ${esc(t.title)}">Edit</button></div>` : '') : `<div class="task-acts"><button class="btn small primary" type="button" data-action="done" data-id="${esc(t.id)}"${ids ? ` data-ids="${ids.join(',')}"` : ''}>Done</button><button class="btn small ghost" type="button" data-action="skip" data-id="${esc(t.id)}"${ids ? ` data-ids="${ids.join(',')}"` : ''} aria-label="Skip ${esc(t.title)}">Skip</button></div>`}
   </div>`;
 }
 
@@ -4649,13 +4716,13 @@ function viewToday(){
   const off = readings.filter(x => status(x.p, x.r.v).cls !== 'ok');
   const lastTest = entriesFor(tank.id, null, null, 'test').pop();
   const media = c.items.filter(i => i.group === 'media' && i.tank === tank.id);
-  const dueN = past.length + today.length;
+  const pastG = groupTasks(past), todayG = groupTasks(today); const dueN = pastG.length + todayG.length;
   const sub = [
-    past.length ? `<b class="due bad">${past.length} past due</b>` : '',
-    readings.length ? (off.length ? `${off.map(x => esc(x.p.short) + ' ' + status(x.p, x.r.v).label.toLowerCase()).join(', ')}` : `All ${readings.length} tested parameters in range`) : 'No water tests logged yet',
+    pastG.length ? `<b class="due bad">${pastG.length} past due</b>` : '',
+    readings.length ? (off.length ? `${off.map(x => `<button class="sum-chip" type="button" data-action="param-open" data-k="${esc(x.p.key)}" aria-label="${esc(x.p.name)} ${esc(status(x.p, x.r.v).label.toLowerCase())}: open its readings">${esc(x.p.short)} ${esc(status(x.p, x.r.v).label.toLowerCase())}</button>`).join(', ')}` : `All ${readings.length} tested parameters in range`) : 'No water tests logged yet',
     lastTest ? `last test ${fmtDate(parseLocal(lastTest.at))}` : '',
   ].filter(Boolean).map(x => `<span class="nw">${x}</span>`).join(' · ');
-  const list = (arr) => `<div class="list">${arr.map(t => taskRow(t, {showTank:true})).join('')}</div>`;
+  const list = (arr) => `<div class="list">${groupRows(arr, {showTank:true})}</div>`;
   const W = (id, h) => h && h.trim() ? `<div class="tsec" data-skey="today" data-sid="${id}">${h}</div>` : '';
   return `
   <section class="summary">
@@ -4664,23 +4731,23 @@ function viewToday(){
     <div class="sum-acts"><button class="btn small primary" type="button" data-action="log-test"><span aria-hidden="true">+</span> Log a test</button><span class="sum-ic">${motionBtn('animation', true)}${arrangeBtn(true)}</span></div>
   </section>
   ${vacationBanner()}
-  <div id="sensAlertSlot">${sensAlertBanner(tank)}</div>
+  <div id="sensAlertSlot">${expSensors() ? sensAlertBanner(tank) : ''}</div>
   <div class="tsecs">
   ${W('shortcuts', shortcutsHtml())}
-  ${W('setup', setupTodayHtml(tank))}
   ${W('past', past.length ? `<section class="section"><div class="sec-head"><h2>Past due</h2></div>${list(past)}</section>` : '')}
   ${W('tasks', `<section class="section">
     <div class="sec-head"><h2>Today’s tasks</h2><a class="small" href="#tasks">All tasks</a></div>
     ${today.length ? list(today) : `<div class="empty"><span>${soon.length ? `Nothing else due today. Next up: <b>${esc(soon[0].title)}</b>, ${relDue(parseLocal(soon[0].nextDue)).label.toLowerCase()}.` : 'No tasks yet. Add gear, livestock or supplements under My Reef and pick the reminders you want.'}</span></div>`}
   </section>`)}
-  ${W('health', pulseHtml(tank))}
-  ${W('dosing', dosingTodayHtml(tank))}
-  ${W('sensors', sensorsTodayHtml(tank))}
-  ${W('devices', hubStrip())}
   ${W('water', `<section class="section">
     <div class="sec-head"><h2>Water chemistry <span class="sweep-lab" id="sweepLab" aria-live="off"></span></h2><span class="sec-acts"><button class="btn small" type="button" data-action="hub-capture">Read a screenshot</button><button class="btn small" type="button" data-action="log-test">Log a test</button><button class="btn small" type="button" data-action="chem-share">Share</button></span></div>
     <div class="vials">${params.map(p => vialTile(p, tank)).join('')}</div>
   </section>`)}
+  ${W('health', healthCompactHtml(tank))}
+  ${W('setup', setupTodayHtml(tank))}
+  ${W('dosing', dosingTodayHtml(tank))}
+  ${W('devices', hubStrip())}
+  ${W('sensors', expSensors() ? sensorsTodayHtml(tank) : '')}
   ${W('nutrients', nutTodayHtml(tank))}
   ${W('cams', camsTodayHtml(tank))}
   ${W('lightflow', lightFlowTodayHtml(tank))}
@@ -4693,7 +4760,7 @@ function viewToday(){
     ${media.length ? `<div class="media-grid">${media.map(mediaCard).join('')}</div>`
       : `<div class="empty"><span>Track carbon, GFO and other media. Add the media you run, then log each change with the amount; the app works out the next change date from the amount and your system volume.</span><button class="btn small" type="button" data-action="add-item" data-group="media">Add filter media</button></div>`}
   </section>`)}
-  ${W('upcoming', soon.length ? `<section class="section"><div class="sec-head"><h2>Upcoming</h2><span class="muted small">Next 7 days</span></div><div class="list">${soon.map(t => taskRow(t, {showTank:true, compact:true})).join('')}</div></section>` : '')}
+  ${W('upcoming', soon.length ? `<section class="section"><div class="sec-head"><h2>Upcoming</h2><span class="muted small">Next 7 days</span></div><div class="list">${groupRows(soon, {showTank:true, compact:true})}</div></section>` : '')}
   </div>`;
 }
 
@@ -4709,8 +4776,8 @@ function occurrences(t, from, to){
 function viewTasks(){
   const c = S.config; const k = UI.taskKind; const today = startOfDay(new Date()); const end = addDays(today, 14);
   const all = c.tasks.filter(t => k === 'all' || t.kind === k);
-  const perDay = Array.from({length:14}, () => []);
-  for (const t of all) for (const d of occurrences(t, today, end)) { const i = Math.floor((startOfDay(d) - today) / DAY); if (i >= 0 && i < 14) perDay[i].push(t.kind); }
+  const perDay = Array.from({length:14}, () => []); const seenDay = Array.from({length:14}, () => new Set());
+  for (const t of all) for (const d of occurrences(t, today, end)) { const i = Math.floor((startOfDay(d) - today) / DAY); const k2 = t.tank + '|' + t.kind + '|' + normT(t.title); if (i >= 0 && i < 14 && !seenDay[i].has(k2)) { seenDay[i].add(k2); perDay[i].push(t.kind); } }
   const strip = perDay.map((ks, i) => { const d = addDays(today, i); ks.sort((a, b) => TASK_KINDS.indexOf(a) - TASK_KINDS.indexOf(b));
     return `<div class="sday${i === 0 ? ' today' : ''}" aria-label="${DOW[d.getDay()]} ${fmtDate(d)}: ${ks.length} due"><span class="dw">${DOW[d.getDay()]}</span><span class="dn">${d.getDate()}</span><span class="dots">${ks.slice(0, 15).map(x => `<span class="dot" style="--kc:var(--${KINDS[x].color})"></span>`).join('')}</span>${ks.length > 15 ? `<span class="muted small">+${ks.length - 15}</span>` : ''}</div>`; }).join('');
   const counts = {}; for (const t of c.tasks) if (!t.ended) counts[t.kind] = (counts[t.kind] || 0) + 1;
@@ -4718,7 +4785,7 @@ function viewTasks(){
   const notInCal = liveTasks().filter(t => !t.cal).length;
   const kinds = k === 'all' ? TASK_KINDS : [k];
   const groups = kinds.map(kk => { const list = c.tasks.filter(t => t.kind === kk && !t.ended).sort(byDue); if (!list.length) return '';
-    return `<section class="section"><div class="sec-head"><h2><span class="dot" style="--kc:var(--${KINDS[kk].color})"></span>${KINDS[kk].label}</h2><span class="muted small">${list.length}</span></div><div class="list">${list.map(t => taskRow(t, {showTank:true, compact:true, showLast:true})).join('')}</div></section>`; }).join('');
+    return `<section class="section"><div class="sec-head"><h2><span class="dot" style="--kc:var(--${KINDS[kk].color})"></span>${KINDS[kk].label}</h2><span class="muted small">${groupTasks(list).length}</span></div><div class="list">${groupRows(list, {showTank:true, compact:true, showLast:true})}</div></section>`; }).join('');
   const ended = all.filter(t => t.ended);
   return `
   <section class="section">
@@ -4738,7 +4805,7 @@ function entrySummary(e){
   if (e.t === 'test') { const ps = getParams(e.tank); return ps.filter(p => e.values && e.values[p.key] != null).map(p => `${esc(p.short)} ${fmtNum(e.values[p.key], p.dec)}${p.unit && p.unit !== 'SG' ? ' ' + esc(p.unit) : ''}`).join(' · ') || 'Test'; }
   if (e.t === 'dose') return `${esc(e.name || 'Dose')}${e.amount != null ? ` — ${fmtNum(e.amount)} ${esc(e.unit)}` : ''}`;
   if (e.t === 'feed') { const tgt = itemById(e.target); return `${esc(e.food || 'Feeding')}${e.amount != null ? ` — ${fmtNum(e.amount)} ${esc(un(e.unit, e.amount))}` : ''}${tgt ? ` · ${esc(tgt.name)}` : ''}`; }
-  if (e.t === 'maint' || e.t === 'misc') { const it = itemById(e.item); return `${esc(e.title || KINDS[e.t].label)}${e.amount != null ? ` — ${fmtNum(e.amount)} ${esc(e.unit)}` : ''}${it ? ` · ${esc(it.name)}` : ''}`; }
+  if (e.t === 'maint' || e.t === 'misc') { const nm = entryItemNames([e]); return `${esc(e.title || KINDS[e.t].label)}${e.amount != null ? ` — ${fmtNum(e.amount)} ${esc(e.unit)}` : ''}${nm.length ? ` · ${esc(nm.join(', '))}` : ''}`; }
   if (e.t === 'water') return `Water change${e.amount != null ? ` — ${fmtNum(e.amount)} ${esc(e.unit)}` : ''}`;
   if (e.t === 'media') return `${esc(e.name)} — ${fmtAmt(e.amount)} ${esc(un(e.unit, e.amount))} · change by ${fmtDate(parseLocal(e.due))} (${e.lifeDays} days)`;
   if (e.t === 'skip') return `${esc(e.title)} (${KINDS[e.kind] ? KINDS[e.kind].label.toLowerCase() : 'task'})`;
@@ -4748,27 +4815,29 @@ function entrySummary(e){
   if (e.t === 'journal') { const it = itemById(e.item); return `${e.status ? `<span class="pill ${STATUS_CLS[e.status] || 'neutral'}">${esc(e.status)}</span> ` : ''}${it ? `<b>${esc(it.name)}</b> ` : ''}${esc(e.text || '')}`; }
   return '';
 }
-function entryRow(e){
-  const d = parseLocal(e.at);
-  const photos = e.t === 'journal' && e.photos && e.photos.length ? `<span class="ephotos">${e.photos.slice(0, 4).map(id => { const p = photoById(id); return p ? `<img src="${esc(photoSrc(p))}" alt="" loading="lazy">` : ''; }).join('')}</span>` : '';
+function entryRow(e, grp){
+  const d = parseLocal(e.at); const many = grp && grp.length > 1;
+  const photos = e.t === 'journal' && e.photos && e.photos.length ? `<span class="ephotos">${e.photos.slice(0, 4).map(id => { const p = photoById(id); return p ? photoImg(p, '', '', 'image') : ''; }).join('')}</span>` : '';
   return `<button class="entry" type="button" data-action="open-entry" data-id="${esc(e.id)}" style="--kc:var(--${KINDS[e.t].color})">
     <span class="stripe"></span><span class="etime">${fmtTime(d)}</span>
-    <span class="etext"><span class="ekind">${KINDS[e.t].label}</span><span class="ebody">${entrySummary(e)}</span>${photos}${e.note ? `<span class="muted small">${esc(e.note)}</span>` : ''}</span>
+    <span class="etext"><span class="ekind">${KINDS[e.t].label}</span><span class="ebody">${many && ['maint', 'misc', 'skip'].includes(e.t) ? (() => { const nm = entryItemNames(grp); return `${esc(e.title || KINDS[e.t].label)}${nm.length ? ` · ${esc(nm.join(', '))}` : ''}`; })() : entrySummary(e)}${many ? ` <span class="pill neutral dupn" title="Logged ${grp.length} times at once">×${grp.length}</span>` : ''}</span>${photos}${e.note ? `<span class="muted small">${esc(e.note)}</span>` : ''}</span>
   </button>`;
 }
 function entryList(list){
   let html = '', lastDay = '';
-  for (const e of list) {
+  for (let i = 0; i < list.length; i++) {
+    const e = list[i]; const key = entryDupKey(e); let n = 1;
+    while (i + n < list.length && entryDupKey(list[i + n]) === key) n++;
     const day = e.at.slice(0, 10);
     if (day !== lastDay) { if (lastDay) html += '</div>'; const d = parseLocal(e.at); html += `<div class="day-head">${DOW[d.getDay()]} ${fmtDateY(d)}</div><div class="list">`; lastDay = day; }
-    html += entryRow(e);
+    html += entryRow(e, n > 1 ? list.slice(i, i + n) : null); i += n - 1;
   }
   return lastDay ? html + '</div>' : '';
 }
 function viewTimeline(){
   const tank = activeTank(); const f = UI.logFilter;
   let list = entriesFor(tank.id, null, null, f === 'all' ? null : f).reverse();
-  if (UI.logItem) list = list.filter(e => e.item === UI.logItem || e.target === UI.logItem);
+  if (UI.logItem) list = list.filter(e => e.item === UI.logItem || e.target === UI.logItem || (e.items || []).includes(UI.logItem));
   const total = list.length; list = list.slice(0, UI.logLimit);
   const counts = {}; for (const e of entriesFor(tank.id)) counts[e.t] = (counts[e.t] || 0) + 1;
   const chip = (k, label) => `<button class="chip-btn" type="button" data-action="log-filter" data-f="${k}" aria-pressed="${f === k}">${k !== 'all' ? `<span class="dot" style="--kc:var(--${KINDS[k].color})"></span>` : ''}${label}</button>`;
@@ -4819,11 +4888,12 @@ function itemCard(it){
   if (it.sex) extra = [sexText(it), extra].filter(Boolean).join(' · ');
   if (it.group === 'food' && it.size) extra = esc(it.size);
   if (it.group === 'livestock') { const gr = latestGrowth(it.id); if (gr) extra = [extra, `${fmtNum(gr.size)} ${esc(gr.unit)}`].filter(Boolean).join(' · '); }
+  if (it.group === 'equipment' && dlDevs().some(d => d.item === it.id)) extra = [extra, '<span class="pill ok">Logs</span>'].filter(Boolean).join(' ');
   if (it.gone) extra = [it.gone === 'lost' ? '<span class="pill bad">Died</span>' : '<span class="pill neutral">Sold</span>', extra].filter(Boolean).join(' ');
   const p = photoById(it.photo);
   const ageLabel = it.group === 'livestock' ? 'in tank' : it.group === 'equipment' ? 'installed' : 'added';
-  return `<button class="card item${p ? '' : ' nothumb'}${it.gone ? ' gone' : ''}" type="button" data-action="open-item" data-id="${esc(it.id)}" data-skey="items-${it.group}" data-sid="${esc(it.id)}">
-    ${p ? `<img class="thumb" src="${esc(photoSrc(p))}" alt="" loading="lazy">` : ''}
+  return `<button class="card item${it.gone ? ' gone' : ''}" type="button" data-action="open-item" data-id="${esc(it.id)}" data-skey="items-${it.group}" data-sid="${esc(it.id)}">
+    ${photoImg(p, 'thumb', '', fbKind(it))}
     <span class="itext">
       <span class="iname">${esc(it.name)}${(() => { const l = it.group === 'livestock' ? itemCompat(it) : null; return l && l !== 'unknown' ? ' ' + cmpIcon(l) : ''; })()}</span>
       <span class="imeta">${[it.brand ? esc(it.brand) : esc(typeLabel), extra].filter(Boolean).join(' · ')}</span>
@@ -4964,7 +5034,7 @@ function chartsParams(tank, from, to, bins){
     </article>`;
   }).join('');
   const shown = params.filter(p => tests.some(e => e.values && e.values[p.key] != null));
-  const table = tests.length ? `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Time</th>${shown.map(p => `<th>${esc(p.short)}</th>`).join('')}</tr></thead><tbody>${tests.slice().reverse().map(e => { const d = parseLocal(e.at); return `<tr><td><button class="tbl-edit" type="button" data-action="open-entry" data-id="${esc(e.id)}" aria-label="Edit the test from ${fmtDateY(d)} at ${fmtTime(d)}">${fmtDateY(d)}${ICON_EDIT}</button></td><td>${fmtTime(d)}</td>${shown.map(p => { const v = e.values[p.key]; const st = v != null ? status(p, +v) : null; return `<td class="${st && st.cls !== 'ok' ? 'oor' : ''}">${v != null ? fmtNum(v, p.dec) : ''}</td>`; }).join('')}</tr>`; }).join('')}</tbody></table></div>` : `<div class="empty">No tests in this period.</div>`;
+  const table = tests.length ? `<div class="table-wrap"><table class="sticky1"><thead><tr><th>Date</th><th>Time</th>${shown.map(p => `<th>${esc(p.short)}</th>`).join('')}</tr></thead><tbody>${tests.slice().reverse().map(e => { const d = parseLocal(e.at); return `<tr><td><button class="tbl-edit" type="button" data-action="open-entry" data-id="${esc(e.id)}" aria-label="Edit the test from ${fmtDateY(d)} at ${fmtTime(d)}">${fmtDateY(d)}${ICON_EDIT}</button></td><td>${fmtTime(d)}</td>${shown.map(p => { const v = e.values[p.key]; const st = v != null ? status(p, +v) : null; return `<td class="${st && st.cls !== 'ok' ? 'oor' : ''}">${v != null ? fmtNum(v, p.dec) : ''}</td>`; }).join('')}</tr>`; }).join('')}</tbody></table></div>` : `<div class="empty">No tests in this period.</div>`;
   return `<section class="section chem-sec"><div class="sec-head"><h2>Water chemistry <button class="info-btn" type="button" data-action="info-toggle" aria-controls="chemInfo" aria-expanded="false" aria-label="How to read these charts">i</button></h2><span class="sec-acts">${shown.length ? `<button class="btn small" type="button" data-action="chart-play-all" aria-pressed="false"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l10.5-6.5z"/><path class="i-stop" d="M7 7h10v10H7z"/></svg><span> Play all</span></button><button class="btn small" type="button" data-action="chart-console">Console</button>` : ''}<button class="btn small" type="button" data-action="log-test">Log a test</button></span></div><p class="muted small info-note" id="chemInfo" hidden>Shaded bands are your targets; red-ringed points are out of range. Tap ▶ to watch a chart move through your readings in date order, or open the console to see them all at once.</p><div class="chart-grid">${chem}</div></section>
   ${chartsRodi(from, to, bins)}
   <section class="section"><div class="sec-head"><h2>Test readings</h2><span class="muted small">Out-of-range values in red · tap a date to fix or delete it</span></div>${table}</section>`;
@@ -4980,7 +5050,7 @@ function chartsAnalytics(tank, from, to, bins){
   const aChips = actKinds.map(k => `<button class="chip-btn" type="button" data-action="a-act" data-k="${k}" aria-pressed="${UI.aActs.includes(k)}"><span class="dot" style="--kc:var(--${KINDS[k].color})"></span>${KINDS[k].label}</button>`).join('');
   const ranges = sel.map(p => { const v = tests.filter(e => e.values && e.values[p.key] != null).map(e => +e.values[p.key]); return v.length ? `<span><span class="dot" style="--kc:var(--c-${p.color})"></span>${esc(p.short)} ${fmtNum(Math.min(...v), p.dec)}–${fmtNum(Math.max(...v), p.dec)} ${esc(p.unit)}</span>` : `<span><span class="dot" style="--kc:var(--c-${p.color})"></span>${esc(p.short)}: no readings</span>`; }).join('');
   const rows = tests.filter(e => sel.some(p => e.values && e.values[p.key] != null)).map(e => ({e, kind:'test'})).concat(acts.map(e => ({e, kind:'act'}))).sort((a, b) => a.e.at < b.e.at ? 1 : -1);
-  const table = rows.length ? `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Time</th>${sel.map(p => `<th>${esc(p.short)}</th>`).join('')}<th class="act">Activity</th></tr></thead><tbody>${rows.map(({e, kind}) => { const d = parseLocal(e.at);
+  const table = rows.length ? `<div class="table-wrap"><table class="sticky1"><thead><tr><th>Date</th><th>Time</th>${sel.map(p => `<th>${esc(p.short)}</th>`).join('')}<th class="act">Activity</th></tr></thead><tbody>${rows.map(({e, kind}) => { const d = parseLocal(e.at);
     if (kind === 'act') return `<tr class="actrow" style="--kc:var(--${KINDS[e.t].color})"><td><button class="tbl-edit" type="button" data-action="open-entry" data-id="${esc(e.id)}" aria-label="Edit ${esc(actLabel(e))} from ${fmtDateY(d)}">${fmtDateY(d)}${ICON_EDIT}</button></td><td>${fmtTime(d)}</td>${sel.map(() => '<td></td>').join('')}<td class="act">${esc(actLabel(e))}</td></tr>`;
     return `<tr><td><button class="tbl-edit" type="button" data-action="open-entry" data-id="${esc(e.id)}" aria-label="Edit the test from ${fmtDateY(d)} at ${fmtTime(d)}">${fmtDateY(d)}${ICON_EDIT}</button></td><td>${fmtTime(d)}</td>${sel.map(p => { const v = e.values[p.key]; const st = v != null ? status(p, +v) : null; return `<td class="${st && st.cls !== 'ok' ? 'oor' : ''}">${v != null ? fmtNum(v, p.dec) : ''}</td>`; }).join('')}<td class="act"></td></tr>`; }).join('')}</tbody></table></div>` : `<div class="empty">No readings or activities for this selection.</div>`;
   return `<section class="section">
@@ -5071,33 +5141,31 @@ const ICONS = {
 function viewMore(){
   const tile = (href, icon, title, sub, action) => `${action ? `<button class="card tile" type="button" data-action="${action}" data-skey="more" data-sid="${href}" style="text-align:left;cursor:pointer">` : `<a class="card tile" href="#${href}" data-skey="more" data-sid="${href}">`}${gIcon(icon)}<b>${title}</b><span>${sub}</span>${action ? '</button>' : '</a>'}`;
   const tank = activeTank();
-  const photos = S.photos.filter(p => p.tank === tank.id).length;
-  const grp = (title, tiles) => `<div data-skey="moregrp" data-sid="${title}"><h3 class="more-h">${title}</h3><div class="tiles">${tiles}</div></div>`;
+  const photos = S.photos.filter(p => p.tank === tank.id).length; const n = (k, one, many) => `${k} ${k === 1 ? one : many}`;
+  const grp = (title, tiles) => `<div data-skey="moregrp" data-sid="${title}"><h3 class="more-h">${title}</h3><div class="tiles more2">${tiles}</div></div>`;
+  const icpN = icpTests(tank.id).length;
   return `<section class="section"><div class="sec-head"><h2>More</h2>${arrangeBtn()}</div>
-  ${grp('Your setup', `${tile('light','light','Light & Flow','Light schedules, moon, spawning season, pumps and tide')}
-    ${tile('display','display','Wall display','Big, glanceable view for a tablet or wall panel')}
-    ${tile('hub','hub','Devices hub', hubList().length ? `${hubList().length} device${hubList().length > 1 ? 's' : ''} · read screenshots` : 'Hydros, Apex, Hanna, cameras, lights')}
-    ${tile('sensors','sensors','Live sensors', (() => { const sm = sensSummary(tank.id); return sm.list.length ? (sm.bad.length ? `${sm.bad.length} alert${sm.bad.length > 1 ? 's' : ''} now` : `${sm.list.length} sensor${sm.list.length > 1 ? 's' : ''} · ${sm.newest ? 'last reading ' + agoTxt(Date.now() - sm.newest) : 'waiting'}`) : 'Temperature, leak and ATO level, live'; })())}
-    ${tile('cultures','cultures','Cultures', cultMoreSub())}
-    ${tile('layout','layout','Equipment layout','3D model of your tank, stand, sump, gear and livestock, plus the plumbing diagram')}
-    ${tile('devlogs','chart','Equipment logs', dlDevs().length ? `${dlDevs().length} device${dlDevs().length > 1 ? 's' : ''} · graphs and estimates` : 'ReefBeat, Hydros, Apex and Hanna logs, graphed', 'dl-home')}
-    ${tile('emergency','emergency','Emergency & vacation', (() => { const v = vacationState(); const n = (S.config.contacts || []).length; return v && !v.past ? (v.now ? 'Vacation mode is on' : 'Trip planned · sitter sheet ready') : n ? `${n} contact${n > 1 ? 's' : ''} · outage plan` : 'Sitter, service and outage plan'; })())}
-    ${tile('wishlist','wishlist','Wish list', S.config.wish.length ? `${S.config.wish.length} item${S.config.wish.length > 1 ? 's' : ''}` : 'Livestock and gear you want')}`)}
-  ${grp('Records', `${tile('report','report','Report for your AI','Week, month or year, for any AI app')}
-    ${tile('timeline','timeline','Timeline','Every log entry, with photo notes')}
-    ${tile('icp','icp','ICP tests', (() => { const n = icpTests(tank.id).length; return n ? `${n} test${n > 1 ? 's' : ''} · last ${fmtDate(parseLocal(icpTests(tank.id).pop().at))}` : 'Lab results for every element'; })())}
-    ${tile('gallery','gallery','Photo gallery', photos ? `${photos} photo${photos > 1 ? 's' : ''}` : 'Albums for your tank photos')}
-    ${tile('notes','notes','Notes', S.notes.length ? `${S.notes.length} note${S.notes.length > 1 ? 's' : ''}` : 'Searchable notes')}
-    ${tile('expenses','expenses','Expenses','Spent, lost and sold, with charts')}`)}
-  ${grp('Guides and tools', `${tile('identify','identify','Identify with camera','Fish, corals, pests and equipment')}
-    ${tile('pests','pests','Pests','Pest log, threat level and a guide to dealing with them')}
-    ${tile('deblue','deblue','Blue-light photo fix','True colors from photos taken under reef lights')}
-    ${tile('guide','guide','Food & supplement guide','What’s good for your livestock')}
-    ${tile('tools','tools','Calculators','Dosing, water changes, unit converters')}
-    ${tile('procedures','procedures','Test kit procedures','Saved steps with a timer')}
-    ${tile('newtank','newtank','New tank guide','Cycling and first livestock')}
-    ${tile('library','library','Species library', `${speciesPool().length} fish, invertebrates, corals and plants`)}
-    ${tile('','settings','Settings','Systems, targets, text size, data', 'settings')}`)}
+  ${grp('Your setup', `${tile('light','light','Light & Flow','Schedules, moon, tides')}
+    ${tile('hub','hub','Devices hub', hubList().length ? n(hubList().length, 'device', 'devices') : 'Hydros, Apex, Hanna')}
+    ${tile('devlogs','chart','Equipment logs', dlDevs().length ? n(dlDevs().length, 'device', 'devices') : 'Graphs and estimates', 'dl-home')}
+    ${tile('layout','layout','Equipment layout','3D model and plumbing')}
+    ${tile('cultures','cultures','Cultures', (() => { const a = cultList().filter(c => c.status !== 'ended'); return a.length ? n(a.length, 'culture', 'cultures') : 'Phyto and pods'; })())}
+    ${tile('emergency','emergency','Emergency & vacation', (() => { const v = vacationState(); return v && !v.past ? (v.now ? 'Vacation mode on' : 'Trip planned') : 'Sitter sheet, outages'; })())}
+    ${tile('wishlist','wishlist','Wish list', S.config.wish.length ? n(S.config.wish.length, 'item', 'items') : 'Gear and livestock')}`)}
+  ${grp('Records', `${tile('timeline','timeline','Timeline','Every log entry')}
+    ${tile('report','report','Report for your AI','Week, month or year')}
+    ${tile('icp','icp','ICP tests', icpN ? n(icpN, 'test', 'tests') : 'Lab results')}
+    ${tile('gallery','gallery','Photo gallery', photos ? n(photos, 'photo', 'photos') : 'Tank photo albums')}
+    ${tile('notes','notes','Notes', S.notes.length ? n(S.notes.length, 'note', 'notes') : 'Searchable notes')}
+    ${tile('expenses','expenses','Expenses','Spent, lost, sold')}`)}
+  ${grp('Guides and tools', `${tile('identify','identify','Identify','Fish, corals, pests')}
+    ${tile('library','library','Species library', `${fmtAmt(speciesPool().length)} species`)}
+    ${tile('tools','tools','Calculators','Dosing, water changes')}
+    ${tile('procedures','procedures','Test kit timers','Steps with a timer')}
+    ${tile('guide','guide','Food & supplements','What suits your tank')}
+    ${tile('pests','pests','Pests','Log and threat level')}
+    ${tile('deblue','deblue','Blue-light photo fix','True colors')}
+    ${tile('newtank','newtank','New tank guide','Cycling, first fish')}`)}
   </section>`;
 }
 
@@ -5256,7 +5324,7 @@ const SC_TINY = {emergency:'SOS'};
 Object.assign(SC_CAT, {maint:['tools', 'Log maintenance', '', 'log-maint'], media:['layout', 'Log media change', '', 'log-media'], logmisc:['notes', 'Log something else', '', 'log-misc']});
 const SC_DEF = ['light', 'identify', 'reef', 'test', 'dose', 'share', 'notes', 'emergency', 'report', 'cultures'];
 const SC_NEW = {light:1, share:1, pests:1, display:1, deblue:1};
-function scList(){ const pr = S.config.prefs || {}; const l = Array.isArray(pr.sc) ? pr.sc : SC_DEF; return l.filter(k => SC_CAT[k]); }
+function scList(){ const pr = S.config.prefs || {}; const l = Array.isArray(pr.sc) ? pr.sc : SC_DEF; return l.filter(k => SC_CAT[k] && (k !== 'sensors' || expSensors())); }
 function scSeen(k){ const pr = S.config.prefs; if (!pr) return; pr.seen = pr.seen || {}; if (!pr.seen[k]) { pr.seen[k] = 1; saveConfig(); } }
 function scTile(k){
   const [ic, label, href, act] = SC_CAT[k]; const isNew = SC_NEW[k] && !((S.config.prefs.seen || {})[k]);
@@ -5271,7 +5339,7 @@ function shortcutsHtml(){
 function openScEdit(){
   const cur = new Set(scList());
   openSheet('Edit shortcuts', `<form class="form" data-form="sc"><p class="small muted">Pick what shows on Today. Use Arrange to change the order.</p>
-    <div class="sc-pick">${Object.entries(SC_CAT).map(([k, v]) => `<label class="sc-opt"><input type="checkbox" name="sc" value="${k}"${cur.has(k) ? ' checked' : ''}>${gIcon(v[0])}<span>${esc(v[1])}</span></label>`).join('')}</div>
+    <div class="sc-pick">${Object.entries(SC_CAT).filter(([k]) => k !== 'sensors' || expSensors()).map(([k, v]) => `<label class="sc-opt"><input type="checkbox" name="sc" value="${k}"${cur.has(k) ? ' checked' : ''}>${gIcon(v[0])}<span>${esc(v[1])}</span></label>`).join('')}</div>
     <div class="form-actions"><button class="btn" type="button" data-action="sc-reset">Use the standard set</button><button class="btn primary" type="submit">Save</button></div></form>`);
 }
 function submitSc(f){ const picked = [...f.querySelectorAll('input[name=sc]:checked')].map(x => x.value); const old = scList(); S.config.prefs.sc = old.filter(k => picked.includes(k)).concat(picked.filter(k => !old.includes(k))); saveConfig(); closeSheet(); render(); toast('Shortcuts saved'); }
@@ -6043,7 +6111,7 @@ function openParamSheet(key){
     <b class="small">Readings · tap one to fix or delete it</b>
     <div class="ps-list">${list.slice(0, 12).map(e => { const v = +e.values[key]; const s2 = status(p, v); const d = parseLocal(e.at); return `<button class="ps-row" type="button" data-action="open-entry" data-id="${esc(e.id)}" aria-label="Edit the ${esc(p.name)} reading of ${fmtNum(v, p.dec)} from ${fmtDateY(d)}"><span><b>${fmtDateY(d)}</b><small class="muted">${fmtTime(d)}${e.note ? ' · ' + esc(e.note) : ''}</small></span><span class="ps-v ${s2.cls}">${fmtNum(v, p.dec)} <small>${esc(p.unit || '')}</small></span>${ICON_EDIT}</button>`; }).join('')}</div>
     ${list.length > 12 ? '<small class="muted">Older readings are in the table on the Charts page and in the Timeline; tap any of them to edit.</small>' : ''}
-    <div class="form-actions"><button class="btn" type="button" data-action="go-charts">Chart and table</button><button class="btn primary" type="button" data-action="log-test">Log a new test</button></div></div>`);
+    <div class="form-actions">${p.lo != null && r.v < p.lo && DOSE_PRODUCTS[key] ? `<button class="btn" type="button" data-action="go-dose" data-k="${esc(key)}" data-v="${esc(r.v)}">Dosing calculator</button>` : ''}<button class="btn" type="button" data-action="go-charts">Chart and table</button><button class="btn primary" type="button" data-action="log-test">Log a new test</button></div></div>`);
 }
 function openCultLogEdit(cid, lid){
   const c = cultById(cid); if (!c) return; const l = (c.logs || []).find(x => x.id === lid); if (!l) return; const lv = CULT_LV[c.kind];
@@ -6495,7 +6563,7 @@ function viewEq3d(){
   return `<div class="row eq3d-tools"><button class="btn small primary" type="button" data-action="eq-add" data-g="equipment">+ Equipment</button><button class="btn small primary" type="button" data-action="eq-add" data-g="livestock">+ Livestock</button>
       <button class="btn small" type="button" data-action="eq-labels" aria-pressed="${EQV.labels}">${EQV.labels ? 'Hide names' : 'Show names'}</button><button class="btn small" type="button" data-action="eq-heat" aria-pressed="${EQV.heat}">${EQV.heat ? 'Hide light map' : 'Light map'}</button><button class="btn small" type="button" data-action="eq-lights" aria-pressed="${EQV.lights === 'day'}">${EQV.lights === 'day' ? 'Lights as they are now' : 'Lights at midday'}</button><button class="btn small" type="button" data-action="eq-reset">Reset view</button></div>
     ${md.rooms.length > 1 ? `<div class="seg eq3d-rooms" role="group" aria-label="Zoom to">${[[-1, 'Whole system']].concat(md.rooms.map(r => [r.i, r.name])).map(([i, l]) => `<button type="button" data-action="eq-focus" data-i="${i}" aria-pressed="${EQV.focus === i}">${esc(l)}</button>`).join('')}</div>` : ''}
-    <div class="eq3d" id="eq3d"><canvas id="eq3dCanvas" aria-label="3D model of ${esc(md.sys.name)}: tanks, stand, sump, equipment and livestock. Drag to turn, pinch to zoom, tap something to select it." role="img"></canvas><div class="eq3d-labels" id="eq3dLabels" aria-hidden="true"></div><div class="eq3d-load" role="status"><span class="spin" aria-hidden="true"></span>Building the 3D model…</div><span class="eq3d-lv small" id="eq3dLv" role="status"></span><span class="eq3d-hint small" aria-hidden="true">Drag to turn · pinch or scroll to zoom · tap to select</span></div>
+    <div class="eq3d" id="eq3d"><canvas id="eq3dCanvas" aria-label="3D model of ${esc(md.sys.name)}: tanks, stand, sump, equipment and livestock. Drag to turn, pinch to zoom, tap something to select it." role="img"></canvas><div class="eq3d-labels" id="eq3dLabels" aria-hidden="true"></div><div class="eq3d-load" role="status"><span class="spin" aria-hidden="true"></span>Building the 3D model…</div><span class="eq3d-lv small" id="eq3dLv" role="status"></span><span class="eq3d-hint small" aria-hidden="true">Drag to turn · pinch or scroll to zoom · tap to select</span>${EQV.coached ? '' : `<div class="eq3d-coach" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.7a5 5 0 0 1-3.9-1.9L4.3 15a1.6 1.6 0 0 1 2.4-2.1L9 15"/><path d="M3 5.5h3M4.5 4v3M18 3l2 2-2 2"/></svg>Drag to rotate • Pinch to zoom</div>`}</div>
     <div id="eq3dSel">${eqSelHtml()}</div>
     ${md.temp ? `<div class="card eq3d-temp"><span class="small">This model is built from your equipment list. Save it as your layout to move tanks, gear and plumbing in the diagram.</span><button class="btn small" type="button" data-action="eq-save-layout">Save as my layout</button></div>` : ''}
     <div class="sec-head"><h2>Light and flow</h2></div>${lfMapPanels()}
@@ -6843,8 +6911,8 @@ function dlDevView(dev){
   <section class="section"><div class="sec-head"><h2>Uploads</h2></div>${(dev.uploads || []).length ? `<div class="place-list">${dev.uploads.map(u => `<div class="place-row dl-uprow"><span><b>${esc(u.name)}</b><small class="muted">${esc(fmtDate(parseLocal(u.at)))} · ${u.how === 'photo' ? 'picture' : u.how === 'manual' ? 'typed in' : 'file'} · ${u.days} day${u.days === 1 ? '' : 's'}${u.from ? `, ${esc(fmtDate(dlDate(u.from)))}${u.to !== u.from ? '–' + esc(fmtDate(dlDate(u.to))) : ''}` : ''}</small></span><button class="btn small danger" type="button" data-action="dl-delup" data-id="${esc(dev.id)}" data-u="${esc(u.id)}" aria-label="Delete upload ${esc(u.name)}">Delete</button></div>`).join('')}</div>` : '<p class="small muted">Nothing uploaded yet.</p>'}</section>`;
 }
 /* ---- sheets ---- */
-function dlDevForm(dev, brand){
-  const d = dev || {brand:brand || 'redsea', kind:'skimmer', tank:S.config.active, item:''}; const items = S.config.items.filter(i => i.group === 'equipment' && !i.gone);
+function dlDevForm(dev, brand, pre){
+  const d = dev || Object.assign({brand:brand || 'redsea', kind:'skimmer', tank:S.config.active, item:''}, pre || {}); const items = S.config.items.filter(i => i.group === 'equipment' && !i.gone);
   openSheet(dev ? 'Edit device' : 'Add a device', `<form class="form" data-form="dl-dev"${dev ? ` data-id="${esc(dev.id)}"` : ''}>
     <div class="grid2">${field('Brand', `<select name="brand" id="dd-brand">${opts(DL_BRANDS.map(b => [b.k, b.n]), d.brand)}</select>`, 'dd-brand')}${field('What it is', `<select name="kind" id="dd-kind">${opts(Object.entries(DL_KINDS).map(([k, v]) => [k, v.n]), d.kind)}</select>`, 'dd-kind')}</div>
     <div class="grid2">${field('Name', `<input name="name" id="dd-name" value="${esc(d.name || '')}" maxlength="60" required placeholder="Frag tank skimmer">`, 'dd-name')}${field('System', tankSelect(d.tank, 'dd-tank'), 'dd-tank')}</div>
@@ -6871,6 +6939,355 @@ function dlMetricForm(dev, k){ const m = dev.metrics.find(x => x.k === k); if (!
   openSheet('Edit measure', `<form class="form" data-form="dl-metric" data-id="${esc(dev.id)}" data-k="${esc(k)}"><div class="grid2">${field('Name', `<input name="l" id="dm-l" value="${esc(m.l)}" maxlength="40" required>`, 'dm-l')}${field('Unit', `<input name="u" id="dm-u" value="${esc(m.u || '')}" maxlength="8">`, 'dm-u')}</div>
     <div class="grid2">${field('Each day is', `<select name="agg" id="dm-agg">${opts([['avg', 'An average (speed, temperature, pH)'], ['sum', 'A total (water, fleece, ml dosed)']], m.agg)}</select>`, 'dm-agg')}${field('Color', `<select name="c" id="dm-c">${opts(DL_COLORS.map((c, i) => [c, ['Blue', 'Teal', 'Orange', 'Purple', 'Green', 'Rose', 'Indigo', 'Cyan'][i] || c]), m.c || 'alk')}</select>`, 'dm-c')}</div>
     <div class="form-actions"><button class="btn danger" type="button" data-action="dl-delmetric" data-id="${esc(dev.id)}" data-k="${esc(k)}">Delete measure</button><button class="btn primary" type="submit">Save</button></div></form>`); }
+
+/* =========================================================
+   Build 21: photo fallbacks, combined reminders, tab cache,
+   test-kit templates, AI key prompt and other polish
+   ========================================================= */
+
+/* ---------- Photo fallbacks: an icon in the item's colors instead of a broken picture ---------- */
+const FB_COL = {fish:['#11956a', '#0e86a0'], coral:['#dd4f2a', '#c92d6c'], invert:['#c2620c', '#d6336c'], plant:['#2f9e44', '#0c8599'], equipment:['#495fc9', '#1098ad'], additive:['#5048d4', '#8a3dd0'], media:['#0b7285', '#5f3dc4'], food:['#e8590c', '#c2255c'], image:['#5c62d6', '#1c7ed6'], camera:['#7048e8', '#d6336c']};
+const FB_PATH = {
+  equipment:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.7"/><path d="M12 10.3c0-3 1.5-4.6 3.6-4.6M13.5 12.9c2.6 1.5 3.1 3.7 2.1 5.4M10.5 12.9c-2.6 1.5-4.8.9-5.8-.9"/>',
+  media:'<path d="M4 5h16l-6.2 7.6V18L10.2 20v-7.4Z"/>',
+  additive:'<path d="M12 3.5c3.3 4.2 5.5 7.3 5.5 10a5.5 5.5 0 0 1-11 0c0-2.7 2.2-5.8 5.5-10Z"/><path d="M9.6 14.2a2.6 2.6 0 0 0 2.4 2.4"/>',
+  invert:'<path d="M12 20a8 8 0 1 1 8-8c0 3.3-2.7 6-6 6a4 4 0 0 1-4-4 2.5 2.5 0 0 1 5 0"/>',
+  plant:'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19l8-8"/>',
+  image:'<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 17.5 5-5 4 4 2.5-2.5 3.5 3.5"/>',
+  camera:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
+};
+const fbPath = k => FB_PATH[k] || (k === 'fish' ? ICONS.fish : k === 'coral' ? ICONS.coral : k === 'food' ? ICONS.feed : '') || FB_PATH.image;
+function fbHtml(kind, cls){
+  const c = FB_COL[kind] || FB_COL.image;
+  return `<span class="fb${cls ? ' ' + cls : ''}" style="--g1:${c[0]};--g2:${c[1]}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${fbPath(kind)}</svg></span>`;
+}
+function fbKind(it){
+  if (!it) return 'image'; const t = it.type;
+  if (it.group === 'livestock') return t === 'fish' ? 'fish' : ['sps', 'lps', 'soft'].includes(t) ? 'coral' : ['macro', 'plant', 'phyto'].includes(t) ? 'plant' : 'invert';
+  return {equipment:'equipment', additive:'additive', media:'media', food:'food'}[it.group] || 'image';
+}
+function fbSpecies(s){
+  if (!s) return 'image'; const g = String(s.g || ''), t = String(s.t || '');
+  if (g === 'Fish' || t === 'fish') return 'fish';
+  if (/coral|anemone/i.test(g) || ['sps', 'lps', 'soft'].includes(t)) return 'coral';
+  if (/plant|algae|phyto/i.test(g) || ['macro', 'plant', 'phyto'].includes(t)) return 'plant';
+  return 'invert';
+}
+/* A picture, or the fallback when there's no usable source. data-fb tells the error handler what to draw. */
+function photoImg(p, cls, alt, kind, extra){
+  const src = photoSrc(p);
+  if (!src) return fbHtml(kind || 'image', cls);
+  return `<img${cls ? ` class="${cls}"` : ''} src="${esc(src)}" alt="${esc(alt || '')}" loading="lazy" data-fb="${esc(kind || 'image')}"${extra || ''}>`;
+}
+/* Any picture in the app that fails to load (a missing upload, a backup opened on another device) becomes the icon. */
+document.addEventListener('error', e => {
+  const im = e.target; if (!im || im.tagName !== 'IMG' || im.dataset.fbx) return;
+  if (!im.closest || !im.closest('#main, #sheet')) return;
+  im.dataset.fbx = '1';
+  const w = document.createElement('span'); w.innerHTML = fbHtml(im.dataset.fb || 'image', `${im.getAttribute('class') || ''} fb-broken`.trim());
+  const s = w.firstChild; s.setAttribute('title', 'This photo couldn’t be loaded'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', im.alt ? `${im.alt} (photo couldn’t be loaded)` : 'Photo couldn’t be loaded'); s.removeAttribute('aria-hidden');
+  im.replaceWith(s);
+}, true);
+
+/* ---------- Reminders: one card for reminders that say the same thing on the same day ---------- */
+const normT = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+function taskDayKey(t, sod){ const d = parseLocal(t.nextDue); if (!d) return ''; return d < sod ? 'past' : toLocalStr(startOfDay(d)).slice(0, 10); }
+function groupTasks(list){
+  const sod = startOfDay(new Date()); const map = new Map(); const groups = [];
+  for (const t of list) {
+    const k = [t.tank, t.kind, normT(t.title), t.ended ? 'ended' : taskDayKey(t, sod)].join('|');
+    let g = map.get(k); if (!g) { g = {lead:t, tasks:[t]}; map.set(k, g); groups.push(g); } else g.tasks.push(t);
+  }
+  /* "Test alkalinity" folds into "Test Alk, Ca, Mg" when both are due that day: one test covers both */
+  const tests = groups.filter(g => g.lead.kind === 'test' && !g.lead.ended && Array.isArray(g.lead.params) && g.lead.params.length);
+  for (const a of tests) {
+    if (a.into) continue;
+    for (const b of tests) {
+      if (a === b || b.into || a.lead.tank !== b.lead.tank || taskDayKey(a.lead, sod) !== taskDayKey(b.lead, sod)) continue;
+      const pa = a.lead.params, pb = b.lead.params;
+      if (pb.length >= pa.length && pa.every(k => pb.includes(k))) { b.tasks.push(...a.tasks); a.into = b; break; }
+    }
+  }
+  return groups.filter(g => !g.into);
+}
+function taskMissed(t){
+  if (!t || !t.every || t.kind === 'media' || t.ended) return 0; const d = parseLocal(t.nextDue); if (!d) return 0;
+  const days = Math.floor((startOfDay(new Date()) - startOfDay(d)) / DAY);
+  return days >= t.every ? Math.floor(days / t.every) : 0;
+}
+const groupRows = (list, opts) => groupTasks(list).map(g => taskRow(g.lead, {...opts, group:g.tasks.length > 1 ? g : null})).join('');
+/* Done or Skip on a combined card moves every reminder in it on */
+function grpFollow(t, at, skip){
+  const g = APP.grp; if (!g || g.lead !== t.id || Date.now() - g.at > 3600000) return; APP.grp = null;
+  for (const id of g.ids) { if (id === t.id) continue; const x = taskById(id); if (!x || x.ended) continue;
+    if (!skip) x.lastDone = at;
+    if (x.kind === 'media') { if (skip) x.nextDue = toLocalStr(atTime(addDays(new Date(), 1), x.time)); } else advanceTask(x, at); }
+}
+/* Exact copies (same system, item, title and repeat) are merged when the data loads */
+function dedupeTasks(c){
+  const seen = new Map(); const out = []; let n = 0;
+  for (const t of c.tasks) {
+    if (t.ended) { out.push(t); continue; }
+    const k = [t.tank, t.item || '', t.kind, normT(t.title), t.every, normT(t.food), t.culture || '', t.rodiStage ?? ''].join('|');
+    const ex = seen.get(k);
+    if (ex) { if ((t.lastDone || '') > (ex.lastDone || '')) { ex.lastDone = t.lastDone; ex.nextDue = t.nextDue; } if (t.cal && !ex.cal) ex.cal = t.cal; if (t.instructions && !ex.instructions) ex.instructions = t.instructions; n++; continue; }
+    seen.set(k, t); out.push(t);
+  }
+  if (n) c.tasks = out; return n;
+}
+const hasTaskLike = (it, title, kind) => S.config.tasks.some(t => !t.ended && t.item === it.id && t.kind === kind && normT(t.title) === normT(title));
+/* Timeline: rows logged in the same minute for the same thing show once, with a count */
+function entryDupKey(e){
+  const base = [e.t, e.tank, String(e.at || '').slice(0, 16)];
+  if (['maint', 'misc', 'skip'].includes(e.t)) return base.concat([normT(e.title), e.note || '']).join('|');
+  return base.concat([entrySummary(e), e.note || '']).join('|');
+}
+function entryItemNames(arr){ const ids = []; for (const e of arr) for (const id of [e.item, ...(e.items || [])]) if (id && !ids.includes(id)) ids.push(id); return ids.map(id => (itemById(id) || {}).name).filter(Boolean); }
+
+/* ---------- Main tabs: keep the last view of each, so switching back never shows an empty screen ---------- */
+const MAIN_TABS = ['today', 'tasks', 'reef', 'charts', 'more'];
+const TABC = {html:{}, y:{}};
+function tabCacheSave(){ if (S.config && MAIN_TABS.includes(ROUTE) && !(typeof ARR !== 'undefined' && ARR.on)) { const m = $('#main'); if (m) TABC.html[ROUTE] = m.innerHTML; } }
+function onRouteChange(){
+  const prev = ROUTE; if (MAIN_TABS.includes(prev)) TABC.y[prev] = window.scrollY;
+  route(); const to = ROUTE; const m = $('#main');
+  if (S.config && m && MAIN_TABS.includes(to) && TABC.html[to] && !(typeof ARR !== 'undefined' && ARR.on)) {
+    const y = TABC.y[to] || 0;
+    m.innerHTML = TABC.html[to]; m.setAttribute('aria-busy', 'true');
+    document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.tab === to) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    window.scrollTo(0, y);
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (ROUTE !== to) return; m.removeAttribute('aria-busy'); render(); window.scrollTo(0, y); }));
+    return;
+  }
+  render(); window.scrollTo(0, 0);
+}
+
+/* ---------- Experimental: DIY live sensors live in Settings ---------- */
+const expSensors = () => !!(S.config && S.config.prefs && S.config.prefs.expSensors);
+
+/* ---------- Compact tank health for Today ---------- */
+function healthCompactHtml(tank){
+  const P = tankPulse(tank.id);
+  if (!P.ever.length) return `<section class="section"><div class="sec-head"><h2>System health</h2><button class="btn small" type="button" data-action="log-test">Log a test</button></div><div class="empty"><span>Log a few water tests and the app scores how healthy and how steady ${esc(tank.name)} is.</span></div></section>`;
+  const [rc, rl] = scoreLabel(P.reef), [sc, sl] = scoreLabel(P.stability);
+  return `<section class="section"><div class="sec-head"><h2>System health</h2><button class="btn small" type="button" data-action="pulse-open">Details</button></div>
+    <button class="card hc" type="button" data-action="pulse-open" aria-label="Tank health details">
+      <span class="hc-s">${ringSvg(P.reef, 'Reef score')}<span><b>Reef</b><span class="pill ${rc}">${rl}</span></span></span>
+      <span class="hc-s">${ringSvg(P.stability, 'Stability score')}<span><b>Stability</b><span class="pill ${sc}">${P.stability == null ? 'Needs 3+ tests' : sl}</span></span></span>
+      <span class="hc-f"><b>${P.inRange.length}/${P.recent.length}</b> in range${P.late.length ? ` · <b class="due warn">${P.late.length}</b> late` : ''}</span>
+      ${P.next.length ? `<span class="hc-n"><b>Next:</b> ${esc(P.next[0].t)}</span>` : ''}
+    </button></section>`;
+}
+
+/* ---------- Equipment: jump to its logs and its app ---------- */
+const DL_FROM_ITEM = {skimmer:'skimmer', ato:'ato', filterroller:'mat', doser:'doser', pump:'pump', wavemaker:'pump', light:'light', heater:'heater', controller:'probe', testkit:'tester'};
+function itemBrandKey(it){
+  const s = `${it.name || ''} ${it.brand || ''}`;
+  if (/red ?sea|reef ?(mat|ato|run|led|wave|dose|beat)/i.test(s)) return {dl:'redsea', hub:'reefbeat'};
+  if (/hydros|coralvue/i.test(s)) return {dl:'hydros', hub:'hydros'};
+  if (/apex|neptune/i.test(s)) return {dl:'apex', hub:'apex'};
+  if (/hanna|checker/i.test(s)) return {dl:'hanna', hub:'hannachecker'};
+  if (/ghl|profilux/i.test(s)) return {dl:'ghl', hub:'ghl'};
+  if (/mobius|ecotech|radion|vortech|vectra/i.test(s)) return {dl:'mobius', hub:'mobius'};
+  if (/reef ?factory/i.test(s)) return {dl:'reeffactory', hub:'reeffactory'};
+  if (/focustronic|alkatronic/i.test(s)) return {dl:'focustronic', hub:'focustronic'};
+  if (/\bati\b|straton/i.test(s)) return {dl:'other', hub:'ati'};
+  if (/kessil/i.test(s)) return {dl:'other', hub:'kessil'};
+  return {dl:'other', hub:''};
+}
+function equipLinksHtml(it){
+  if (it.group !== 'equipment') return '';
+  const devs = dlDevs().filter(d => d.item === it.id); const bk = itemBrandKey(it);
+  const hubs = hubList().filter(s => (bk.hub && s.key === bk.hub) || (s.name && it.name && normT(s.name).includes(normT(it.name).split(' ')[0] || '~')));
+  const svc = hubs[0]; const link = svc ? hubOpenLink(svc) : null;
+  return `<fieldset><legend>Logs and app</legend>
+    <div class="row">${devs.length ? devs.map(d => `<button class="btn small primary" type="button" data-action="dl-open" data-id="${esc(d.id)}">Equipment logs: ${esc(d.name)}</button>`).join('') : `<button class="btn small" type="button" data-action="dl-for-item" data-id="${esc(it.id)}">Add equipment logs</button>`}
+    ${svc ? `${link ? `<a class="btn small" href="${esc(link.href)}" target="_blank" rel="noopener noreferrer">${esc(link.label)}</a>` : ''}<button class="btn small" type="button" data-action="hub-go">Devices hub</button>` : `<button class="btn small" type="button" data-action="hub-go">${bk.hub ? 'Add its app in Devices hub' : 'Devices hub'}</button>`}</div>
+    <small class="muted">${devs.length ? 'Graphs, estimates and every upload for this device.' : 'Upload screenshots or exported logs to graph how it’s working.'}</small></fieldset>`;
+}
+function dlForItem(it){
+  if (!it) return; const bk = itemBrandKey(it);
+  dlDevForm(null, bk.dl, {kind:DL_FROM_ITEM[it.type] || 'other', name:it.name, tank:it.tank, item:it.id});
+}
+
+/* ---------- AI features in the website / Android app need the keeper's own key ---------- */
+const aiNeedKey = () => typeof STANDALONE !== 'undefined' && STANDALONE && !APP.sample;
+function openAiKeyPrompt(what, alt){
+  openSheet('Turn on AI features', `<div class="form">
+    <p>${esc(what || 'This')} uses Anthropic’s Claude to read pictures. Add your own Anthropic API key in Settings › AI features to turn it on. The key stays on this device, and Anthropic bills your account for each use.</p>
+    <div class="form-actions">${alt ? alt : '<button class="btn" type="button" data-action="close-sheet">Not now</button>'}<button class="btn primary" type="button" data-action="ai-settings">Open AI settings</button></div></div>`);
+}
+function goAiSettings(){ closeSheet(); openSettings(); setTimeout(() => { const el = $('#aiBlock') || $('#ai-key'); if (el) el.scrollIntoView({block:'start', behavior:'smooth'}); const k = $('#ai-key'); if (k) try { k.focus({preventScroll:true}); } catch (e) {} }, 80); }
+/* Buttons that open the file picker to have a picture read */
+document.addEventListener('click', e => {
+  const lab = e.target.closest && e.target.closest('label'); if (!lab || !aiNeedKey()) return;
+  const inp = lab.querySelector('input[type=file][data-idf="cap"], input[type=file][data-tp="cap"], input[type=file][data-icp="cap"]');
+  if (!inp) return; e.preventDefault(); e.stopPropagation();
+  openAiKeyPrompt(inp.dataset.idf ? 'Identifying photos' : inp.dataset.icp ? 'Reading lab reports' : 'Reading screenshots and photos');
+}, true);
+
+/* ---------- Money privacy ---------- */
+const moneyHidden = () => !!(S.config && S.config.prefs && S.config.prefs.hideMoney);
+const EYE_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+const expRow = (action, id, name, sub, amt, when, cls) => `<button class="exp-row" type="button" data-action="${action}" data-id="${esc(id)}"><span class="er-l"><b>${name}</b>${sub ? `<small>${sub}</small>` : ''}</span><span class="er-r"><b class="money${cls ? ' ' + cls : ''}">${amt}</b>${when ? `<small>${when}</small>` : ''}</span></button>`;
+
+/* ---------- Test kit templates ---------- */
+const KIT_TPL = [
+  {id:'hanna-alk', b:'Hanna Checker', n:'Alkalinity · HI772', p:'alk', kit:'Hanna HI772 Alkalinity Checker (dKH)', text:`Turn the checker on and wait for C.1
+Fill the cuvette with 10 mL of tank water, cap it and wipe it dry
+Put it in the checker and press the button to zero it
+At C.2, add exactly 1 mL of HI772 reagent with the 1 mL syringe
+Cap it and gently turn it upside down 5 times
+Put it back in and press the button; the screen shows dKH`},
+  {id:'hanna-ca', b:'Hanna Checker', n:'Calcium · HI758', p:'ca', kit:'Hanna HI758 Calcium Checker', text:`Turn the checker on and wait for C.1
+Prepare the cuvette with Reagent A as your checker’s guide shows, cap it and wipe it dry
+Put it in the checker and press the button to zero it
+At C.2, add 0.1 mL of tank water with the pipette
+Add one packet of Reagent B, cap and shake hard until it dissolves, 15 sec
+Let the bubbles clear, 15 sec
+Put it back in and press the button; the screen shows ppm calcium`},
+  {id:'hanna-p', b:'Hanna Checker', n:'Phosphorus ULR · HI736', p:'po4', kit:'Hanna HI736 Phosphorus ULR Checker (ppb P)', text:`Turn the checker on and wait for C.1
+Fill the cuvette with 10 mL of tank water, cap it and wipe it dry
+Put it in the checker and press the button to zero it
+Add one packet of HI736 reagent
+Cap and shake gently until the powder dissolves, 2 min
+Put it back in and hold the button to start the checker’s countdown, 3 min
+Read ppb phosphorus and rinse the cuvette right away so it doesn’t stain`},
+  {id:'sal-kh', b:'Salifert', n:'KH / Alkalinity', p:'alk', kit:'Salifert KH/Alk Profi Test', text:`Add 4 mL of tank water to the vial with the 5 mL syringe
+Add the KH-Ind drops your kit’s sheet gives and swirl
+Fill the 1 mL syringe with KH reagent to the 1.00 mL mark
+Add it a drop at a time, swirling, until blue-green turns orange-pink
+Read what’s left in the syringe and look up dKH on the chart`},
+  {id:'sal-ca', b:'Salifert', n:'Calcium', p:'ca', kit:'Salifert Calcium Profi Test', text:`Add 2 mL of tank water to the vial
+Add 1 level scoop of Ca-1 powder
+Add 8 drops of Ca-2 and swirl, 10 sec
+Fill the 1 mL syringe with Ca-3 to the 1.00 mL mark
+Add it a drop at a time, swirling, until pink turns blue
+Read what’s left in the syringe and look up calcium on the chart`},
+  {id:'sal-mg', b:'Salifert', n:'Magnesium', p:'mg', kit:'Salifert Magnesium Profi Test', text:`Add 2 mL of tank water to the vial
+Add 6 drops of Mg-1 and swirl, 10 sec
+Add 1 small level scoop of Mg-2 and swirl until it dissolves, 10 sec
+Fill the 1 mL syringe with Mg-3 to the 1.00 mL mark
+Add it a drop at a time, swirling, until pink turns blue
+Read what’s left in the syringe and look up magnesium on the chart`},
+  {id:'sal-no3', b:'Salifert', n:'Nitrate', p:'no3', kit:'Salifert Nitrate Profi Test', text:`Add 1 mL of tank water to the vial
+Add 4 drops of NO3-1
+Add 1 level scoop of NO3-2 and swirl gently (don’t shake), 30 sec
+Let it stand, 3 min
+Look down through the vial at the color chart and read nitrate`},
+  {id:'sal-po4', b:'Salifert', n:'Phosphate', p:'po4', kit:'Salifert Phosphate Profi Test', text:`Add 10 mL of tank water to the vial with the syringe
+Add 4 drops of PO4-1 and swirl gently, 10 sec
+Add 1 level scoop of PO4-2 and swirl gently, 30 sec
+Set the open vial on the white part of the chart and compare from above`},
+  {id:'rs-alk', b:'Red Sea', n:'KH / Alkalinity Pro', p:'alk', kit:'Red Sea KH/Alkalinity Pro', text:`Put exactly 10 mL of tank water in the glass vial with the large syringe
+Screw the vial onto the titrator
+Fill the 1 mL titration syringe with Alkalinity titrant and set it in the titrator
+Press the plunger slowly while swirling; the start color shows after the first few drops
+Stop at the end color on the card and read the syringe scale
+If the whole 1 mL is used, refill the syringe and keep going`},
+  {id:'rs-ca', b:'Red Sea', n:'Calcium Pro', p:'ca', kit:'Red Sea Calcium Pro', text:`Put exactly 5 mL of tank water in the glass vial with the large syringe
+Add 5 drops of Reagent A and mix gently
+Add a level spoon of Reagent B, cap and shake until it dissolves (time on your card)
+Screw the vial onto the titrator and fill the 1 mL syringe with titrant C
+Add titrant while swirling until the color matches the end color on the card
+Read the syringe scale for ppm calcium`},
+  {id:'rs-mg', b:'Red Sea', n:'Magnesium Pro', p:'mg', kit:'Red Sea Magnesium Pro', text:`Put the amount of tank water your card gives in the glass vial
+Add 5 drops of Reagent A, shaking 15 sec after each drop
+Add 5 drops of Reagent B and mix gently
+Screw the vial onto the titrator and fill the 1 mL syringe with titrant
+Add titrant while swirling until the color matches the end color on the card
+Read the syringe scale for ppm magnesium`},
+  {id:'rs-no3', b:'Red Sea', n:'Nitrate Pro', p:'no3', kit:'Red Sea Nitrate Pro', text:`Fill the vial with tank water to the amount on your card and add Reagent A
+Add a level spoon of Reagent B, cap and shake as the card says
+Put the vial in the comparator
+Wait for the color to settle, 9 min
+Turn the disc to the closest color and read ppm nitrate`},
+];
+const kitById = id => KIT_TPL.find(k => k.id === id);
+function kitTemplatesHtml(){
+  const ps = getParams(); const have = new Set(ps.map(p => p.key));
+  const brands = [...new Set(KIT_TPL.map(k => k.b))];
+  return `<section class="section"><div class="sec-head"><h2>Ready-made kit timers</h2></div>
+    <p class="muted small">Steps and wait times for popular kits, so the timer works on day one. Tap Start to run one now, or Use to save it as that test’s procedure. Kits change between versions, so check the steps against the sheet in your box.</p>
+    ${brands.map(b => `<div class="type-block"><h3>${esc(b)}</h3><div class="list">${KIT_TPL.filter(k => k.b === b && have.has(k.p)).map(k => { const st = parseSteps(k.text); const p = ps.find(x => x.key === k.p); const cur = (S.config.procedures[k.p] || {}).kit === k.kit;
+      return `<div class="task" style="--kc:var(--c-${p ? p.color : 'x2'})"><span class="stripe"></span><div class="task-main" style="cursor:default"><span class="task-title">${esc(k.n)}</span><span class="task-meta">${esc(p ? p.name : '')} · ${st.length} steps${st.some(x => x.secs) ? ' · timed' : ''}${cur ? ' · <span class="cal-ok">In use</span>' : ''}</span></div><div class="task-acts"><button class="btn small primary" type="button" data-action="kit-start" data-id="${k.id}">Start</button><button class="btn small" type="button" data-action="kit-use" data-id="${k.id}"${cur ? ' disabled' : ''}>Use</button></div></div>`; }).join('')}</div></div>`).join('')}
+  </section>`;
+}
+function kitUse(id){
+  const k = kitById(id); if (!k) return; const pr = S.config.procedures[k.p];
+  const go = () => { S.config.procedures[k.p] = {kit:k.kit, text:k.text}; saveConfig(); closeSheet(); render(); toast(`${k.n} saved as your procedure`); };
+  if (pr && pr.text && pr.text.trim() && pr.text !== k.text) confirmSheet('Replace your saved steps?', `Your ${esc((getParams().find(p => p.key === k.p) || {}).name || '')} procedure${pr.kit ? ` (${esc(pr.kit)})` : ''} will be replaced with the ${esc(k.b + ' ' + k.n)} steps.`, 'Replace', go);
+  else go();
+}
+function kitStart(id){
+  const k = kitById(id); if (!k) return; clearInterval(TIMER.iv);
+  Object.assign(TIMER, {steps:parseSteps(k.text), i:0, running:false, name:`${k.b} ${k.n.split(' · ')[0]}`, done:false});
+  TIMER.left = (TIMER.steps[0] && TIMER.steps[0].secs) || 0;
+  try { TIMER.ctx = TIMER.ctx || new (window.AudioContext || window.webkitAudioContext)(); if (TIMER.ctx.resume) TIMER.ctx.resume(); } catch (e) {}
+  renderTimer();
+}
+
+/* ---------- Sitter sheet: share or save from the Emergency page ---------- */
+function openSitterShare(){
+  const txt = sitterSheetText();
+  openSheet('Sitter sheet', `<div class="form"><p class="small muted">Feeding, what to check each visit, what to do if something goes wrong, and phone numbers. ${vacationState() ? '' : 'Plan a trip to add the dates and your sitter’s name.'}</p><pre class="sheet-txt" id="sitTxt">${esc(txt)}</pre>
+    <div class="row">${navigator.share ? '<button class="btn primary" type="button" data-action="vac-share">Share</button>' : ''}<button class="btn${navigator.share ? '' : ' primary'}" type="button" data-action="vac-copy">Copy</button><button class="btn" type="button" data-action="vac-file">Save as a file</button><button class="btn" type="button" data-action="vac-print">Print</button></div>
+    <small class="muted">Send it by text or email, or print it and leave it by the tank.</small></div>`);
+}
+function sitterPrint(){
+  const txt = sitterSheetText(); const w = window.open('', '_blank');
+  if (!w) { toast('Printing isn’t available here. Use Save as a file, then print it.'); return; }
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Tank care sheet</title><style>body{font:15px/1.5 system-ui,sans-serif;margin:28px;color:#111}pre{white-space:pre-wrap;font:inherit}</style></head><body><pre>${esc(txt)}</pre></body></html>`);
+  w.document.close(); w.focus(); setTimeout(() => { try { w.print(); } catch (e) {} }, 300);
+}
+
+/* ---------- Due today: tap a reading that's off to open it ---------- */
+function goDose(k, cur){
+  closeSheet(); location.hash = '#tools';
+  setTimeout(() => { const f = $('form[data-calc="dose"]'); if (!f) return; const ps = f.querySelector('#c-param'); if (ps && [...ps.options].some(o => o.value === k)) { ps.value = k; ps.dispatchEvent(new Event('change', {bubbles:true})); }
+    const c = f.querySelector('#c-cur'); if (c && cur != null) { c.value = cur; c.dispatchEvent(new Event('input', {bubbles:true})); }
+    const p = getParams().find(x => x.key === k); const t = f.querySelector('#c-tgt'); if (t && p && !t.value) { t.value = +((p.lo + p.hi) / 2).toFixed(p.dec); t.dispatchEvent(new Event('input', {bubbles:true})); }
+    f.scrollIntoView({block:'start'}); }, 120);
+}
+
+/* ---------- 3D layout: a short gesture hint the first time ---------- */
+function eqHintHide(){ const h = document.querySelector('.eq3d-coach'); if (h && !h.classList.contains('out')) { h.classList.add('out'); EQV.coached = true; setTimeout(() => { if (h.parentNode) h.remove(); }, 500); } }
+document.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('#eq3d')) eqHintHide(); }, true);
+document.addEventListener('wheel', e => { if (e.target.closest && e.target.closest('#eq3d')) eqHintHide(); }, {capture:true, passive:true});
+
+/* ---------- ICP: read a screenshot or a PDF report ---------- */
+async function icpImport(files){
+  const out = $('#icpOut'); if (!out) return;
+  const pdf = files.find(f => isPdfFile(f)); const imgs = files.filter(f => !isPdfFile(f));
+  if (!pdf) return icpFiles(imgs);
+  if (!APP.sample) { out.innerHTML = `<div class="empty"><span>Reading lab reports needs an AI key (Settings → AI features). You can enter the results by hand.</span></div>`; return; }
+  const name = pdf.name || 'report.pdf';
+  out.innerHTML = `<div class="hub-wait" role="status"><span class="spin" aria-hidden="true"></span>Opening ${esc(name)}…</div>`;
+  let input;
+  try { input = await pdfRead(pdf); }
+  catch (err) { out.innerHTML = `<div class="empty"><span>${err && /password/i.test(String(err.name || '') + String(err.message || '')) ? 'That PDF is password-protected. Screenshot the results page instead.' : 'That PDF couldn’t be opened. Screenshot the results page instead.'}</span></div>`; return; }
+  if (!document.contains(out)) return;
+  out.innerHTML = `<div class="hub-wait" role="status"><span class="spin" aria-hidden="true"></span>Reading your lab report…</div>`;
+  try {
+    let res;
+    if (input.text) res = await APP.sample.json(`${icpPrompt()}\n\nThis time the report comes as text taken from a PDF, not a picture. Table columns may run together on one line; match each number to the element on the same line.\n\n<file name="${String(name).replace(/[<>"]/g, '')}">\n${input.text}\n</file>`, {modelTier:'default'});
+    else if (input.images && input.images.length) res = await APP.sample.json(icpPrompt(), {images:input.images, modelTier:'default'});
+    else throw {code:'empty'};
+    ICPR.res = res || {}; ICPR.edit = null;
+    const rs = Array.isArray(ICPR.res.results) ? ICPR.res.results.filter(r => r && (r.key || r.name)) : [];
+    if (!rs.length) { out.innerHTML = `<div class="empty"><span>${esc(ICPR.res.unreadable || 'No results could be read from that PDF.')} Try a screenshot of the results table, or enter the results by hand.</span></div>`; return; }
+    out.innerHTML = ''; openIcpReview(ICPR.res);
+  } catch (err) { out.innerHTML = `<div class="empty"><span>${err && err.code === 'rate_limited' ? 'Too many reads in a short time. Try again in a minute.' : 'The report couldn’t be read. Try again, or enter the results by hand.'}</span></div>`; }
+}
+
+var MIG = {save:false};
+try { if (!localStorage.getItem('reef-fs21')) { localStorage.setItem('reef-fs21', '1'); if (localStorage.getItem('reef-fs') === 's') { localStorage.removeItem('reef-fs'); document.documentElement.removeAttribute('data-fs'); } } } catch (e) {}
+function b21After(){
+  if (MIG.save) { MIG.save = false; setTimeout(() => { if (S.config) saveConfig(); }, 0); }
+  if (ROUTE === 'identify' && aiNeedKey() && !APP.aiPrompted) { APP.aiPrompted = true; setTimeout(() => { if (ROUTE === 'identify' && !sheetOpen()) openAiKeyPrompt('Identifying fish, corals and pests from a photo'); }, 60); }
+  if (ROUTE === 'layout' && document.querySelector('.eq3d-coach')) setTimeout(eqHintHide, 6500);
+}
 
 /* =========================================================
    Report for your AI: one plain-text (Markdown) file with everything
@@ -7194,7 +7611,7 @@ async function idfFiles(files){
   IDF.tank = ($('#idfTank') || {}).value || S.config.active;
   IDF.files = pics; IDF.blobFile = []; IDF.res = null; IDF.urls.forEach(u => URL.revokeObjectURL(u)); IDF.urls = pics.map(f => URL.createObjectURL(f));
   const empty = m => `${idfThumbs()}<div class="empty"><span>${m}</span></div>`;
-  if (!APP.sample) { idfShow(empty('Identifying photos needs an AI key: add one in Settings → AI features.')); return; }
+  if (!APP.sample) { if (aiNeedKey()) { openAiKeyPrompt('Identifying photos'); return; } idfShow(empty('Identifying photos needs an AI key: add one in Settings → AI features.')); return; }
   idfShow(`${idfThumbs()}<div class="hub-wait" role="status"><span class="spin" aria-hidden="true"></span>Taking a close look…</div>`);
   const lim = await sampleImgLimits(); if (!lim) { idfShow(empty('Identifying photos needs an AI key: add one in Settings → AI features.')); return; }
   const prep = await prepImages(pics, Math.min(3, lim.maxCount || 3)); if (!prep.blobs.length) { idfShow(empty(esc(BAD_FMT))); return; }
@@ -7205,6 +7622,7 @@ async function idfFiles(files){
 function viewIdentify(){
   if (!IDF.tank || !tankById(IDF.tank)) IDF.tank = S.config.active;
   return `${pageHead('Identify', 'Take a photo of a fish, coral, invertebrate, pest or piece of equipment to find out what it is, how to care for it, and whether it suits your tank.')}
+  ${aiNeedKey() ? `<section class="section"><div class="card ai-card"><div><b>Add your AI key to identify photos</b><span class="small muted">Identify uses Anthropic’s Claude. Add your own API key in Settings › AI features.</span></div><button class="btn primary" type="button" data-action="ai-settings">Open AI settings</button></div></section>` : ''}
   <section class="section">
     <div class="card idf-cap">
       ${S.config.tanks.length > 1 ? field('Check it against', tankSelect(IDF.tank, 'idfTank'), 'idfTank') : ''}
@@ -8158,7 +8576,7 @@ function viewGallery(){
   <section class="section">
     <div class="chips">${chip('all','All', count(() => true))}${chip('timeline','Timeline', count(p => p.entry))}${albums.map(x => chip(x.id, x.name, count(p => p.album === x.id))).join('')}<button class="chip-btn" type="button" data-action="new-album">+ New album</button></div>
     <div class="row">${canAddPhotos() ? `<label class="btn primary" for="galleryInput">Add photos${albumName ? ' to ' + esc(albumName) : ''}</label><input type="file" id="galleryInput" accept="image/*" multiple hidden data-photo="gallery">` : `<span class="muted small">Photo uploads aren’t available in this view.</span>`}${albumName ? `<button class="btn small ghost" type="button" data-action="album-rename" data-id="${esc(a)}">Rename album</button><button class="btn small ghost" type="button" data-action="delete-album" data-id="${esc(a)}">Delete album</button>` : ''}</div>
-    ${photos.length ? `<div class="photo-grid">${photos.map(p => `<button type="button" data-action="open-photo" data-id="${esc(p.id)}" aria-label="Photo from ${fmtDateY(parseLocal(p.at))}"><img src="${esc(photoSrc(p))}" alt="${esc(p.caption || '')}" loading="lazy"></button>`).join('')}</div>` : `<div class="empty">No photos here yet.</div>`}
+    ${photos.length ? `<div class="photo-grid">${photos.map(p => `<button type="button" data-action="open-photo" data-id="${esc(p.id)}" aria-label="Photo from ${fmtDateY(parseLocal(p.at))}"><img src="${esc(photoSrc(p))}" data-fb="image" alt="${esc(p.caption || '')}" loading="lazy"></button>`).join('')}</div>` : `<div class="empty">No photos here yet.</div>`}
   </section>`;
 }
 
@@ -8288,9 +8706,10 @@ function calcRun(f){
 const LIB_CHIPS = [['Fish','Marine fish'],['Invertebrate','Invertebrates'],['Anemone','Anemones'],['SPS coral','SPS'],['LPS coral','LPS'],['Soft coral','Soft corals'],['Macroalgae','Algae'],['Phytoplankton','Phyto'],['Pods & zooplankton','Pods'],['Brackish','Brackish'],['Freshwater','Freshwater fish'],['FwInvert','Freshwater shrimp, snails and crabs'],['Plant','Aquarium plants'],['Mine','Added by you']];
 function libCard(s, o){
   const mq = o && typeof o === 'object' && o.mate != null ? o.mate : (LIB_MINE.map || mySpeciesIds()).get(s.id); const mine = mq ? `<span class="pill ok">In your tank${mq > 1 ? ' ×' + mq : ''}</span>` : '';
-  return `<button class="card lib-card${mq ? ' mate' : ''}" type="button" data-action="open-species" data-id="${esc(s.id)}"><span class="ln">${esc(s.n)}</span>${s.s ? `<span class="ls">${esc(s.s)}</span>` : ''}${s.basic
+  const myPic = mq ? (() => { const it = S.config.items.find(i => i.species === s.id && i.photo && photoById(i.photo)); return it ? photoById(it.photo) : null; })() : null;
+  return `<button class="card lib-card${mq ? ' mate' : ''}" type="button" data-action="open-species" data-id="${esc(s.id)}"><span class="lib-ic">${myPic ? photoImg(myPic, '', '', fbSpecies(s)) : fbHtml(fbSpecies(s))}</span><span class="lib-tx"><span class="ln">${esc(s.n)}</span>${s.s ? `<span class="ls">${esc(s.s)}</span>` : ''}${s.basic
     ? `<span class="lp">${mine}<span class="pill neutral">${esc(s.w)}</span><span class="muted small">${esc(s.mine ? 'Added by you' : s.fam || s.g)}</span></span>`
-    : `<span class="lp">${mine}<span class="pill ${s.care === 'Easy' ? 'ok' : s.care === 'Moderate' ? 'neutral' : 'warn'}">${esc(s.care)}</span><span class="pill ${s.reef === 'Yes' ? 'ok' : s.reef === 'No' ? 'bad' : 'warn'}">Reef safe: ${esc(s.reef)}</span></span><span class="muted small">${speciesMeta(s)}</span>`}</button>`;
+    : `<span class="lp">${mine}<span class="pill ${s.care === 'Easy' ? 'ok' : s.care === 'Moderate' ? 'neutral' : 'warn'}">${esc(s.care)}</span><span class="pill ${s.reef === 'Yes' ? 'ok' : s.reef === 'No' ? 'bad' : 'warn'}">Reef safe: ${esc(s.reef)}</span></span><span class="muted small">${speciesMeta(s)}</span>`}</span></button>`;
 }
 function libGroupList(g){ const pool = speciesPool(); if (g === 'Mine') return pool.filter(s => s.mine); if (g === 'Brackish') return pool.filter(s => s.w === g && !s.mine); if (g === 'Freshwater') return pool.filter(s => s.w === g && s.g === 'Fish' && !s.mine); if (g === 'FwInvert') return pool.filter(s => s.w === 'Freshwater' && s.g === 'Invertebrate' && !s.mine); if (g === 'Plant') return pool.filter(s => s.g === 'Aquarium plant' && !s.mine); return pool.filter(s => s.g === g && s.w === 'Marine' && !s.mine); }
 function libGroupHtml(g){
@@ -8321,7 +8740,8 @@ function viewProcedures(){
   const ps = getParams(); const pr = S.config.procedures;
   return `${pageHead('Test procedures', 'Save the steps for each test kit. Put a time in a step (like “wait 3 min”) and the timer counts it down.')}
   <section class="section"><div class="list">${ps.map(p => { const steps = parseSteps((pr[p.key] || {}).text);
-    return `<div class="task" style="--kc:var(--c-${p.color})"><span class="stripe"></span><button class="task-main" type="button" data-action="edit-proc" data-key="${p.key}"><span class="task-title">${esc(p.name)}</span><span class="task-meta">${steps.length ? `${steps.length} step${steps.length > 1 ? 's' : ''}${steps.some(x => x.secs) ? ' · timed' : ''}${pr[p.key].kit ? ' · ' + esc(pr[p.key].kit) : ''}` : 'No procedure saved'}</span></button><div class="task-acts">${steps.length ? `<button class="btn small primary" type="button" data-action="timer-start" data-key="${p.key}">Start</button>` : `<button class="btn small" type="button" data-action="edit-proc" data-key="${p.key}">Add</button>`}</div></div>`; }).join('')}</div></section>`;
+    return `<div class="task" style="--kc:var(--c-${p.color})"><span class="stripe"></span><button class="task-main" type="button" data-action="edit-proc" data-key="${p.key}"><span class="task-title">${esc(p.name)}</span><span class="task-meta">${steps.length ? `${steps.length} step${steps.length > 1 ? 's' : ''}${steps.some(x => x.secs) ? ' · timed' : ''}${pr[p.key].kit ? ' · ' + esc(pr[p.key].kit) : ''}` : 'No procedure saved'}</span></button><div class="task-acts">${steps.length ? `<button class="btn small primary" type="button" data-action="timer-start" data-key="${p.key}">Start</button>` : `<button class="btn small" type="button" data-action="edit-proc" data-key="${p.key}">Add</button>`}</div></div>`; }).join('')}</div></section>
+  ${kitTemplatesHtml()}`;
 }
 
 /* =========================================================
@@ -8936,11 +9356,11 @@ function openItem(id){
   const recs = recsFor(it); const typeLabel = GROUPS[it.group].types[it.type];
   const media = it.group === 'media' ? latestMediaEntry(it.id) : null;
   const p = photoById(it.photo); const sp = spById(it.species); const pur = it.purchase || {};
-  const tl = allEntries().filter(e => e.item === id || e.target === id || e.foodItem === id).sort((a, b) => a.at < b.at ? 1 : -1);
+  const tl = allEntries().filter(e => e.item === id || e.target === id || e.foodItem === id || (e.items || []).includes(id)).sort((a, b) => a.at < b.at ? 1 : -1);
   const recHtml = recs.map((r, i) => { const has = tasks.some(t => t.title === r.t);
     return `<div class="rec-line"><div><b>${esc(r.t)}</b><small>${KINDS[r.k].label} · every ${everyLabel(r.e)}${r.n ? ' · ' + esc(r.n) : ''}</small></div>${has ? '<span class="cal-ok small">Scheduled</span>' : `<button class="btn small" type="button" data-action="add-rec" data-id="${esc(it.id)}" data-i="${i}">Add</button>`}</div>`; }).join('');
   openSheet(it.name, `<div class="form">
-    ${p ? `<button type="button" data-action="open-photo" data-id="${esc(p.id)}" style="padding:0;border:0;background:none;cursor:pointer"><img class="hero-photo" src="${esc(photoSrc(p))}" alt="${esc(it.name)}"></button>` : ''}
+    ${p ? `<button type="button" data-action="open-photo" data-id="${esc(p.id)}" style="padding:0;border:0;background:none;cursor:pointer">${photoImg(p, 'hero-photo', it.name, fbKind(it))}</button>` : ''}
     ${canAddPhotos() ? `<div class="row"><label class="btn small" for="itemPhoto">${p ? 'Change photo' : 'Add photo'}</label><input type="file" id="itemPhoto" accept="image/*" hidden data-photo="item" data-id="${esc(it.id)}"></div>` : ''}
     <dl class="kv"><dt>Type</dt><dd>${esc(GROUPS[it.group].label)} · ${esc(typeLabel)}</dd>
       ${it.brand ? `<dt>${it.group === 'livestock' ? 'Species' : 'Model'}</dt><dd>${esc(it.brand)}</dd>` : ''}
@@ -8956,7 +9376,7 @@ function openItem(id){
       ${it.notes ? `<dt>Notes</dt><dd class="pre">${esc(it.notes)}</dd>` : ''}</dl>
     ${it.directions ? `<fieldset><legend>Directions</legend><div class="pre">${esc(it.directions)}</div></fieldset>` : ''}
     ${sp ? `<fieldset><legend>Species info</legend>${sp.basic ? `<div class="small">${sp.s ? `<i>${esc(sp.s)}</i> · ` : ''}${esc(sp.w)} · ${esc(sp.fam || sp.g)}</div>` : `<div class="row"><span class="pill ${sp.care === 'Easy' ? 'ok' : 'neutral'}">${esc(sp.care)}</span><span class="pill ${sp.reef === 'Yes' ? 'ok' : 'warn'}">Reef safe: ${esc(sp.reef)}</span></div><div class="small">${esc(sp.note)}</div>`}${compatHtml(sp, it.tank, it.id)}${sp.mine ? '' : `<button class="btn small" type="button" data-action="open-species" data-id="${esc(sp.id)}">Species details</button>`}</fieldset>` : ''}
-    ${it.group === 'equipment' ? gearFitHtml(itemGear(it), it, it.tank) : ''}${rodiSectionHtml(it)}${powerSectionHtml(it)}
+    ${it.group === 'equipment' ? gearFitHtml(itemGear(it), it, it.tank) : ''}${equipLinksHtml(it)}${rodiSectionHtml(it)}${powerSectionHtml(it)}
     ${goneHtml(it)}
     ${growthHtml(it)}
     ${foodsForAnimalHtml(it)}
@@ -9041,7 +9461,7 @@ function submitSkip(f){
   const at = nowStr();
   addEntry({t:'skip', kind:t.kind, at, tank:t.tank, task:t.id, title:t.title, item:t.item || '', note:v.note || ''});
   if (t.kind === 'media') { t.nextDue = toLocalStr(atTime(addDays(new Date(), 1), t.time)); } else advanceTask(t, at);
-  saveConfig(); closeSheet(); render(); toast(`Skipped. Next: ${t.ended ? 'ended' : relDue(parseLocal(t.nextDue)).label}`);
+  grpFollow(t, at, true); saveConfig(); closeSheet(); render(); toast(`Skipped. Next: ${t.ended ? 'ended' : relDue(parseLocal(t.nextDue)).label}`);
 }
 
 /* ---------- Calendar ---------- */
@@ -9136,6 +9556,7 @@ function parseSteps(text){
 function openProc(key){
   const p = getParams().find(x => x.key === key); const pr = S.config.procedures[key] || {};
   openSheet(p.name + ' test', `<form class="form" data-form="proc"><input type="hidden" name="key" value="${esc(key)}">
+    ${KIT_TPL.some(k => k.p === key) ? field('Start from a ready-made kit', `<select id="pr-tpl" data-kit-pick><option value="">Pick a kit…</option>${KIT_TPL.filter(k => k.p === key).map(k => `<option value="${k.id}">${esc(k.b)} · ${esc(k.n)}</option>`).join('')}</select>`, 'pr-tpl', 'Fills in the kit and its steps. Check them against your kit’s sheet.') : ''}
     ${field('Test kit', `<input name="kit" id="pr-kit" value="${esc(pr.kit || '')}" placeholder="Brand and model">`, 'pr-kit')}
     ${field('Steps, one per line', `<textarea name="text" id="pr-text" rows="8" placeholder="Fill vial to 5 ml\nAdd 4 drops reagent A\nShake and wait 3 min\nCompare to the color card">${esc(pr.text || '')}</textarea>`, 'pr-text', 'Any line with a time (3 min, 30 sec or 2:30) becomes a countdown. Copy the steps from your kit’s instructions.')}
     <div class="form-actions"><span></span><button class="btn primary" type="submit">Save procedure</button></div></form>`);
@@ -9195,6 +9616,10 @@ function openSettings(){
     <div class="settings-block"><h3>Appearance</h3>
       <div class="seg" role="group" aria-label="Theme">${[['auto','Match device'],['light','Light'],['dark','Dark']].map(([k, l]) => `<button type="button" data-action="theme-set" data-v="${k}" aria-pressed="${THEME.pref === k}">${l}</button>`).join('')}</div>
       <small class="muted">You can also switch with the moon/sun button at the top.</small></div>
+    <div class="settings-block"><h3>Wall display</h3><p class="muted small" style="margin:0 0 8px">A big, glanceable view of your readings for a tablet or a wall panel.</p><button class="btn small" type="button" data-action="go-display">Open wall display</button></div>
+    <div class="settings-block" id="expBlock"><h3>Experimental</h3><p class="muted small" style="margin:0 0 8px"><b>Live sensors</b> reads DIY Wi-Fi sensor boards (ESP32) that report to a Google Sheet. Hydros, Apex, ReefBeat and Hanna readings come in through Devices hub and Equipment logs instead.</p>
+      <div class="seg" role="group" aria-label="Live sensors">${[['on', 'On'], ['off', 'Off']].map(([k, l]) => `<button type="button" data-action="exp-sensors" data-v="${k}" aria-pressed="${(k === 'on') === expSensors()}">${l}</button>`).join('')}</div>
+      ${expSensors() ? '<button class="btn small" type="button" data-action="go-sensors" style="margin-top:8px">Open live sensors</button>' : ''}</div>
     <div class="settings-block"><h3>Reminders</h3>
       <form class="form" data-form="prefs"><div class="grid2">${field('Default reminder time', `<input type="time" name="time" id="pf-time" value="${esc(c.prefs.time)}">`, 'pf-time', 'Used for new tasks.')}<span></span></div>
       <div class="form-actions"><span></span><button class="btn small primary" type="submit">Save</button></div></form></div>
@@ -9239,7 +9664,10 @@ function doneTask(t){
   const e = t.kind === 'dose' ? {t:'dose', at, tank:t.tank, item:t.item, name:it ? it.name : t.title.replace(/^Dose /, ''), amount:t.amount ?? null, unit:t.unit || '', task:t.id}
     : t.kind === 'feed' ? {t:'feed', at, tank:t.tank, food:t.food || (it && it.group === 'food' ? it.name : t.title.replace(/^(Feed|Offer|Dose) /, '')), foodItem:it && it.group === 'food' ? it.id : ((S.config.items.find(i => i.group === 'food' && i.name === t.food) || {}).id || ''), target:it && it.group === 'livestock' ? it.id : '', amount:t.amount ?? null, unit:t.unit || '', task:t.id}
     : {t:t.kind === 'misc' ? 'misc' : 'maint', at, tank:t.tank, title:t.title, item:t.item || '', task:t.id};
-  addEntry(e); completeTask(t, at); APP.undo = {entryId:e.id, taskId:t.id, prev};
+  const grp = APP.grp && APP.grp.lead === t.id && Date.now() - APP.grp.at < 3600000 ? APP.grp.ids.map(taskById).filter(x => x && x.id !== t.id && !x.ended) : [];
+  if (grp.length) { const iids = [...new Set([t.item, ...grp.map(x => x.item)].filter(Boolean))]; if (iids.length > 1) e.items = iids; e.tasks = [t.id, ...grp.map(x => x.id)]; }
+  const more = grp.map(x => ({id:x.id, prev:{lastDone:x.lastDone, nextDue:x.nextDue, ended:x.ended}}));
+  addEntry(e); completeTask(t, at); APP.undo = {entryId:e.id, taskId:t.id, prev, more};
   if (t.culture) cultTaskDone(t, at);
   if (sheetOpen()) closeSheet();
   render(); toast(`Done: ${t.title}`, `<button type="button" data-action="undo">Undo</button>`);
@@ -9988,6 +10416,7 @@ function viewEmergency(){
   const st = vacationState(); const sit = st && contacts.find(c => c.id === st.v.sitter);
   const backups = S.config.items.filter(i => i.group === 'equipment' && i.type === 'power' && !i.gone);
   return `${pageHead('Emergency & vacation', 'Phone numbers for the people who help with your tank, a sheet for your sitter when you travel, and what to do if something goes wrong.')}
+  <section class="section"><div class="card ai-card"><div><b>Sitter sheet</b><span class="small muted">Feeding, what to check, emergency steps and phone numbers, ready to text, email or print.</span></div><button class="btn primary" type="button" data-action="sitter-open">Share or export</button></div></section>
   <section class="section"><div class="sec-head"><h2>Vacation mode</h2>${st && !st.past ? `<button class="btn small" type="button" data-action="vac-end">End</button>` : ''}</div>
     ${st && !st.past ? `<div class="card vac-card"><b>${st.now ? 'On now' : 'Planned'}: ${fmtDateY(st.from)} to ${fmtDateY(addDays(st.to, -1))}</b><span>${sit ? `Sitter: ${esc(sit.name)}${sit.phone ? ' · ' + esc(sit.phone) : ''}` : 'No sitter picked'}</span>
       <div class="row"><button class="btn small primary" type="button" data-action="vac-sheet">Sitter sheet</button><button class="btn small" type="button" data-action="vac-edit">Edit trip</button></div></div>`
@@ -10047,6 +10476,9 @@ function sitterSheetText(){
   if (backups.length) L.push(`- Backup power: ${backups.map(b => b.name).join(', ')}.`);
   for (const s of EMERGENCY_PLANS[0].steps.slice(0, 4)) L.push('- ' + s);
   L.push('', 'IF THERE’S A LEAK', ...EMERGENCY_PLANS[1].steps.slice(0, 2).map(s => '- ' + s));
+  { const hp = EMERGENCY_PLANS.find(p => p.id === 'heat'), cp = EMERGENCY_PLANS.find(p => p.id === 'crash');
+    if (hp) L.push('', 'IF THE WATER IS TOO HOT OR TOO COLD', ...hp.steps.map(s => '- ' + s));
+    if (cp) L.push('', 'IF FISH ARE GASPING OR SOMETHING DIES', ...cp.steps.map(s => '- ' + s)); }
   L.push('', 'PHONE NUMBERS');
   if (sit) L.push(`- ${sit.name} (sitter)${sit.phone ? ': ' + sit.phone : ''}`);
   for (const c of contacts.filter(c => c !== sit)) L.push(`- ${c.name} (${CONTACT_ROLE_LABEL[c.role] || c.role})${c.phone ? ': ' + c.phone : ''}${c.email ? ', ' + c.email : ''}`);
@@ -10311,7 +10743,7 @@ function advisorPayload(tankId){
 }
 async function runAdvisor(){
   const tank = activeTank(); const out = $('#advOut');
-  if (!APP.sample) { toast('The AI check-up needs an AI key: add one in Settings → AI features.'); return; }
+  if (!APP.sample) { if (aiNeedKey()) openAiKeyPrompt('The AI check-up'); else toast('The AI check-up needs an AI key: add one in Settings → AI features.'); return; }
   if (!out) openPulse(); const box = $('#advOut'); if (box) box.innerHTML = `<div class="hub-wait" role="status"><span class="spin" aria-hidden="true"></span>Reading your logbook…</div>`;
   const prompt = `You are an experienced, careful aquarium keeper reviewing someone's logbook for one aquarium. Base everything on the data below. Never invent readings, and say so when the data is too thin to judge.
 
@@ -10717,10 +11149,10 @@ function viewIcp(){
   const tank = activeTank(); const tests = icpTests(tank.id); const fr = icpFreq(tests); const cur = tests[tests.length - 1], prev = tests[tests.length - 2]; const task = icpTask(tank.id);
   const out = cur ? Object.values(cur.values || {}).filter(r => ['low', 'high'].includes(icpStat(r))).length : 0;
   const can = hubCanRead();
-  const btns = `<div class="row">${can ? `<label class="btn primary hub-file"><input type="file" accept="image/*" multiple data-icp="cap" hidden>Read a lab report screenshot</label>` : ''}<button class="btn${can ? '' : ' primary'}" type="button" data-action="icp-manual">Enter results by hand</button></div>`;
+  const btns = `<div class="row"><label class="btn primary hub-file"><input type="file" accept="image/*,application/pdf,.pdf" multiple data-icp="cap" hidden>Import screenshot or PDF</label><button class="btn" type="button" data-action="icp-manual">Enter results by hand</button></div><small class="muted">For Triton, ATI, Fauna Marin and other labs: a screenshot of the results page, or the PDF report they send.</small>`;
   const sel = (name, v) => `<select data-icp-cmp="${name}" aria-label="${name === 'a' ? 'Earlier test' : 'Later test'}">${tests.map(e => `<option value="${esc(e.id)}"${e.id === v ? ' selected' : ''}>${fmtDateY(parseLocal(e.at))}${e.lab ? ' · ' + esc(e.lab) : ''}</option>`).join('')}</select>`;
   return `${pageHead('ICP tests', `Lab results for every element in ${esc(tank.name)}’s water. Add a report from a screenshot of the lab’s results page or PDF, compare tests, and see how often you test.`)}
-  <section class="section">${btns}<div id="icpOut"></div>${can ? '' : '<small class="muted">Reading lab report screenshots needs an AI key (Settings → AI features).</small>'}</section>
+  <section class="section">${btns}<div id="icpOut"></div>${can || aiNeedKey() ? '' : '<small class="muted">Reading lab reports needs an AI key (Settings → AI features).</small>'}</section>
   ${fr ? `<section class="section"><div class="sec-head"><h2>How often you test</h2></div><div class="card icp-freq">
       <div class="icp-stats"><span><b>${fr.n}</b>test${fr.n > 1 ? 's' : ''}</span><span><b>${fr.avg != null ? Math.round(fr.avg) : '–'}</b>days apart on average</span><span><b>${fr.ago}</b>days since the last</span></div>
       ${icpTimelineSvg(fr)}
@@ -11025,7 +11457,7 @@ function sensRefresh(){
   if (ROUTE === 'sensors' && !typing) { const b = $('#sensBoard'); if (b) b.innerHTML = sensBoardHtml(tank); const fs = $('#sensFeedStatus'); if (fs) fs.innerHTML = sensFeedStatus(); }
   if (ROUTE === 'today') {
     const t = $('#sensToday'); if (t) { const sum = sensSummary(tank.id); t.innerHTML = `${sensBanner(sum)}<div class="sens-grid compact">${sum.list.map(sensTile).join('')}</div>`; }
-    const al = $('#sensAlertSlot'); if (al) al.innerHTML = sensAlertBanner(tank);
+    const al = $('#sensAlertSlot'); if (al) al.innerHTML = expSensors() ? sensAlertBanner(tank) : '';
   }
   if (sheetOpen() && SENS.openId && $('#sensDetail')) $('#sensDetail').innerHTML = sensDetailInner(sensById(SENS.openId));
 }
@@ -11150,7 +11582,7 @@ function aboutBlock(){
 function aiBlock(){
   if (!STANDALONE) return '';
   const c = aiCfg();
-  return `<div class="settings-block"><h3>AI features</h3>
+  return `<div class="settings-block" id="aiBlock"><h3>AI features</h3>
     <p class="small muted" style="margin:0 0 8px">Reading screenshots, receipts, photos and ICP reports, and the AI check-up, use Anthropic’s Claude. Add your own Anthropic API key to turn them on. It stays on this device and is sent only to Anthropic, which bills your account for each use.</p>
     <form class="form" data-form="ai-key"><div class="grid2">${field('API key', `<input name="key" id="ai-key" type="password" autocomplete="off" placeholder="${c && c.key ? 'Saved · ••••' + esc(c.key.slice(-4)) : 'sk-ant-…'}">`, 'ai-key')}${field('Model', `<select name="model" id="ai-model">${opts([['claude-sonnet-5-5', 'Claude Sonnet (best)'], ['claude-haiku-5-5', 'Claude Haiku (cheaper)']], (c && c.model) || 'claude-sonnet-5-5')}</select>`, 'ai-model')}</div>
     <div class="form-actions">${c && c.key ? '<button class="btn small ghost" type="button" data-action="ai-remove">Remove key</button>' : '<a class="small" href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Get a key</a>'}<button class="btn small primary" type="submit">Save</button></div></form></div>`;
@@ -11263,7 +11695,7 @@ function tankMatesHtml(){
   const seen = new Set(); const cards = [];
   for (const it of live) { const sp = spById(it.species); const key = sp ? sp.id : 'n:' + it.name.toLowerCase(); if (seen.has(key)) continue; seen.add(key);
     const q = live.filter(x => (x.species && x.species === it.species) || (!x.species && x.name === it.name)).reduce((a, x) => a + (parseInt(x.qty) || 1), 0);
-    cards.push(sp ? libCard(sp, {mate:q}) : `<button class="card lib-card mate" type="button" data-action="open-item" data-id="${esc(it.id)}"><span class="ln">${esc(it.name)}</span><span class="lp"><span class="pill ok">In your tank${q > 1 ? ' ×' + q : ''}</span></span></button>`); }
+    cards.push(sp ? libCard(sp, {mate:q}) : `<button class="card lib-card mate" type="button" data-action="open-item" data-id="${esc(it.id)}"><span class="lib-ic">${photoImg(photoById(it.photo), '', '', fbKind(it))}</span><span class="lib-tx"><span class="ln">${esc(it.name)}</span><span class="lp"><span class="pill ok">In your tank${q > 1 ? ' ×' + q : ''}</span></span></span></button>`); }
   return `<section class="section mates"><div class="sec-head"><h2>Your tank mates</h2><span class="muted small">${esc(tank.name)} · ${cards.length} species</span></div><p class="muted small">Tap one for its care guide. Switch systems at the top to see the others.</p><div class="lib-grid">${cards.join('')}</div></section>`;
 }
 
@@ -11432,7 +11864,7 @@ function expBounds(md){
   const first = dates.length ? parseLocal(dates[0] + 'T00:00') : yr;
   return {from:first < yr ? new Date(first.getFullYear(), first.getMonth(), 1) : yr, to:now};
 }
-const shortMoney = v => v >= 10000 ? `$${Math.round(v / 1000)}k` : v >= 1000 ? `$${(v / 1000).toFixed(1)}k` : `$${Math.round(v)}`;
+const shortMoney = v => moneyHidden() ? '•••' : v >= 10000 ? `$${Math.round(v / 1000)}k` : v >= 1000 ? `$${(v / 1000).toFixed(1)}k` : `$${Math.round(v)}`;
 function moneyChart(id, bins, sums){
   const W = 340, H = 160, L = 42, R = 8, T = 10, B = 24, iw = W - L - R, ih = H - T - B;
   const max = Math.max(1, ...bins.map((_, i) => Math.max(sums.spent[i], sums.lost[i], sums.sold[i])));
@@ -11491,6 +11923,7 @@ function viewExpenses(){
   const rseg = [['month','30 days'],['year','12 months'],['all','All time']].map(([k, l]) => `<button type="button" data-action="exp-range" data-r="${k}" aria-pressed="${(UI.expRange || 'year') === k}">${l}</button>`).join('');
   const tile = (label, val, cls, sub) => `<div class="card mtile"><span class="mt-l">${label}</span><span class="mt-v${cls ? ' ' + cls : ''}">${val}</span>${sub ? `<span class="mt-s">${sub}</span>` : ''}</div>`;
   return `${pageHead('Expenses', 'Purchases, losses and sales. Costs you enter on livestock and gear count automatically.')}
+  <div class="row exp-priv"><button class="btn small" type="button" data-action="money-eye" aria-pressed="${moneyHidden()}" aria-label="${moneyHidden() ? 'Show dollar amounts' : 'Hide dollar amounts'}">${moneyHidden() ? EYE_OFF + 'Show amounts' : EYE_ON + 'Hide amounts'}</button></div>
   <section class="section">
     <div class="seg" role="group" aria-label="Scope"><button type="button" data-action="exp-scope" data-s="tank" aria-pressed="${!all}">${esc(tank.name)}</button><button type="button" data-action="exp-scope" data-s="all" aria-pressed="${all}">All systems</button></div>
     <div class="seg" role="group" aria-label="Period">${rseg}</div>
@@ -11508,16 +11941,16 @@ function viewExpenses(){
   <section class="section"><div class="sec-head"><h2>Livestock bought and lost</h2></div>
     <div class="card"><div class="small">${nowIn} in your tank now · ${died} died · ${soldLive} sold or traded${surv != null ? ` · <b>${surv}% survival</b>` : ''} · ${money(allLoss.reduce((a, l) => a + l.value, 0))} lost all time</div>
       ${Object.keys(reasons).length ? `<div class="small muted" style="margin-top:8px">Causes of loss</div>${Object.entries(reasons).sort((a, b) => b[1] - a[1]).map(([r, n]) => `<div class="cat-row"><span>${esc(r)}</span><span class="money">${n}</span><span class="cat-bar"><span style="width:${Math.round(n / rmax * 100)}%;background:var(--bad)"></span></span></div>`).join('')}` : ''}</div>
-    ${ledger.length ? `<div class="table-wrap"><table><thead><tr><th>Livestock</th><th>Status</th><th>Bought</th><th>Paid</th><th>Lost</th></tr></thead><tbody>${ledger.map(i => { const lb = lossByItem[i.id]; const pur = i.purchase || {};
+    ${ledger.length ? `<div class="exp-list">${ledger.map(i => { const lb = lossByItem[i.id]; const pur = i.purchase || {};
         const st = i.gone === 'lost' ? `<span class="pill bad">Died</span>` : i.gone === 'sold' ? `<span class="pill neutral">Sold</span>` : lb ? `<span class="pill warn">${lb.qty} died</span>` : `<span class="pill ok">In tank</span>`;
-        return `<tr data-action="open-item" data-id="${esc(i.id)}" style="cursor:pointer"><td>${esc(i.name)}</td><td style="text-align:left">${st}</td><td>${pur.on ? fmtDateY(parseLocal(pur.on)) : ''}</td><td class="money">${num(pur.cost) != null ? money(pur.cost) : ''}</td><td class="money" style="color:var(--bad)">${lb && lb.value ? money(lb.value) : ''}</td></tr>`; }).join('')}</tbody></table></div>` : `<div class="empty">Add a purchase cost when you add livestock, and record a loss from its page if one dies.</div>`}
+        return expRow('open-item', i.id, esc(i.name), `${st}${pur.on ? ' · bought ' + fmtDateY(parseLocal(pur.on)) : ''}`, num(pur.cost) != null ? money(pur.cost) : '—', lb && lb.value ? `<span style="color:var(--bad)">${money(lb.value)} lost</span>` : ''); }).join('')}</div>` : `<div class="empty">Add a purchase cost when you add livestock, and record a loss from its page if one dies.</div>`}
   </section>
-  ${losses.length ? `<section class="section"><div class="sec-head"><h2>Losses</h2></div><div class="table-wrap"><table><thead><tr><th>Item</th><th>Reason</th><th>Date</th><th>Qty</th><th>Value</th></tr></thead><tbody>${losses.map(l => `<tr data-action="open-entry" data-id="${esc(l.id)}" style="cursor:pointer"><td>${esc(l.name)}</td><td style="text-align:left">${esc(l.reason)}</td><td>${fmtDateY(parseLocal(l.at))}</td><td>${l.qty}</td><td class="money">${money(l.value)}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
-  ${sales.length ? `<section class="section"><div class="sec-head"><h2>Sales</h2></div><div class="table-wrap"><table><thead><tr><th>Item</th><th>Sold on</th><th>Date</th><th>Qty</th><th>Net</th></tr></thead><tbody>${sales.map(x => `<tr data-action="open-entry" data-id="${esc(x.id)}" style="cursor:pointer"><td>${esc(x.name)}</td><td style="text-align:left">${esc(x.where)}</td><td>${fmtDateY(parseLocal(x.at))}</td><td>${x.qty}</td><td class="money" style="color:var(--ok)">${money(x.net)}</td></tr>`).join('')}</tbody></table></div></section>` : ''}
+  ${losses.length ? `<section class="section"><div class="sec-head"><h2>Losses</h2></div><div class="exp-list">${losses.map(l => expRow('open-entry', l.id, esc(l.name), esc(l.reason) + (l.qty > 1 ? ` · ×${l.qty}` : ''), money(l.value), fmtDateY(parseLocal(l.at)), 'bad')).join('')}</div></section>` : ''}
+  ${sales.length ? `<section class="section"><div class="sec-head"><h2>Sales</h2></div><div class="exp-list">${sales.map(x => expRow('open-entry', x.id, esc(x.name), [x.where ? 'sold on ' + esc(x.where) : '', x.qty > 1 ? `×${x.qty}` : ''].filter(Boolean).join(' · '), money(x.net), fmtDateY(parseLocal(x.at)), 'ok')).join('')}</div></section>` : ''}
   <section class="section"><div class="sec-head"><h2>By category</h2></div>
     <div class="card">${Object.keys(EXP_CATS).map(k => `<div class="cat-row"><span>${EXP_CATS[k]}</span><span class="money">${money(totals[k] || 0)}</span><span class="cat-bar"><span style="width:${Math.round((totals[k] || 0) / cmax * 100)}%"></span></span></div>`).join('')}</div></section>
   <section class="section"><div class="sec-head"><h2>Itemized</h2></div>
-    ${rows.length ? `<div class="table-wrap"><table><thead><tr><th>Item</th><th>Category</th><th>From</th><th>Date</th><th>Qty</th><th>Cost</th></tr></thead><tbody>${rows.map(r => `<tr data-action="${r.src === 'item' ? 'open-item' : 'open-expense'}" data-id="${esc(r.id)}" style="cursor:pointer"><td>${esc(r.name)}</td><td>${esc(EXP_CATS[r.cat] || '')}</td><td style="text-align:left">${esc(r.from || '')}</td><td style="text-align:left">${r.at ? fmtDateY(parseLocal(r.at)) : ''}</td><td>${esc(r.qty || '')}</td><td class="money">${money(r.cost)}</td></tr>`).join('')}</tbody></table></div>` : `<div class="empty">No purchases in this period. Add a purchase cost when you add livestock or gear, or add an expense here.</div>`}
+    ${rows.length ? `<div class="exp-list">${rows.map(r => expRow(r.src === 'item' ? 'open-item' : 'open-expense', r.id, esc(r.name), [EXP_CATS[r.cat] || '', r.from || '', r.qty && String(r.qty) !== '1' ? `×${r.qty}` : ''].filter(Boolean).map(esc).join(' · '), money(r.cost), r.at ? fmtDateY(parseLocal(r.at)) : '')).join('')}</div>` : `<div class="empty">No purchases in this period. Add a purchase cost when you add livestock or gear, or add an expense here.</div>`}
   </section>`;
 }
 
@@ -12980,15 +13413,15 @@ const ACTIONS = {
   'edit-item': el => openItemForm(itemById(el.dataset.id).group, itemById(el.dataset.id)),
   'delete-item': el => { const it = itemById(el.dataset.id); if (!it) return; const n = S.config.tasks.filter(t => t.item === it.id).length;
     confirmSheet('Remove ' + it.name + '?', `This removes it from My Reef${n ? ` along with its ${n} task${n > 1 ? 's' : ''}` : ''}. Past log entries and photos stay.`, 'Remove', () => { S.config.items = S.config.items.filter(i => i.id !== it.id); S.config.tasks = S.config.tasks.filter(t => t.item !== it.id); saveConfig(); closeSheet(); render(); toast('Removed ' + it.name); }); },
-  'add-rec': el => { const it = itemById(el.dataset.id); const r = recsFor(it)[+el.dataset.i]; if (!r) return; S.config.tasks.push(taskFromRec(it, r, S.config.prefs.time)); saveConfig(); render(); openItem(it.id); toast('Task added'); },
+  'add-rec': el => { const it = itemById(el.dataset.id); const r = recsFor(it)[+el.dataset.i]; if (!r) return; if (hasTaskLike(it, r.t, r.k)) { toast('That one is already scheduled'); return; } S.config.tasks.push(taskFromRec(it, r, S.config.prefs.time)); saveConfig(); render(); openItem(it.id); toast('Task added'); },
   'add-task': el => openTaskForm(null, el.dataset.item),
   'open-task': el => openTaskDetail(el.dataset.id),
   'edit-task': el => openTaskForm(taskById(el.dataset.id)),
   'delete-task': el => { const t = taskById(el.dataset.id); if (!t) return; confirmSheet('Delete task?', `“${esc(t.title)}” will stop showing up. Logged entries stay.${t.cal ? ' The Google Calendar event isn’t removed; delete it there.' : ''}`, 'Delete', () => { S.config.tasks = S.config.tasks.filter(x => x.id !== t.id); saveConfig(); closeSheet(); render(); }); },
-  'done': el => { const t = taskById(el.dataset.id); if (t) doneTask(t); },
+  'done': el => { const t = taskById(el.dataset.id); if (!t) return; APP.grp = el.dataset.ids ? {lead:t.id, ids:el.dataset.ids.split(','), at:Date.now()} : null; doneTask(t); },
   'done-details': el => { const t = taskById(el.dataset.id); if (!t) return; ({test:() => openTestForm(null, t), media:() => openMediaForm(null, t.item), water:() => openWaterForm(null, t), dose:() => openDoseForm(null, t), feed:() => openFeedForm(null, t), maint:() => openMaintForm(null, t), misc:() => openMaintForm(null, t)})[t.kind](); },
-  'skip': el => { const t = taskById(el.dataset.id); if (t) openSkip(t); },
-  'undo': () => { const u = APP.undo; if (!u) return; removeEntry(u.entryId); const t = taskById(u.taskId); if (t) { Object.assign(t, u.prev); saveConfig(); } APP.undo = null; render(); toast('Undone'); },
+  'skip': el => { const t = taskById(el.dataset.id); if (!t) return; APP.grp = el.dataset.ids ? {lead:t.id, ids:el.dataset.ids.split(','), at:Date.now()} : null; openSkip(t); },
+  'undo': () => { const u = APP.undo; if (!u) return; removeEntry(u.entryId); const t = taskById(u.taskId); if (t) Object.assign(t, u.prev); (u.more || []).forEach(m => { const x = taskById(m.id); if (x) Object.assign(x, m.prev); }); saveConfig(); APP.undo = null; render(); toast('Undone'); },
   'snooze': el => { const t = taskById(el.dataset.id); if (!t) return; let d = addDays(parseLocal(t.nextDue), 1); if (d < new Date()) d = atTime(addDays(new Date(), 1), t.time); t.nextDue = toLocalStr(d); saveConfig(); closeSheet(); render(); toast(`${t.title}: moved to ${relDue(d).label}`); },
   'open-entry': el => { const e = findEntry(el.dataset.id); if (!e) return;
     if (e.t === 'skip') { const t = taskById(e.task); confirmSheet('Skipped: ' + e.title, `${fmtDateY(parseLocal(e.at))} · ${fmtTime(parseLocal(e.at))}${e.note ? '<br>' + esc(e.note) : ''}`, 'Delete record', () => { removeEntry(e.id); closeSheet(); render(); }); return; }
@@ -13229,7 +13662,21 @@ const ACTIONS = {
   'hub-pick': el => openHubSvc(null, el.dataset.k),
   'hub-edit': el => openHubSvc(el.dataset.id),
   'hub-del': el => { const l = hubList(); const i = l.findIndex(x => x.id === el.dataset.id); if (i < 0) return; const [x] = l.splice(i, 1); saveConfig(); closeSheet(); render(); toast(`${x.name} removed`); },
-  'hub-capture': el => openHubCapture(el.dataset.id || ''),
+  'hub-capture': el => { if (aiNeedKey()) { openAiKeyPrompt('Reading screenshots', `<button class="btn" type="button" data-action="hub-capture-file" data-id="${esc(el.dataset.id || '')}">Import a file instead</button>`); return; } openHubCapture(el.dataset.id || ''); },
+  'hub-capture-file': el => { closeSheet(); openHubCapture(el.dataset.id || ''); },
+  'ai-settings': () => goAiSettings(),
+  'kit-start': el => kitStart(el.dataset.id),
+  'kit-use': el => kitUse(el.dataset.id),
+  'dl-for-item': el => dlForItem(itemById(el.dataset.id)),
+  'hub-go': () => { closeSheet(); location.hash = '#hub'; },
+  'go-display': () => { closeSheet(); location.hash = '#display'; },
+  'go-sensors': () => { closeSheet(); location.hash = '#sensors'; },
+  'exp-sensors': el => { S.config.prefs.expSensors = el.dataset.v === 'on'; saveConfig(); render(); openSettings(); setTimeout(() => { const b = $('#expBlock'); if (b) b.scrollIntoView({block:'center'}); }, 40); toast(expSensors() ? 'Live sensors is on' : 'Live sensors is off'); },
+  'sitter-open': () => openSitterShare(),
+  'vac-file': () => offerDownload(`tank-care-sheet-${todayStr()}.txt`, sitterSheetText()),
+  'vac-print': () => sitterPrint(),
+  'money-eye': () => { S.config.prefs.hideMoney = !moneyHidden(); saveConfig(); render(); },
+  'go-dose': el => goDose(el.dataset.k, num(el.dataset.v)),
   'hub-import': el => openHubImport(el.dataset.id || ''),
   'hub-imp-ai': () => hubImpAI(),
   'search': () => openSearch(),
@@ -13409,7 +13856,8 @@ document.addEventListener('change', e => {
   if (el.dataset && el.dataset.idf === 'cap' && el.files && el.files.length) { const files = [...el.files]; el.value = ''; idfFiles(files); return; }
   if (el.dataset && el.dataset.idf === undefined && el.id === 'idfTank') { IDF.tank = el.value; }
   if (el.dataset && el.dataset.cam === 'snap' && el.files && el.files[0]) { const file = el.files[0]; el.value = ''; camSnapFile(camById(el.dataset.id), file); return; }
-  if (el.dataset && el.dataset.icp === 'cap' && el.files && el.files.length) { const files = [...el.files]; el.value = ''; icpFiles(files); return; }
+  if (el.dataset && el.dataset.icp === 'cap' && el.files && el.files.length) { const files = [...el.files]; el.value = ''; icpImport(files); return; }
+  if (el.dataset && el.dataset.kitPick != null) { const k = kitById(el.value); const f = el.closest('form'); if (k && f) { f.querySelector('#pr-kit').value = k.kit; f.querySelector('#pr-text').value = k.text; } return; }
   if (el.dataset && el.dataset.order === 'cap' && el.files && el.files.length) { const files = [...el.files]; el.value = ''; orderFiles(files); return; }
   if (el.dataset && el.dataset.hub) {
     if (el.dataset.hub === 'cap' && el.files && el.files.length) { const files = [...el.files]; el.value = ''; hubCapFiles(files); return; }
