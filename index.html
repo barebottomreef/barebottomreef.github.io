@@ -7238,7 +7238,9 @@ function openSitterShare(){
     <small class="muted">Send it by text or email, or print it and leave it by the tank.</small></div>`);
 }
 function sitterPrint(){
-  const txt = sitterSheetText(); const w = window.open('', '_blank');
+  const txt = sitterSheetText();
+  if (IN_APP && typeof BBRApp.print === 'function') { BBRApp.print('Tank care sheet', `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Tank care sheet</title><style>body{font:15px/1.5 sans-serif;margin:28px;color:#111}pre{white-space:pre-wrap;font:inherit}</style></head><body><pre>${esc(txt)}</pre></body></html>`); return; }
+  const w = window.open('', '_blank');
   if (!w) { toast('Printing isn’t available here. Use Save as a file, then print it.'); return; }
   w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Tank care sheet</title><style>body{font:15px/1.5 system-ui,sans-serif;margin:28px;color:#111}pre{white-space:pre-wrap;font:inherit}</style></head><body><pre>${esc(txt)}</pre></body></html>`);
   w.document.close(); w.focus(); setTimeout(() => { try { w.print(); } catch (e) {} }, 300);
@@ -7290,6 +7292,22 @@ function b21After(){
   if (ROUTE === 'identify' && aiNeedKey() && !APP.aiPrompted) { APP.aiPrompted = true; setTimeout(() => { if (ROUTE === 'identify' && !sheetOpen()) openAiKeyPrompt('Identifying fish, corals and pests from a photo'); }, 60); }
   if (ROUTE === 'layout' && document.querySelector('.eq3d-coach')) setTimeout(eqHintHide, 6500);
 }
+
+/* ---------- Android app from Google Play: files, sharing, printing and Back go through the phone ---------- */
+const IN_APP = !!(window.BBRApp && typeof window.BBRApp.saveBase64 === 'function');
+function appSaveUrl(href, name){
+  return fetch(href).then(r => r.blob()).then(b => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res([b.type, String(fr.result).split(',')[1] || '']); fr.onerror = rej; fr.readAsDataURL(b); }))
+    .then(([type, b64]) => { if (!BBRApp.saveBase64(name || 'bbr-console-file', type || 'application/octet-stream', b64)) toast('That file couldn’t be saved.'); })
+    .catch(() => toast('That file couldn’t be saved.'));
+}
+if (IN_APP) {
+  const oc = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function(){ if (this.hasAttribute('download') && /^(blob|data):/.test(this.href)) { appSaveUrl(this.href, this.getAttribute('download')); return; } return oc.call(this); };
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[download]'); if (a && /^(blob|data):/.test(a.href)) { e.preventDefault(); e.stopPropagation(); appSaveUrl(a.href, a.getAttribute('download')); } }, true);
+  const rv = URL.revokeObjectURL.bind(URL); URL.revokeObjectURL = u => setTimeout(() => rv(u), 60000);
+  if (!navigator.share) { try { navigator.share = d => { BBRApp.share((d && d.title) || '', [d && d.text, d && d.url].filter(Boolean).join('\n')); return Promise.resolve(); }; } catch (e) {} }
+}
+window.bbrBack = () => { try { if (sheetOpen()) { closeSheet(); return true; } } catch (e) {} return false; };
 
 /* =========================================================
    Report for your AI: one plain-text (Markdown) file with everything
@@ -11632,6 +11650,7 @@ async function aiJson(prompt, o, c){
   throw {code:'bad_json', message:'The AI reply couldn’t be read. Try again.'};
 }
 function blobDownload(filename, data){
+  if (IN_APP && typeof data === 'string') { try { return !!BBRApp.saveText(filename, /\.json$/.test(filename) ? 'application/json' : /\.csv$/.test(filename) ? 'text/csv' : 'text/plain', data); } catch (e) { return false; } }
   if (!STANDALONE) return false;
   try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type:/\.json$/.test(filename) ? 'application/json' : /\.csv$/.test(filename) ? 'text/csv' : 'text/plain'})); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); return true; } catch (e) { return false; }
 }
