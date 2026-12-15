@@ -1567,6 +1567,13 @@ html.wall #main{max-width:none;padding:0}
 .idf-alert.bad{background:color-mix(in srgb,var(--bad) 14%,transparent)}
 .idf-alts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .idf-acts{display:flex;flex-wrap:wrap;gap:8px}
+.bk-h{font-size:.95rem;margin:16px 0 6px;font-weight:650}
+.bk-status{margin:6px 0 2px}
+.bk-status.warn{color:var(--warn)}
+.bk-tip{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:14px;font-size:.92rem;line-height:1.45;background:var(--surface-2)}
+.bk-auto{margin-top:14px;display:grid;gap:6px;justify-items:start}
+.bk-auto .lab{font-weight:600;font-size:.9rem}
+#bkPaste{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;width:100%}
 </style>
 </head>
 <body>
@@ -4575,7 +4582,7 @@ function render(){
   document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.tab === tab) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   const m = $('#main');
   const note = APP.note ? `<div class="note">${esc(APP.note)}</div>` : '';
-  if (!S.config) { m.innerHTML = note + (APP.loaded ? viewSetup() : viewLoading()); return; }
+  if (!S.config) { m.innerHTML = note + (APP.loaded ? viewSetup() : viewLoading()); bkAfter(); return; }
   if (ANIM.list.length) animStop();
   CHARTS = {};
   const views = {devlogs:viewDevlogs, display:viewDisplay, deblue:viewDeblue, pests:viewPests, light:viewLight, report:viewReport, identify:viewIdentify, cultures:viewCultures, today:viewToday, tasks:viewTasks, reef:viewReef, charts:viewCharts, more:viewMore, timeline:viewTimeline, gallery:viewGallery, notes:viewNotes, wishlist:viewWish, expenses:viewExpenses, tools:viewTools, library:viewLibrary, procedures:viewProcedures, layout:viewLayout, guide:viewGuide, hub:viewHub, emergency:viewEmergency, newtank:viewNewTank, icp:viewIcp, sensors:viewSensors};
@@ -4632,9 +4639,9 @@ function viewSetupPublic(){
         <ul><li>Ammonia, nitrite and nitrate tests every week</li><li>pH, GH and KH tests every 2 weeks</li><li>Weekly water changes and filter care</li><li>Add your volume, fish, shrimp and plants after</li></ul>
         <div class="row" style="margin-top:12px"><button class="btn" type="button" data-action="setup-fresh">Start a freshwater tank</button></div></div>
     </div>
-    <div class="row"><button class="btn" type="button" data-action="setup-empty">Start empty</button><label class="btn" for="importFile">Restore a backup</label><input id="importFile" type="file" accept=".json,application/json" hidden></div>
+    <div class="row"><button class="btn" type="button" data-action="setup-empty">Start empty</button><button class="btn" type="button" data-action="bk-restore">Restore a backup</button></div>
     <div id="dataMsg" class="small" role="status"></div>
-    <p class="muted small">Your data stays on this device. Moving from another phone or computer? Export a backup there (Settings → Your data), then tap Restore a backup.</p>
+    <p class="muted small">Your data stays on this device. Moving from another phone or computer? Save a backup there (Settings › Your data › Save backup file), then tap Restore a backup.</p>
   </section>`;
 }
 function starterReef(){
@@ -7288,6 +7295,7 @@ async function icpImport(files){
 var MIG = {save:false};
 try { if (!localStorage.getItem('reef-fs21')) { localStorage.setItem('reef-fs21', '1'); if (localStorage.getItem('reef-fs') === 's') { localStorage.removeItem('reef-fs'); document.documentElement.removeAttribute('data-fs'); } } } catch (e) {}
 function b21After(){
+  bkAfter();
   if (MIG.save) { MIG.save = false; setTimeout(() => { if (S.config) saveConfig(); }, 0); }
   if (ROUTE === 'identify' && aiNeedKey() && !APP.aiPrompted) { APP.aiPrompted = true; setTimeout(() => { if (ROUTE === 'identify' && !sheetOpen()) openAiKeyPrompt('Identifying fish, corals and pests from a photo'); }, 60); }
   if (ROUTE === 'layout' && document.querySelector('.eq3d-coach')) setTimeout(eqHintHide, 6500);
@@ -7308,6 +7316,207 @@ if (IN_APP) {
   if (!navigator.share) { try { navigator.share = d => { BBRApp.share((d && d.title) || '', [d && d.text, d && d.url].filter(Boolean).join('\n')); return Promise.resolve(); }; } catch (e) {} }
 }
 window.bbrBack = () => { try { if (sheetOpen()) { closeSheet(); return true; } } catch (e) {} return false; };
+
+/* ---------- Backup and restore: more ways to save a backup and to bring one back ---------- */
+const BK_ACCEPT = '.json,.txt,application/json,text/plain';
+const BK_COPY_MAX = 600000; // a bigger backup can't go through the phone's clipboard
+function bkPrefs(){ return (S.config && S.config.prefs) || {}; }
+function bkHasData(){ const c = S.config; if (!c) return false; return !!((c.items || []).length || (S.notes || []).length || (S.expenses || []).length || Object.values(S.months || {}).some(a => a && a.length)); }
+function bkName(){ return `bbr-console-backup-${todayStr()}.json`; }
+function bkWhen(s){ if (!s) return ''; const d = new Date(String(s).replace(' ', 'T')); if (isNaN(d)) return String(s); return d.toLocaleString([], {month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit'}); }
+function bkDays(s){ if (!s) return null; const t = new Date(String(s).replace(' ', 'T')).getTime(); return isNaN(t) ? null : Math.floor((Date.now() - t) / 86400000); }
+function bkSize(n){ return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+function bkMsg(t){ const m = $('#bkMsg') || $('#dataMsg'); if (m) m.textContent = t; }
+function bkErr(t){ bkMsg(t); toast(t); }
+function bkMark(){ if (!S.config) return; S.config.prefs.lastBackup = nowStr(); saveConfig(); bkRefresh(); }
+function bkRefresh(){ const b = $('#bkBlock'); if (b) b.innerHTML = bkBlockInner(); }
+
+/* Saving */
+async function bkSave(){
+  if (!S.config) return;
+  const name = bkName(), text = exportJSON(); let ok = false;
+  if (APP.downloads) {
+    try { await APP.downloads.save({filename:name, data:text}); ok = true; }
+    catch (e) { if (e && e.code === 'declined') { bkMsg('Download cancelled.'); return; } }
+  }
+  if (!ok) ok = blobDownload(name, text);
+  if (ok) { bkMark(); bkMsg(IN_APP ? `Saved ${name} to Downloads › BBR Console.` : `Saved ${name} to your downloads.`); return; }
+  bkErr('Saving files isn’t available in this view. Use Copy backup text instead.');
+}
+function bkShareFile(text, name){
+  for (const [n, type] of [[name, 'application/json'], [name.replace(/\.json$/, '.txt'), 'text/plain']]) {
+    try { const f = new File([text], n, {type}); if (navigator.canShare && navigator.canShare({files:[f]})) return f; } catch (e) {}
+  }
+  return null;
+}
+function bkCanShare(){ if (IN_APP) return typeof BBRApp.shareFile === 'function'; return !!bkShareFile('{}', 'bbr-console-backup.json'); }
+async function bkShare(){
+  if (!S.config) return;
+  const name = bkName(), text = exportJSON();
+  if (IN_APP && typeof BBRApp.shareFile === 'function') {
+    let ok = false; try { ok = !!BBRApp.shareFile(name, 'application/json', text); } catch (e) {}
+    if (ok) bkMark(); else bkErr('Sharing didn’t work. Use Save backup file instead.');
+    return;
+  }
+  const f = bkShareFile(text, name);
+  if (f) {
+    try { await navigator.share({files:[f], title:'BBR Console backup'}); bkMark(); bkMsg('Backup shared.'); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  bkErr('Sharing files isn’t available here. Use Save backup file instead.');
+}
+async function bkCopy(){
+  if (!S.config) return;
+  const text = exportJSON();
+  if (text.length > BK_COPY_MAX) { bkErr(`This backup is ${bkSize(text.length)}, too big to copy. Use Save backup file${bkCanShare() ? ' or Share backup' : ''} instead.`); return; }
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+  if (!ok) { try { const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:-2000px;left:0;opacity:0'; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e) {} }
+  if (ok) { bkMark(); bkMsg('Backup copied. Paste it into an email or a note to keep it safe.'); toast('Backup copied'); }
+  else bkErr('Copying isn’t available here. Use Save backup file instead.');
+}
+
+/* Automatic backup to Downloads › BBR Console (Android app only) */
+function bkAutoMode(){ const m = bkPrefs().autoBackup; return m === 'off' || m === 'daily' || m === 'weekly' ? m : (IN_APP ? 'weekly' : 'off'); }
+function bkAutoTick(){
+  if (!IN_APP || !S.config || !APP.loaded || APP.mode === 'cloud') return;
+  const m = bkAutoMode(); if (m === 'off' || !bkHasData()) return;
+  const d = bkDays(bkPrefs().autoBackupAt), every = m === 'daily' ? 1 : 7;
+  if (d !== null && d < every) return;
+  let ok = false; try { ok = !!BBRApp.saveText(`bbr-console-auto-backup-${todayStr()}.json`, 'application/json', exportJSON()); } catch (e) {}
+  if (ok) { S.config.prefs.autoBackupAt = nowStr(); saveConfig(); }
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) bkAutoTick(); });
+
+/* Restoring */
+function bkParse(text){
+  const s = String(text || '').replace(/^﻿/, '').trim(); let d = null;
+  try { d = JSON.parse(s); } catch (e) { const a = s.indexOf('{'), b = s.lastIndexOf('}'); if (a >= 0 && b > a) { try { d = JSON.parse(s.slice(a, b + 1)); } catch (e2) {} } }
+  if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { d = null; } }
+  if (!d || typeof d !== 'object' || !d.config || typeof d.config !== 'object' || !Array.isArray(d.config.tanks)) return null;
+  return d;
+}
+function bkStats(d){ let n = 0; for (const k in (d.months || {})) n += ((d.months || {})[k] || []).length; const c = d.config || {}; return {tanks:(c.tanks || []).map(t => t && t.name).filter(Boolean), entries:n, items:(c.items || []).length, photos:(d.photos || []).length, exported:d.exported || ''}; }
+function bkRestoreFile(file){
+  if (!file) return;
+  if (!file.size) { bkErr('That file is empty. Pick the file named bbr-console-backup-….json.'); return; }
+  if (file.size > 80 * 1048576) { bkErr('That file is too big to be a BBR Console backup.'); return; }
+  const rd = new FileReader();
+  rd.onload = () => bkRestoreText(String(rd.result || ''), file.name);
+  rd.onerror = () => bkErr('That file couldn’t be read. Save it to Downloads first, then try again.');
+  rd.readAsText(file);
+}
+function bkRestoreText(text, src){
+  const d = bkParse(text);
+  if (!d) { bkErr(`${src ? '“' + src + '” isn’t' : 'That isn’t'} a BBR Console backup. Pick the file named bbr-console-backup-….json.`); return false; }
+  const st = bkStats(d), n = st.tanks.length;
+  const msg = `<b>Backup from ${esc(bkWhen(st.exported) || 'an unknown date')}</b><br>${n ? st.tanks.map(esc).join(', ') : 'No systems'} · ${st.entries.toLocaleString()} log entr${st.entries === 1 ? 'y' : 'ies'} · ${st.items.toLocaleString()} gear, livestock and supply item${st.items === 1 ? '' : 's'}${st.photos ? ` · ${st.photos.toLocaleString()} photo${st.photos === 1 ? '' : 's'}` : ''}.`
+    + (S.config ? '<br><br>This replaces what’s in BBR Console on this device now. If you change your mind, tap <b>Undo last restore</b> in Settings › Your data.' : '');
+  confirmSheet('Restore this backup?', msg, 'Restore', () => bkDoRestore(d, st));
+  return true;
+}
+function bkApply(d){
+  const oldKeys = Object.keys(S.months || {}), oldDev = Object.keys(S.devlogs || {});
+  S.config = migrate(d.config); S.months = d.months || {}; S.notes = d.notes || []; S.expenses = d.expenses || []; S.photos = d.photos || []; S.devlogs = d.devlogs || {};
+  ['config','notes','expenses','photos'].forEach(markDirty);
+  for (const k of new Set(oldKeys.concat(Object.keys(S.months)))) markDirty('log-' + k);
+  for (const k of new Set(oldDev.concat(Object.keys(S.devlogs)))) markDirty('dev-' + k);
+  if (typeof TABC === 'object' && TABC.html) for (const k in TABC.html) delete TABC.html[k];
+}
+function bkSaveNow(){ saveConfig(); if (APP.mode !== 'cloud') { clearTimeout(APP.lsTimer); saveLocal(); } }
+async function bkSnapSave(str){
+  APP.bkSnap = str;
+  if (STANDALONE && IDB.ok) { try { await idbReq('readwrite', st => st.put(str, 'pre-restore')); return; } catch (e) {} }
+  try { localStorage.setItem('bbr-pre-restore', str); } catch (e) {}
+}
+async function bkSnapLoad(){
+  if (APP.bkSnap) return APP.bkSnap;
+  if (STANDALONE && IDB.ok) { try { const v = await idbReq('readonly', st => st.get('pre-restore')); if (v) return v; } catch (e) {} }
+  try { return localStorage.getItem('bbr-pre-restore'); } catch (e) { return null; }
+}
+async function bkSnapClear(){ APP.bkSnap = null; if (STANDALONE && IDB.ok) { try { await idbReq('readwrite', st => st.delete('pre-restore')); } catch (e) {} } try { localStorage.removeItem('bbr-pre-restore'); } catch (e) {} }
+async function bkDoRestore(d, st){
+  const had = !!S.config;
+  if (had) { try { await bkSnapSave(exportJSON()); } catch (e) {} }
+  bkApply(d);
+  S.config.prefs.lastRestore = nowStr();
+  if (had) S.config.prefs.undoRestore = 1; else delete S.config.prefs.undoRestore;
+  bkSaveNow(); closeSheet(); render();
+  toast(`Backup restored · ${st.tanks.length} system${st.tanks.length === 1 ? '' : 's'} · ${st.entries.toLocaleString()} log entries`);
+}
+async function bkUndo(){
+  const s = await bkSnapLoad(), d = s ? bkParse(s) : null;
+  if (!d) { if (S.config) { delete S.config.prefs.undoRestore; saveConfig(); render(); } toast('There’s nothing to undo.'); return; }
+  confirmSheet('Undo the last restore?', 'This puts back the data you had just before you restored the backup.', 'Undo restore', () => {
+    bkApply(d); delete S.config.prefs.undoRestore; bkSaveNow(); bkSnapClear(); closeSheet(); render(); toast('Restore undone');
+  });
+}
+function bkRestoreSheet(){
+  openSheet('Restore a backup', `<div class="form">
+    <p class="small">Choose the backup file you saved. It’s named <b>bbr-console-backup-<i>date</i>.json</b> and is usually in <b>Downloads</b> or <b>Downloads › BBR Console</b>. You can also pick one from Google Drive.</p>
+    <div class="row"><label class="btn primary" for="bkFile2">Choose backup file</label><input id="bkFile2" data-bk="file" type="file" accept="${BK_ACCEPT}" hidden><button class="btn" type="button" data-action="bk-paste">Paste backup text</button></div>
+    <div id="bkMsg" class="small" role="status"></div>
+    ${IN_APP ? `<div class="bk-tip"><b>Updating from the old version of the app?</b> Your data is still in your web browser. Open Chrome (or the browser the old app opened in), type <b>barebottomreef.github.io</b> in the address bar, then go to Settings › Your data › <b>Save backup file</b>. Come back here and choose that file.</div>`
+      : `<p class="muted small">Moving from the Android app? In the app, go to Settings › Your data › Save backup file or Share backup, then choose that file here.</p>`}
+  </div>`);
+}
+function bkPasteSheet(){
+  openSheet('Paste backup text', `<form class="form" data-form="bk-paste">
+    <p class="small">Paste the backup text you copied or emailed to yourself. It starts with <code>{"app":"bbr-console"</code>.</p>
+    ${field('Backup text', '<textarea id="bkPaste" name="t" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>', 'bkPaste')}
+    <div id="bkMsg" class="small" role="status"></div>
+    <div class="form-actions"><button class="btn" type="button" data-action="close-sheet">Cancel</button><button class="btn primary" type="submit">Restore</button></div></form>`);
+}
+
+/* A backup file opened with "Open with BBR Console" or shared to the Android app */
+window.bbrCheckImport = () => {
+  if (!IN_APP || typeof BBRApp.takeImport !== 'function') return;
+  if (!APP.loaded) { setTimeout(window.bbrCheckImport, 400); return; }
+  let t = ''; try { t = BBRApp.takeImport(); } catch (e) {}
+  if (!t) return;
+  let o = null; try { o = JSON.parse(t); } catch (e) {}
+  if (!o) return;
+  if (o.error) { toast(o.error === 'too_big' ? 'That file is too big to be a BBR Console backup.' : 'BBR Console couldn’t read that file. Save it to Downloads, then tap Restore a backup.'); return; }
+  bkRestoreText(o.text || '', o.name || '');
+};
+function bkAfter(){
+  if (!APP.loaded || APP.bkBoot) return;
+  APP.bkBoot = true;
+  if (IN_APP) { setTimeout(window.bbrCheckImport, 250); setTimeout(bkAutoTick, 4000); }
+}
+
+/* Settings › Your data */
+function bkBlock(){ return `<div id="bkBlock">${bkBlockInner()}</div>`; }
+function bkBlockInner(){
+  const p = bkPrefs(), days = bkDays(p.lastBackup), local = APP.mode !== 'cloud';
+  const warn = local && (days === null || days > 14);
+  const status = p.lastBackup ? `Last backup: ${esc(bkWhen(p.lastBackup))}${days === 0 ? ' (today)' : days === 1 ? ' (yesterday)' : days !== null ? ` (${days} days ago)` : ''}` : 'No backup saved from here yet.';
+  const auto = IN_APP ? `<div class="bk-auto"><span class="lab">Automatic backup</span>
+      <div class="seg" role="group" aria-label="Automatic backup">${[['off','Off'],['daily','Daily'],['weekly','Weekly']].map(([k, l]) => `<button type="button" data-action="bk-auto" data-v="${k}" aria-pressed="${bkAutoMode() === k}">${l}</button>`).join('')}</div>
+      <small class="muted">Saves a copy to Downloads › BBR Console${p.autoBackupAt ? ` · last one ${esc(bkWhen(p.autoBackupAt))}` : ''}.</small></div>` : '';
+  return `<p class="small bk-status${warn ? ' warn' : ''}">${status}${warn ? ' Your data is only on this device, so keep a copy somewhere safe.' : ''}</p>
+    <h4 class="bk-h">Save a backup</h4>
+    <div class="row"><button class="btn small primary" type="button" data-action="bk-save">Save backup file</button>${bkCanShare() ? '<button class="btn small" type="button" data-action="bk-share">Share backup…</button>' : ''}<button class="btn small" type="button" data-action="bk-copy">Copy backup text</button></div>
+    <small class="muted">${IN_APP ? 'Save puts the file in Downloads › BBR Console. ' + (bkCanShare() ? 'Share sends it to Google Drive, Gmail or another app.' : 'From there you can upload it to Google Drive.') : 'Keep the file somewhere safe, like Google Drive or your email.'}</small>
+    ${auto}
+    <h4 class="bk-h">Restore a backup</h4>
+    <div class="row"><label class="btn small" for="bkFile">Restore from file</label><input id="bkFile" data-bk="file" type="file" accept="${BK_ACCEPT}" hidden><button class="btn small" type="button" data-action="bk-paste">Paste backup text</button>${p.undoRestore ? '<button class="btn small ghost" type="button" data-action="bk-undo">Undo last restore</button>' : ''}</div>
+    <h4 class="bk-h">Other exports</h4>
+    <div class="row"><button class="btn small" type="button" data-action="export-csv">Export log (.csv)</button><button class="btn small" type="button" data-action="go-report">Report for your AI</button></div>`;
+}
+const BK_ACTIONS = {
+  'export-json': () => bkSave(),
+  'bk-save': () => bkSave(),
+  'bk-share': () => bkShare(),
+  'bk-copy': () => bkCopy(),
+  'bk-restore': () => bkRestoreSheet(),
+  'bk-paste': () => bkPasteSheet(),
+  'bk-undo': () => bkUndo(),
+  'bk-auto': el => { if (!S.config) return; S.config.prefs.autoBackup = el.dataset.v; saveConfig(); bkAutoTick(); bkRefresh(); },
+};
+const BK_FORMS = {
+  'bk-paste': f => { const t = (f.querySelector('#bkPaste') || {}).value || ''; if (!t.trim()) { bkErr('Paste your backup text first.'); return; } bkRestoreText(t, ''); },
+};
 
 /* =========================================================
    Report for your AI: one plain-text (Markdown) file with everything
@@ -9647,8 +9856,7 @@ function openSettings(){
     ${aiBlock()}
     ${c.myStores.length ? `<div class="settings-block"><h3>Your stores</h3><div class="row">${c.myStores.map(x => `<button class="btn small ghost" type="button" data-action="del-store" data-n="${esc(x.n)}" aria-label="Remove ${esc(x.n)}">${esc(x.n)} ×</button>`).join('')}</div><small class="muted">Stores you’ve used show first in the store list. Tap one to remove it.</small></div>` : ''}
     <div class="settings-block"><h3>Your data</h3><p class="small">${where}</p>
-      <div class="row"><button class="btn small" type="button" data-action="export-json">Export backup (.json)</button><button class="btn small" type="button" data-action="export-csv">Export log (.csv)</button><button class="btn small" type="button" data-action="go-report">Report for your AI</button>
-      <label class="btn small" for="importFile">Import backup</label><input id="importFile" type="file" accept=".json,application/json" hidden></div>
+      ${bkBlock()}
       <div id="dataMsg" class="small" role="status"></div></div>
     ${aboutBlock()}`);
 }
@@ -13897,16 +14105,7 @@ document.addEventListener('change', e => {
     if (el.dataset.photo === 'item') { const it = itemById(el.dataset.id); if (!it) return; (async () => { try { toast('Saving photo…'); const p = await storePhoto(files[0], {tank:it.tank, item:it.id, album:'', entry:''}); it.photo = p.id; saveConfig(); render(); openItem(it.id); toast('Photo saved'); } catch (err) { toast(photoErrorText(err)); } })(); }
     return;
   }
-  if (el.id === 'importFile' && el.files && el.files[0]) {
-    const file = el.files[0]; const rd = new FileReader();
-    rd.onload = () => { let data; try { data = JSON.parse(rd.result); } catch (err) { $('#dataMsg').textContent = 'That file isn’t a BBR Console backup.'; return; }
-      if (!data || !data.config || !data.months) { $('#dataMsg').textContent = 'That file isn’t a BBR Console backup.'; return; }
-      confirmSheet('Replace your data?', 'Everything here will be replaced by the backup from ' + esc(data.exported || 'the file') + '.', 'Replace', () => {
-        const oldKeys = Object.keys(S.months), oldDev = Object.keys(S.devlogs || {}); S.config = migrate(data.config); S.months = data.months || {}; S.notes = data.notes || []; S.expenses = data.expenses || []; S.photos = data.photos || []; S.devlogs = data.devlogs || {};
-        ['config','notes','expenses','photos'].forEach(markDirty); for (const k of new Set(oldKeys.concat(Object.keys(S.months)))) markDirty('log-' + k); for (const k of new Set(oldDev.concat(Object.keys(S.devlogs)))) markDirty('dev-' + k);
-        closeSheet(); render(); toast('Backup imported'); }); };
-    rd.readAsText(file);
-  }
+  if (el.dataset && el.dataset.bk === 'file' && el.files && el.files[0]) { const file = el.files[0]; el.value = ''; bkRestoreFile(file); return; }
 });
 
 /* ---------- Theme ---------- */
@@ -13945,7 +14144,7 @@ document.addEventListener('scroll', e => { const t = e.target; if (t && t.matche
 window.addEventListener('resize', updateRowFades);
 try { new MutationObserver(updateRowFades).observe(document.body, {childList:true, subtree:true}); } catch (e) {}
 
-Object.assign(ACTIONS, V13_ACTIONS); Object.assign(FORMS, V13_FORMS);
+Object.assign(ACTIONS, V13_ACTIONS); Object.assign(FORMS, V13_FORMS); Object.assign(ACTIONS, BK_ACTIONS); Object.assign(FORMS, BK_FORMS);
 bbrBoot();
 updateRowFades();
 </script>
