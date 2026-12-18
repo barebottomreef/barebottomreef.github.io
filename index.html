@@ -1574,6 +1574,35 @@ html.wall #main{max-width:none;padding:0}
 .bk-auto{margin-top:14px;display:grid;gap:6px;justify-items:start}
 .bk-auto .lab{font-weight:600;font-size:.9rem}
 #bkPaste{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;width:100%}
+.care-hub{display:grid;gap:12px}
+.care-grp{display:grid;gap:6px}
+.care-chips{display:flex;flex-wrap:wrap;gap:6px}
+.care-results{display:grid;gap:6px}
+.care-res{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:10px 12px;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:inherit;font:inherit;cursor:pointer}
+.care-res small{color:var(--muted);white-space:nowrap}
+.care-sub{margin:0 0 4px}
+.care-sec{margin-top:14px}
+.care-sec h4{margin:0 0 6px;font-size:.98rem}
+.care-h5{display:block;margin:10px 0 4px;font-size:.9rem}
+.care-ul{margin:0;padding-left:1.15em;display:grid;gap:4px;font-size:.92rem;line-height:1.45}
+.care-tr{margin:0;display:grid;gap:2px}
+.care-tr dt{font-weight:650;font-size:.92rem;margin-top:6px}
+.care-tr dd{margin:0;font-size:.9rem;color:var(--muted);line-height:1.45}
+.care-facts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.care-facts span{display:grid;padding:6px 10px;border:1px solid var(--line);border-radius:10px;min-width:92px}
+.care-facts small{color:var(--muted);font-size:.75rem}
+.care-tbl{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.care-row{display:grid;grid-template-columns:minmax(60px,.8fr) minmax(90px,1.2fr) minmax(90px,1.2fr);gap:8px;align-items:center;padding:8px 10px;border-top:1px solid var(--line);font-size:.9rem}
+.care-row:first-child{border-top:0}
+.care-row .cn{display:flex;align-items:center;gap:6px;font-weight:650}
+.care-row .cn i{width:8px;height:8px;border-radius:50%;background:var(--pc)}
+.care-row .cl{color:var(--muted)}
+.care-row .cv{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.care-flag{color:var(--warn)}
+.care-ai{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--surface-2)}
+.care-note{display:block;margin-top:6px}
+.care-src{display:grid;gap:4px;margin-top:10px;font-size:.88rem}
+.care-src a{color:var(--accent);word-break:break-word}
 </style>
 </head>
 <body>
@@ -4564,7 +4593,7 @@ function starterConfig(){
 /* =========================================================
    Routing and rendering
    ========================================================= */
-const ROUTES = ['today','tasks','reef','charts','more','cultures','identify','report','light','pests','display','deblue','timeline','gallery','notes','wishlist','expenses','tools','library','procedures','layout','guide','hub','emergency','newtank','icp','sensors','devlogs'];
+const ROUTES = ['today','tasks','reef','charts','more','cultures','identify','care','report','light','pests','display','deblue','timeline','gallery','notes','wishlist','expenses','tools','library','procedures','layout','guide','hub','emergency','newtank','icp','sensors','devlogs'];
 let ROUTE = 'today';
 const tabOf = r => ['today','tasks','reef','charts'].includes(r) ? r : 'more';
 function route(){ const h = (location.hash || '').slice(1); ROUTE = ROUTES.includes(h) ? h : 'today'; }
@@ -4585,7 +4614,7 @@ function render(){
   if (!S.config) { m.innerHTML = note + (APP.loaded ? viewSetup() : viewLoading()); bkAfter(); return; }
   if (ANIM.list.length) animStop();
   CHARTS = {};
-  const views = {devlogs:viewDevlogs, display:viewDisplay, deblue:viewDeblue, pests:viewPests, light:viewLight, report:viewReport, identify:viewIdentify, cultures:viewCultures, today:viewToday, tasks:viewTasks, reef:viewReef, charts:viewCharts, more:viewMore, timeline:viewTimeline, gallery:viewGallery, notes:viewNotes, wishlist:viewWish, expenses:viewExpenses, tools:viewTools, library:viewLibrary, procedures:viewProcedures, layout:viewLayout, guide:viewGuide, hub:viewHub, emergency:viewEmergency, newtank:viewNewTank, icp:viewIcp, sensors:viewSensors};
+  const views = {devlogs:viewDevlogs, display:viewDisplay, deblue:viewDeblue, pests:viewPests, light:viewLight, report:viewReport, identify:viewIdentify, care:viewCare, cultures:viewCultures, today:viewToday, tasks:viewTasks, reef:viewReef, charts:viewCharts, more:viewMore, timeline:viewTimeline, gallery:viewGallery, notes:viewNotes, wishlist:viewWish, expenses:viewExpenses, tools:viewTools, library:viewLibrary, procedures:viewProcedures, layout:viewLayout, guide:viewGuide, hub:viewHub, emergency:viewEmergency, newtank:viewNewTank, icp:viewIcp, sensors:viewSensors};
   m.innerHTML = note + views[ROUTE]();
   if (ROUTE !== 'layout' && EQ3.r) eqDispose();
   document.documentElement.classList.toggle('wall', ROUTE === 'display'); if (ROUTE === 'display') wallStart(); else wallStop();
@@ -5127,6 +5156,7 @@ document.addEventListener('pointerdown', onChartPointer);
 
 /* ---------- More ---------- */
 const ICONS = {
+  care:'<path d="M12 20.5s-7.5-4.6-9-9.6A4.8 4.8 0 0 1 12 7.6a4.8 4.8 0 0 1 9 3.3c-1.5 5-9 9.6-9 9.6z"/><path d="M12 10.5v5.5M9.25 13.25h5.5"/>',
   report:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 12.5h6M9 16.5h4"/>',
   identify:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12c1.8-2.4 3.6-3.5 5.5-3.5 1.6 0 3 .8 4.5 2.2-1.5 1.6-2.9 2.3-4.5 2.3-1.9 0-3.7-.3-5.5 1M15 11.2h.01"/>',
   cultures:'<path d="M9 3h6M10 3v6.5L5.2 18a2 2 0 0 0 1.8 3h10a2 2 0 0 0 1.8-3L14 9.5V3"/><path d="M7.5 15h9"/><circle cx="10.5" cy="17.5" r=".6"/><circle cx="13.8" cy="18.6" r=".6"/>',
@@ -5168,6 +5198,7 @@ function viewMore(){
     ${tile('notes','notes','Notes', S.notes.length ? n(S.notes.length, 'note', 'notes') : 'Searchable notes')}
     ${tile('expenses','expenses','Expenses','Spent, lost, sold')}`)}
   ${grp('Guides and tools', `${tile('identify','identify','Identify','Fish, corals, pests')}
+    ${tile('care','care','Care guide','Livestock and gear')}
     ${tile('library','library','Species library', `${fmtAmt(speciesPool().length)} species`)}
     ${tile('tools','tools','Calculators','Dosing, water changes')}
     ${tile('procedures','procedures','Test kit timers','Steps with a timer')}
@@ -5307,6 +5338,7 @@ Object.assign(ICONS, {
   power:'<path d="M13 2.5 4.5 14h7l-1 7.5 8.5-11.5h-7Z"/>',
 });
 const ICOL = {
+  care:['#0ca678','#2f9e44'],
   light:['#ea7a12','#d9364f'], moon:['#3f3bb0','#7b57d4'], flow:['#0b84d0','#13a596'], fish:['#11956a','#0e86a0'], coral:['#dd4f2a','#c92d6c'],
   dose:['#5048d4','#8a3dd0'], test:['#1873d1','#6a44e0'], share:['#d6336c','#e8590c'], display:['#2a66d8','#5a39c2'], tasks:['#26913e','#0f8ca0'],
   chart:['#1c7ed6','#0ca678'], feed:['#d67a0b','#c2410c'], water:['#1281c9','#2f55d4'], pests:['#c92a5a','#8f35c9'], nutrients:['#2b8a3e','#5f8f0d'],
@@ -7317,6 +7349,492 @@ if (IN_APP) {
 }
 window.bbrBack = () => { try { if (sheetOpen()) { closeSheet(); return true; } } catch (e) {} return false; };
 
+/* =========================================================
+   Care guide: how to keep each fish, coral and invertebrate, and how to
+   look after each piece of gear so it lasts. Built-in guides by group,
+   checked against the tank's own readings, plus AI tips from forums and
+   the maker on request.
+   ========================================================= */
+const REEF_W = {temp:[76, 80], sal:[1.025, 1.026], alk:[8, 9.5], ca:[400, 450], mg:[1300, 1400], no3:[2, 15], po4:[0.03, 0.10], ph:[8.0, 8.4]};
+const CARE_P = {
+  zoas:{name:'Zoanthids and palythoa', params:{...REEF_W, alk:[8, 11], mg:[1250, 1400]},
+    light:'Low to moderate, about 50–200 PAR; most colors hold best around 100–150. Raise light slowly over a few weeks, because a sudden jump bleaches them.',
+    flow:'Moderate and indirect, enough to keep detritus off the mat. A pump aimed straight at them keeps them closed.',
+    place:'Lower to middle rock, or rubble on the sandbed. Give each colony its own rock or island so it can’t creep onto other corals.',
+    feed:'Mostly fed by light. A little powdered coral food, phytoplankton or amino acids once a week helps growth. Target-feed with the pumps off for a few minutes.',
+    safety:'Many zoanthids and palythoa contain palytoxin, a dangerous toxin. Wear gloves and eye protection when you handle or frag them. Never boil, microwave or dry-scrub their rock, and wash your hands afterward.',
+    prop:'Cut the mat between polyps with a sharp blade or bone cutters, then glue each frag to a plug. They heal within days.',
+    trouble:[['Closed for more than a day or two', 'Look for zoa-eating nudibranchs and sea spiders at night with a flashlight, then dip the colony. Also check for a sudden change in light or alkalinity.'], ['Stalks stretching tall', 'It wants more light. Move it up a little or raise the light slowly.'], ['Pale or washed out', 'Too much light, or nutrients at zero. Lower the light or let nitrate and phosphate rise a little.'], ['Polyps disappearing one by one', 'Look for nudibranchs and sundial snails, or a fish nibbling. Some angelfish, butterflyfish and rabbitfish eat zoas.']],
+    tips:['Zoas usually look best with some nitrate and phosphate in the water. Stripping both to zero is a common reason they close up.', 'Dip new frags in a coral dip and inspect them with a flashlight before they go in; zoa pests hitch rides on plugs.', 'Pat a frag dry with a paper towel before gluing; gel superglue grips much better on a dry surface.']},
+  softs:{name:'Leathers and soft corals', params:{...REEF_W, alk:[7.5, 10], ca:[380, 450], mg:[1250, 1400], no3:[2, 20], po4:[0.03, 0.15]},
+    light:'Low to moderate, about 50–150 PAR. Most leathers and softies adapt to a wide range.',
+    flow:'Moderate. Leathers shed a waxy film every few weeks, and a stretch of stronger flow helps them shake it off.',
+    place:'Anywhere from the sandbed to mid rock. Put fast spreaders like green star polyps and xenia on their own rock or an island, away from the main rockwork.',
+    feed:'Mostly fed by light. Phytoplankton or amino acids once a week is plenty.',
+    safety:'Leathers release chemicals that can irritate other corals; run activated carbon if you keep several. Wear gloves when you cut them.',
+    prop:'Cut a branch or the edge of a leather with a clean blade and hold it to rubble with a rubber band or toothpick until it attaches. Xenia and green star polyps spread onto nearby rock on their own.',
+    trouble:[['Shrunken and shiny for a few days', 'Normal shedding. A short burst of flow, or a gentle blast from a turkey baster, helps; it reopens within a week.'], ['Leaning or drooping', 'Not enough flow or light, or a recent move. Give it a week before moving it again.'], ['Xenia stopped pulsing', 'Often linked to very low nutrients or a sudden change; it usually starts again once the water is stable.'], ['Spreading over other corals', 'Trim it back and move fast growers onto an island rock.']],
+    tips:['Pulsing xenia and green star polyps can take over a tank. Many reefers keep them on a separate rock surrounded by sand.', 'A leather that stays closed for weeks often opens again once it’s moved to a spot with more flow.', 'Keep a freshly cut leather piece in a rubble pile or a cup in the sump until it attaches.']},
+  mush:{name:'Mushroom corals', params:{...REEF_W, alk:[7.5, 10], ca:[380, 450], mg:[1250, 1400], no3:[2, 20], po4:[0.03, 0.15]},
+    light:'Low, about 30–100 PAR. Many mushrooms color best in shade; ricordea like a little more light.',
+    flow:'Low to gentle. Strong flow keeps them small and closed, or makes them let go and drift.',
+    place:'Lower rock and shaded spots. They slide around slowly, so keep them away from corals you don’t want them to touch.',
+    feed:'Mostly fed by light. Ricordea and rhodactis take small meaty foods; target-feed once a week.',
+    prop:'Cut one in half through the mouth with a sharp blade. Both halves heal into new mushrooms.',
+    trouble:[['Shrunken or closed', 'Too much light or flow. Move it lower or behind rock.'], ['Let go and floating', 'Usually too much flow. Put it in a cup with some rubble in a calm spot until it reattaches.'], ['Stretching tall', 'It wants more light; move it up a little.']],
+    tips:['To move a mushroom, set an upside-down cup over it on a piece of rubble. It walks onto the rubble within a week or two.', 'Mushrooms multiply fast in good conditions. Thin them out before they crowd other corals.']},
+  gorg:{name:'Gorgonians and sea fans', params:{...REEF_W, no3:[2, 20], po4:[0.03, 0.15]},
+    light:'Brown and purple sea rods and plumes are photosynthetic and like moderate light, about 100–250 PAR. Bright red, orange and yellow sea fans are not photosynthetic and live on food instead of light.',
+    flow:'Strong and changing. Gorgonians need flow on all sides to stay clean and to catch food.',
+    place:'Upright on rock or in the sandbed, where flow reaches every branch.',
+    feed:'Photosynthetic kinds: light plus some phytoplankton or fine coral food. Non-photosynthetic kinds: fine foods every day.',
+    prop:'Cut a branch, peel back a little tissue at the base, and glue or wedge it into a plug.',
+    trouble:[['Polyps stay closed', 'Usually too little flow; aim a pump nearby.'], ['Algae growing on branches', 'More flow, and pick the algae off gently.']],
+    tips:['Non-photosynthetic sea fans are for experienced reefers who can feed every day.']},
+  lps:{name:'LPS corals', params:REEF_W,
+    light:'Low to moderate, about 75–200 PAR depending on the coral. Too much light makes many LPS shrink and stay closed.',
+    flow:'Low to moderate, gentle enough that the flesh stays fully puffed up without being pushed around.',
+    place:'Sandbed or lower to middle rock, with at least 6 inches around them. Many LPS put out long sweeper tentacles at night that sting neighbors.',
+    feed:'Most LPS take meaty foods. Target-feed mysis, small pellets or coral powder once or twice a week after the lights dim, when feeding tentacles come out.',
+    prop:'Branching LPS (hammer, torch, frogspawn, candy cane) can be cut between heads. Brain and encrusting corals are cut through the skeleton with a saw.',
+    trouble:[['Flesh pulling back from the skeleton', 'Check for alkalinity swings and low nutrients, look for a fish or pest nibbling, and move any coral touching it.'], ['Brown, slimy tissue (brown jelly)', 'Remove that head right away, siphon the jelly and dip the rest. It spreads fast to nearby heads.'], ['Not puffing up', 'Too much flow or light, or a recent change. Give it a week, then move it lower or out of the flow.'], ['Turning white (bleaching)', 'Light raised too fast or water too warm. Lower the light and check the heater.']],
+    tips:['Feed at night with a turkey baster or long pipette, and turn the pumps off for 10 minutes so the food stays put.', 'Steady alkalinity matters more than hitting an exact number. Big daily swings are the most common cause of LPS recession.', 'Check with a flashlight at night how far sweeper tentacles reach before you place a new coral nearby.']},
+  sps:{name:'SPS corals', params:{...REEF_W, temp:[76, 79], alk:[7.5, 9], mg:[1300, 1450], no3:[1, 10], po4:[0.02, 0.08]},
+    light:'Moderate to high: about 200–400 PAR for Acropora, while montipora and birdsnest do well from 150–300. Raise light slowly when you add a new frag.',
+    flow:'Strong and random. SPS need turbulent flow that moves the branches slightly and keeps detritus off.',
+    place:'Upper rock where the light is strongest, with room to grow; branching corals get large.',
+    feed:'Mostly fed by light. Amino acids or fine coral food a few times a week can help color and growth.',
+    prop:'Snap or cut branches with bone cutters and glue them to plugs. Montipora plates can be broken off and glued.',
+    trouble:[['Tissue peeling off fast (white skeleton)', 'Check temperature, alkalinity swings and pests. If it keeps spreading, frag the healthy tips off quickly.'], ['Pale or white tips', 'Light raised too fast or nutrients too low. Hold the light steady and let nitrate and phosphate rise a little.'], ['Turning brown', 'Too many nutrients or too little light. Bring nutrients down slowly and check the light.'], ['No polyps out', 'Check flow and alkalinity, and look for red bugs or Acropora-eating flatworms.']],
+    tips:['Stability is everything: keep alkalinity within about 0.5 dKH from day to day, ideally with a doser.', 'Dip every new SPS frag and look for flatworm eggs on the plug; scrape them off or swap the plug.', 'Get new frags used to your light over a few weeks by starting them low in the tank.', 'Many reefers test alkalinity every day for the first months with SPS and adjust the doser in small steps.']},
+  anemone:{name:'Anemones', params:{...REEF_W, alk:[8, 10]},
+    light:'Moderate to high, about 150–350 PAR for bubble tip and carpet anemones. Rock flower anemones are happy with less.',
+    flow:'Moderate. Too little or too much flow makes anemones wander.',
+    place:'They choose their own spot. Cover pump and powerhead intakes with foam guards before adding one; an anemone sucked into a pump can poison the tank.',
+    feed:'A piece of shrimp, mysis or silverside about the size of its mouth, once or twice a week.',
+    safety:'Anemones sting corals they touch, and some can sting skin. Keep them away from corals you value.',
+    prop:'Well-fed bubble tip anemones split on their own.',
+    trouble:[['Wandering', 'Normal at first. If it keeps moving after a few weeks, check light and flow.'], ['Shrunken and deflated', 'Often normal for a day while it pushes out water. If it lasts, check the water and feed it.'], ['Mouth gaping or tissue falling apart', 'Take it out of the tank right away, before it dies and pollutes the water.']],
+    tips:['Add an anemone only to a tank that has been stable for 6 months or more.', 'A clownfish may host it right away or take months; clownfish don’t need one.', 'Let the anemone settle on a rock in a container first, then place the rock where you want it.']},
+  clam:{name:'Giant clams', params:{...REEF_W, no3:[1, 10], po4:[0.02, 0.08]},
+    light:'High for maxima and crocea clams (250+ PAR). Derasa and squamosa are happy with moderate light.',
+    flow:'Moderate.',
+    place:'Croceas on rock; derasa and squamosa on the sand or a flat rock, foot side down on a solid surface.',
+    feed:'Small clams benefit from phytoplankton; large ones live mostly on light.',
+    trouble:[['Mantle not opening', 'Look at night for tiny pyramid snails around the shell, and check for fish picking at it.'], ['Gaping, shrinking mantle', 'Serious. Test the water and look for pests right away.']],
+    tips:['Dwarf angels and some wrasses pick at clam mantles; check your fish first.', 'Inspect a new clam at night with a flashlight for pyramid snails on the shell.']},
+  mshrimp:{name:'Shrimp', params:{temp:[76, 80], sal:[1.024, 1.026], no3:[0, 20], ph:[8.0, 8.4]},
+    feed:'Scavengers that pick at leftovers. A little mysis or a sinking pellet 2–3 times a week keeps them strong.',
+    tank:'Shrimp need stable salinity and iodine to molt. Drip-acclimate them slowly, over an hour or more.',
+    behave:'Cleaner shrimp clean fish. Peppermint shrimp often eat aiptasia. Pistol shrimp pair with gobies. Coral banded shrimp fight others of their kind.',
+    trouble:[['An empty shell in the tank', 'Probably a molt. Leave it; the shrimp hides for a day or two.'], ['Dies soon after adding', 'Acclimated too fast. Drip slowly next time.']],
+    tips:['Shrimp are very sensitive to sudden salinity changes; top off with fresh water through an ATO.', 'Copper medicines kill shrimp and other inverts. Treat fish in a separate tank.']},
+  snail:{name:'Snails', params:{temp:[75, 80], sal:[1.023, 1.026], no3:[0, 20], ph:[8.0, 8.4]},
+    feed:'Algae and film on the rock and glass. When the algae runs out, add a piece of nori or an algae wafer.',
+    tank:'Add a few at a time as algae appears; too many starve. Drip-acclimate them.',
+    trouble:[['Upside down', 'Turban and astrea snails can’t turn themselves over; flip them back.'], ['Smell from a shell', 'A dead snail. Take it out quickly.']],
+    tips:['Hermit crabs kill snails for their shells; add a few empty shells if you keep both.', 'Nassarius snails stay buried and pop up at feeding time; they keep the sandbed clean.']},
+  crab:{name:'Crabs', params:{temp:[75, 80], sal:[1.023, 1.026], no3:[0, 20], ph:[8.0, 8.4]},
+    feed:'Leftover food and algae; offer a pellet or algae wafer now and then.',
+    tank:'Drip-acclimate. Crabs climb, so check that cords and gaps in the lid don’t give them a way out.',
+    trouble:[['Picking at corals', 'Feed it more, or catch it with a trap.']],
+    tips:['Add empty shells a size bigger than each hermit wears so they don’t kill snails for theirs.', 'Emerald crabs eat bubble algae but may pick at corals when hungry.', 'Most crabs become less reef safe as they grow; keep an eye on bigger ones.']},
+  echino:{name:'Urchins, stars and cucumbers', params:{temp:[75, 80], sal:[1.024, 1.026], no3:[0, 20], ph:[8.0, 8.4]},
+    feed:'Urchins graze algae, including coralline; offer nori when it runs low. Brittle and serpent stars scavenge leftovers. Sand-sifting stars and cucumbers need a large, mature sandbed.',
+    tank:'Drip-acclimate slowly; echinoderms don’t tolerate salinity changes.',
+    safety:'Some sea cucumbers release a toxin when stressed or caught in a pump, and it can wipe out a tank. Guard pump intakes.',
+    trouble:[['A starfish losing arms or melting', 'Usually starvation or poor acclimation. Most stars can’t be saved at that point; remove it.']],
+    tips:['Linckia and sand-sifting stars often starve in small or young tanks. Brittle and serpent stars are much hardier.', 'Urchins move rocks and frags at night; glue frags down.']},
+  filterf:{name:'Feather dusters and filter feeders', params:{temp:[75, 80], sal:[1.024, 1.026], no3:[0, 20]},
+    feed:'They filter tiny food from the water. Dose phytoplankton or fine particulate food a few times a week.',
+    place:'Moderate flow, where food floats past.',
+    trouble:[['Dropped its crown', 'Often stress from a move. It usually grows a new crown within a few weeks.']],
+    tips:['Feed with the pumps turned down so the food stays in the water column longer.']},
+  mfish:{name:'Saltwater fish', params:{temp:[75, 80], sal:[1.020, 1.026], no3:[0, 40], ph:[7.9, 8.4]},
+    tank:'Quarantine new fish for a few weeks before they go in the display; it’s the best way to keep ich and velvet out. Acclimate over 30–60 minutes and keep the lights off for the first day.',
+    trouble:[['White salt-like spots', 'Ich. Treat in a separate tank; most treatments harm corals and inverts.'], ['Fast breathing and a dusty look', 'Possibly velvet, which kills fast. Move it to a quarantine tank and treat right away.'], ['Hiding and not eating for days', 'Normal for the first few days. Tempt it with frozen food soaked in garlic or vitamins.'], ['Torn fins', 'Bullying. Watch who chases it, and rearrange the rockwork.']],
+    tips:['Add the most peaceful fish first and the most aggressive last.', 'Rearranging the rock before adding a new fish resets territories and cuts down fights.', 'Soak frozen food in a vitamin supplement once or twice a week.', 'Feed only what’s eaten in about 2 minutes; leftovers turn into nitrate and phosphate.']},
+  ffish:{name:'Freshwater fish', params:{temp:[74, 80], ph:[6.5, 7.8], nh3:[0, 0.02], no2:[0, 0.05], no3:[0, 40], gh:[4, 12], kh:[3, 8]},
+    tank:'Add fish only to a fully cycled tank, a few at a time. Change about 25% of the water each week with dechlorinated water at the same temperature.',
+    trouble:[['White spots', 'Ich. Raise the temperature slowly to about 82°F if all your fish can take it, and treat with an ich medicine; take the carbon out first.'], ['Gasping at the surface', 'Low oxygen or ammonia. Test ammonia and nitrite, change some water, and add surface movement.'], ['Clamped or ragged fins', 'Stress, poor water or a fin-nipping tankmate. Test the water and watch the tank.'], ['Fuzzy white patches', 'Fungus or columnaris. Treat in a hospital tank.']],
+    tips:['Rinse filter media in old tank water, never tap water, so the helpful bacteria survive.', 'Use a water conditioner every time you add tap water.', 'Feed only what’s eaten in about 2 minutes; most water problems start with overfeeding.', 'Quarantine new fish for 2–4 weeks if you can.']},
+  bfish:{name:'Brackish fish', params:{temp:[76, 80], sal:[1.005, 1.015], ph:[7.5, 8.4], no3:[0, 40]},
+    tank:'Brackish fish need marine salt mixed to a low salinity, and many need more salt as they grow. Measure salinity with a refractometer.',
+    trouble:[['Losing color or appetite', 'Check salinity; many brackish fish decline in fresh water.']],
+    tips:['Raise salinity in small steps over weeks, never all at once.']},
+  fwshrimp:{name:'Freshwater shrimp', params:{temp:[68, 78], ph:[6.5, 7.8], gh:[6, 8], kh:[2, 6], no3:[0, 20], nh3:[0, 0.02], no2:[0, 0.05]},
+    feed:'Algae and biofilm. Add shrimp food or blanched vegetables 2–3 times a week.',
+    tank:'Shrimp need a mature tank, steady water and no copper. Cherry (Neocaridina) shrimp are hardy; crystal and bee (Caridina) shrimp need soft, acidic water made from RO water.',
+    trouble:[['Failed molts (a white ring behind the head)', 'Usually GH too low or swinging. Keep minerals steady between water changes.'], ['Shrimp dying after a water change', 'A big change in temperature, GH or chlorine. Change smaller amounts and match the water.']],
+    tips:['Drip-acclimate shrimp over an hour.', 'A sponge filter, or a sponge over the filter intake, keeps baby shrimp safe.', 'Moss and dried leaves like Indian almond leaves grow biofilm that shrimp graze all day.']},
+  fwsnail:{name:'Freshwater snails', params:{temp:[70, 80], ph:[7, 8], gh:[6, 12], kh:[3, 8]},
+    feed:'Algae and leftovers; add an algae wafer or blanched vegetables when the algae runs out.',
+    tank:'Snails need calcium to build their shells. Nerites clean algae and don’t breed in fresh water; mystery snails breed above the water line.',
+    trouble:[['Cracked or thin shells', 'Raise GH and KH, or add a calcium source.']],
+    tips:['A sudden boom of small pest snails usually means too much food. Feed less and they shrink back.']},
+  crayfish:{name:'Crayfish and freshwater crabs', params:{temp:[68, 78], ph:[7, 8], gh:[6, 12]},
+    feed:'Sinking pellets and blanched vegetables; they also eat plants and anything slow enough to catch.',
+    tank:'Escape artists: seal every gap in the lid. Give them caves, and many crabs need land as well as water.',
+    trouble:[['Molting and hiding', 'Normal; leave the old shell, which it eats for calcium.']],
+    tips:['Keep crayfish away from slow or bottom-dwelling fish, which they can catch at night.']},
+  plant:{name:'Aquarium plants', params:{temp:[72, 80], ph:[6.5, 7.5]},
+    light:'Easy plants grow under basic aquarium lights. Carpeting plants and red stem plants need strong light and usually CO₂.',
+    feed:'Liquid fertilizer each week. Root feeders like swords and crypts like root tabs every 2–3 months.',
+    trouble:[['Yellow leaves', 'Usually too little nitrogen or iron; dose fertilizer.'], ['Pinholes in leaves', 'Often too little potassium.'], ['Algae on the leaves', 'Light on too long or too strong; aim for 6–8 hours a day.']],
+    tips:['Java fern and anubias attach to rock or wood; don’t bury their rhizome.', 'Crypts often melt after planting. Leave the roots in and they regrow.', 'Floating plants soak up nitrate fast and shade the tank below.']},
+  macro:{name:'Macroalgae', params:{temp:[75, 80], sal:[1.023, 1.026]},
+    light:'A refugium light on a reverse schedule (on while the display is off) grows macro and helps keep pH steady overnight.',
+    flow:'Enough to tumble chaeto slowly so all of it gets light.',
+    trouble:[['Turning white or falling apart', 'Too little nitrate or phosphate, or too little light.']],
+    tips:['Harvest regularly: removing macro removes the nitrate and phosphate it soaked up.', 'Caulerpa can go sexual and cloud the water; chaeto is the safer choice.']},
+};
+const CARE_FAM = {
+  tang:{feed:'Herbivores: nori on a clip every day, plus a pellet with seaweed. Well-fed tangs color up and fight less.', tank:'Tangs need open swimming room; most need 100 gallons or more. They’re prone to ich, so quarantine them first.', trouble:[['Pits or holes on the head', 'Head and lateral line erosion. Feed varied seaweed and vitamins, run carbon, and check for stray voltage.']], tips:['A clip of nori every day keeps tangs busy and less aggressive.']},
+  clownfish:{feed:'Easy eaters: pellets and frozen foods twice a day.', behave:'Keep a single pair; the larger fish becomes the female. They may host an anemone, a coral, or even a powerhead.', tips:['Two juveniles added together usually pair up. Adding a new clownfish to an existing pair often fails.', 'Captive-bred clownfish are hardier and eat right away.']},
+  wrasse:{tank:'Most wrasses jump, so use a tight lid or mesh screen. Many sleep under the sand and need a sandbed at least 2 inches deep.', tips:['A mesh lid is the best investment for wrasses; jumping is their most common cause of death.', 'A new sand-sleeping wrasse may hide in the sand for days. That’s normal.']},
+  fairy:{feed:'Planktivores: small frozen foods 2–3 times a day.', tank:'Fairy and flasher wrasses are peaceful but jump; a lid is a must.', tips:['Keep one male per tank unless the tank is very large.']},
+  goby:{tank:'Watchman and shrimp gobies need sand to dig in and do best paired with a pistol shrimp. Many gobies jump; use a lid.', feed:'Small meaty foods. Sand-sifting gobies sift food from the sandbed.'},
+  blenny:{feed:'Most blennies graze algae. Add nori and algae-based pellets once the tank’s algae runs out.', behave:'Territorial with other blennies.', tips:['Lawnmower blennies starve in a clean tank; make sure there’s algae or nori.']},
+  dwarfangel:{feed:'Omnivores: seaweed and spirulina foods plus meaty frozen foods, ideally an angelfish formula with sponge.', behave:'One dwarf angel per tank. They may nip LPS, zoanthids and clam mantles; well-fed ones nip less.'},
+  angel:{tank:'Large angelfish need big tanks (125 gallons and up) and most aren’t reef safe.', feed:'Angelfish formula with sponge, plus seaweed and meaty frozen foods.'},
+  damsel:{behave:'Hardy but territorial, and many get meaner with age. Add them last, or not at all with shy fish.'},
+  chromis:{behave:'Peaceful schoolers, but small groups often fight down to one or two.', tips:['Chromis do best in odd-numbered groups of 5 or more in larger tanks, added together.']},
+  anthias:{feed:'Planktivores: small frozen foods 3 or more times a day; an auto feeder helps.', behave:'Keep one male with several females.'},
+  cardinal:{behave:'Peaceful. Pajama and Banggai cardinals do well in small groups, and Banggai pairs breed in home tanks.', feed:'Small meaty foods like mysis.'},
+  dottyback:{behave:'Territorial and feisty; add them last. Captive-bred ones are calmer.'},
+  basslet:{behave:'Claims a cave and defends it; otherwise peaceful.'},
+  hawk:{behave:'Perches on rock and may eat small shrimp.'},
+  dragonet:{feed:'They eat live copepods all day. Add one only to a mature tank (6+ months) with lots of pods or a refugium, unless it’s trained to frozen food.', trouble:[['Thin, pinched belly', 'Starving. Add pods and offer frozen food in a feeding dish.']], tips:['Captive-bred, frozen-trained mandarins are much easier.', 'Reseed copepods every month or two; a refugium keeps the supply going.']},
+  rabbit:{safety:'Venomous spines: move it with a net, never your hands.', feed:'Herbivores: seaweed every day.'},
+  butterfly:{behave:'Many butterflyfish eat corals and anemones; only a few are reef safe, such as the copperband (with caution).'},
+  trigger:{behave:'Eats inverts and grows large; not reef safe.'},
+  puffer:{feed:'Feed hard-shelled foods like clams on the half shell or snails so its teeth stay short.', behave:'Eats inverts; not reef safe.'},
+  lion:{safety:'Venomous spines, and a sting is very painful. Use tongs and long gloves.', feed:'Train it to frozen silversides and krill. Don’t feed live feeder goldfish.'},
+  eel:{tank:'Escape artists: seal every gap in the lid.', feed:'Feed with tongs 2–3 times a week.'},
+  seahorse:{params:{temp:[72, 76]}, tank:'Seahorses need cooler water, low flow and hitching posts, and do best in a tank of their own.', feed:'Frozen mysis several times a day.'},
+  jawfish:{tank:'Needs a deep sandbed with rubble to build a burrow, and a lid, because jawfish jump.'},
+  tile:{tank:'Famous jumpers; a lid is a must.', feed:'Planktivores that need small meals several times a day.'},
+  tetra:{behave:'Schooling fish: keep groups of 6 or more. Some tetras nip long fins.', tank:'Plants and a darker substrate bring out their color.'},
+  barb:{behave:'Schooling fish: keep groups of 6 or more. Tiger barbs and some others nip long fins.'},
+  livebearer:{behave:'Guppies, mollies, platies and swordtails breed constantly. Keep 2–3 females per male and give fry plants to hide in.', tips:['Mollies like harder water, and a little aquarium salt suits them.']},
+  cichlid:{behave:'Many cichlids are territorial, especially when breeding.', tank:'African rift lake cichlids need hard, alkaline water (pH 7.8–8.5). South American and dwarf cichlids like softer water.'},
+  gourami:{tank:'Gouramis breathe air at the surface; keep a gap under the lid and gentle flow.'},
+  betta:{params:{temp:[76, 82]}, tank:'Bettas breathe air at the surface and like warm, calm water. Keep a gap under the lid.', behave:'Male bettas fight other male bettas and nip or get nipped by long-finned fish.'},
+  cat:{tank:'Corydoras live in groups of 6 or more on soft sand. Plecos need driftwood to rasp and sinking wafers at night; common plecos grow over a foot long.'},
+  loach:{behave:'Most loaches are social; keep a group.', tank:'Kuhli loaches hide in sand. Clown loaches grow large and need big tanks.'},
+  goldfish:{params:{temp:[64, 74]}, tank:'Goldfish are coldwater fish and very messy: a big tank, a strong filter and weekly water changes. Keep fancy goldfish apart from fast single-tailed ones.'},
+  rainbow:{behave:'Active schooling swimmers; keep 6 or more with plenty of open space.'},
+  odd:{tank:'Check its adult size and diet before you buy; many oddballs outgrow home tanks.'},
+};
+const CARE_DIET = {
+  Marine:{herbivore:'Grazes algae. Feed seaweed (nori) daily on a clip, plus a quality pellet or frozen food.', carnivore:'Meaty foods: frozen mysis, vitamin-enriched brine and quality pellets, once or twice a day.', omnivore:'A mix of meaty frozen foods, pellets and some seaweed, once or twice a day.', planktivore:'Small plankton through the day. Offer small frozen foods like mysis or cyclops 2–3 times a day; an auto feeder helps.'},
+  Freshwater:{herbivore:'Algae wafers, spirulina flakes and blanched vegetables like zucchini.', carnivore:'Frozen bloodworms, brine shrimp and quality carnivore pellets.', omnivore:'Quality flakes or micro pellets, with frozen foods a few times a week.', planktivore:'Fine flakes and tiny frozen foods like daphnia, several times a day.'},
+};
+const CARE_EQ = {
+  skimmer:{what:'Pulls dissolved waste out of the water before it breaks down, as dark foam in the cup.', last:['Keep the sump water at the depth the maker recommends; level swings change how it skims.', 'A new skimmer needs a few days to a couple of weeks to break in before it makes much foam.', 'Soak the pump and body in citric acid or vinegar every few months; calcium buildup wears pumps out.', 'If it overflows after you dose medicine or amino acids, switch it off for a few hours.'], trouble:[['Overflowing or wet foam', 'Lower the water level or close the air intake a little, and check for a new food or additive.'], ['No foam', 'Still breaking in, a clogged air line, or a dirty pump.'], ['Noisy', 'Salt creep in the air silencer, or a worn impeller.']], life:'A good skimmer body lasts many years; the pump is the part that wears out.'},
+  pump:{what:'Moves water from the sump back up to the display.', last:['Soak the impeller and volute in citric acid every 6 months to keep it quiet and strong.', 'Never run it dry; even a short dry run can ruin the impeller and seals.', 'Keep a spare impeller, or a spare pump, for emergencies.', 'Many DC pumps can run slower than full speed, which means less wear and less noise.'], trouble:[['Rattling or grinding', 'Calcium buildup or a worn impeller; soak it and check the shaft.'], ['Less flow than before', 'A clogged intake, a dirty impeller or a kinked hose.']], life:'Return pumps often last 3–6 years; the impeller can be replaced sooner.'},
+  wavemaker:{what:'Moves water around the display so corals get food and waste doesn’t settle.', last:['Soak it in citric acid every few months; coralline algae and calcium jam the rotor.', 'Check the magnet mount; a falling pump can crush corals.', 'A battery backup keeps the flow going during a power outage.'], trouble:[['Clicking or won’t start', 'Debris or calcium on the rotor; clean it.'], ['Sliding down the glass', 'Clean the magnet pads and check it’s rated for your glass thickness.']], life:'Expect 3–5 years; worn propellers and shafts can be replaced.'},
+  heater:{what:'Keeps the water at a steady temperature.', last:['Run heaters through a controller or a temperature controller with a cutoff, so a stuck heater can’t cook the tank.', 'Two smaller heaters are safer than one big one: if one fails, the other carries on.', 'Unplug it and let it cool before lifting it out of the water; glass heaters crack.', 'Check it against a separate thermometer every month.'], trouble:[['Temperature swinging', 'The heater is the wrong size, its thermostat is failing, or there isn’t enough flow around it.'], ['Stuck on and overheating', 'Unplug it now and replace it.']], life:'Many reefers replace heaters every 1–2 years, because failures are common.'},
+  chiller:{what:'Cools the water in hot weather.', last:['Keep the air filter and coils clean so it doesn’t overwork.', 'Give it room to breathe; a closed cabinet makes it run hot.', 'Set it a degree or two above the heater setting so the two don’t fight each other.'], trouble:[['Running all the time', 'Dirty coils, too little airflow, or a room that’s too hot.']], life:'A chiller usually lasts many years with clean coils.'},
+  light:{what:'Powers coral growth and color.', last:['Wipe the lens and splash cover every month; salt and dust block light.', 'After any change in intensity, ramp up slowly to avoid bleaching corals.', 'Keep fans and vents clean so the LEDs run cool; heat shortens their life.', 'Save a screenshot of your schedule so you can restore it after a reset.'], trouble:[['Corals bleaching after a change', 'Lower the intensity by 10–20% and raise it slowly over weeks.'], ['A channel or LED out', 'Check the app and the cable, then contact the maker; many LED fixtures have a warranty.']], life:'LEDs last many years but dim slowly. T5 tubes are usually swapped every 9–12 months.'},
+  reactor:{what:'Holds filter media like carbon or GFO in a steady flow of water.', last:['Rinse new media before it goes in.', 'Flow just enough to move the media gently; too much grinds it to dust.', 'Clean the feed pump every few months.'], trouble:[['Media clumping', 'Too little flow, or the media needs changing.']], life:'The reactor lasts for years; the feed pump is what wears out.'},
+  controller:{what:'Watches temperature, pH and other readings and switches equipment on and off.', last:['Calibrate pH and salinity probes every month or two with fresh calibration fluid.', 'Keep spare probes wet in their storage caps; a dried-out pH probe is ruined.', 'Test leak and level sensors and their alerts every month.', 'Replace pH probes about once a year.'], trouble:[['pH reading drifting', 'Calibrate it. If it won’t calibrate, the probe is getting old.']], life:'The controller lasts for years; pH probes about a year.'},
+  ato:{what:'Tops off evaporated water with fresh RO/DI water to keep salinity steady.', last:['Use RO/DI water only, never tap water.', 'Clean the sensors every month; film makes them read wrong.', 'Use a second float or a timer as a backup, so one stuck sensor can’t flood the tank or run the pump dry.'], trouble:[['Salinity dropping', 'The ATO is overfilling; check the sensor and the backup.'], ['Salinity rising', 'The reservoir is empty or the pump has failed.']], life:'Pumps and sensors usually last 2–5 years.'},
+  doser:{what:'Adds alkalinity, calcium and other supplements in small, steady doses.', last:['Calibrate each head every month; tubing stretches and doses drift.', 'Keep tubing ends above the container lids so they can’t siphon.', 'Replace the tubing about once a year.'], trouble:[['Alkalinity creeping up or down', 'Recalibrate, then adjust the dose in small steps.']], life:'Dosers last for years; tubing and pump heads wear.'},
+  rodi:{what:'Makes pure water for top-off and saltwater mixing.', last:['Change the sediment and carbon filters every 6 months, or sooner if TDS rises.', 'Replace the DI resin when the TDS after it reads above 0–1 ppm.', 'If your unit has a flush valve, flush the membrane for a minute before making water.', 'Never let the membrane dry out or freeze.'], trouble:[['TDS after the DI above 0', 'The DI resin is used up; replace it.'], ['Making water slowly', 'Low water pressure or a clogged sediment filter.']], life:'Membranes usually last 2–3 years; filters 6 months.'},
+  filter:{what:'Cleans the water and houses the bacteria that keep it safe.', last:['Rinse sponges in old tank water, never tap water.', 'Clean the impeller and hoses every 3 months.', 'Replace fine filter floss when it’s dirty, but keep the biological media.'], trouble:[['Flow dropped', 'Clogged media or a dirty impeller.'], ['Rattling', 'A dirty or worn impeller.']], life:'Filters last for years; impellers and seals wear.'},
+  co2:{what:'Feeds plants CO₂ for faster growth.', last:['Check the drop checker: lime green is right, blue is too little and yellow too much.', 'Use a solenoid on a timer so CO₂ runs only while the lights are on.', 'Watch the fish for gasping after any increase.'], trouble:[['Fish gasping in the morning', 'Too much CO₂; lower it and add surface movement.']], life:'Regulators last for years; check seals and refill the cylinder.'},
+  airpump:{what:'Adds oxygen and water movement through an air stone.', last:['Put the pump above the water line or use a check valve so water can’t siphon back into it.', 'Replace air stones every 6 months; they clog.'], trouble:[['Weak bubbles', 'A clogged air stone or a worn diaphragm.']], life:'Diaphragms wear out after a few years and can be replaced.'},
+  power:{what:'Keeps pumps running when the power goes out.', last:['Test your backup every few months by unplugging the tank briefly.', 'Keep battery-powered air pumps on hand for long outages.'], trouble:[['Backup won’t hold a charge', 'The battery is aging; replace it.']], life:'Batteries usually last 3–5 years.'},
+  testkit:{what:'Measures your water.', last:['Check expiry dates; old reagents read wrong.', 'Store reagents cool and dark.', 'Rinse vials with tank water before testing, and dry them after.'], trouble:[['Readings that don’t make sense', 'Check the reagent date and test against a reference sample.']], life:'Most reagents last 1–2 years after opening.'},
+  filterroller:{what:'Catches detritus on fleece that rolls forward on its own.', last:['Keep a spare fleece roll on hand.', 'Clean the float sensor every month.'], trouble:[['Using fleece fast', 'More waste in the water; feeding or a skimmer problem.']], life:'Motors last for years; fleece is a running cost.'},
+  uv:{what:'Kills free-floating algae, bacteria and parasites as water passes the bulb.', last:['Replace the bulb every year even if it still lights.', 'Clean the quartz sleeve every few months.', 'Switch it off while you dose bacteria or live phytoplankton, which it kills.'], trouble:[['Green water coming back', 'The bulb has faded or the sleeve is dirty.']], life:'Bulbs last about a year.'},
+  ats:{what:'Grows algae or macroalgae away from the display so it soaks up nitrate and phosphate.', last:['Clean the screen weekly, harvesting part of the growth.', 'Run the light on a timer.'], trouble:[['Little growth', 'Nutrients already low, or the light is weak.']], life:'LED lights last years; screens wear and can be replaced.'},
+  custom:{what:'', last:['Keep its manual and check it for a cleaning schedule.', 'Inspect cords, plugs and drip loops every month.'], trouble:[], life:''},
+};
+const CARE_SEC = [['light', 'Light'], ['flow', 'Flow'], ['place', 'Where to place it'], ['feed', 'Feeding'], ['tank', 'Tank and acclimation'], ['behave', 'Behavior and tankmates'], ['prop', 'Fragging and growing']];
+const CARE = {open:'', more:{}, busy:{}};
+
+/* Which guide fits */
+function careLayer(base, layer){
+  if (!layer) return base;
+  const out = {...base, ...layer};
+  out.params = {...(base.params || {}), ...(layer.params || {})};
+  out.tips = [...(layer.tips || []), ...(base.tips || [])];
+  out.trouble = [...(layer.trouble || []), ...(base.trouble || [])];
+  return out;
+}
+function careProfile(t){
+  if (!t) return null;
+  if (t.group === 'equipment') { const k = CARE_EQ[t.type] ? t.type : t.gear && CARE_EQ[t.gear.t] ? t.gear.t : 'custom'; return {...CARE_EQ[k], eq:k, name:(GROUPS.equipment.types[k] || 'Equipment')}; }
+  if (t.group !== 'livestock') return null;
+  const sp = t.sp; const type = (sp && sp.t) || t.type || '';
+  const nm = `${t.title || ''} ${t.name || ''} ${sp ? sp.n + ' ' + (sp.s || '') + ' ' + (sp.fam || '') : ''} ${t.sci || ''}`.toLowerCase();
+  const water = (sp && sp.w) || (t.tank ? waterOf(t.tank) : 'Marine');
+  const P = k => ({...CARE_P[k], key:k});
+  if (/zoanth|\bzoas?\b|palythoa|\bpaly|protopalythoa/.test(nm)) return P('zoas');
+  if (/discosoma|rhodactis|ricordea|actinodiscus|amplexidiscus|mushroom/.test(nm)) return P('mush');
+  if (/gorgon|sea fan|sea rod|sea plume|pterogorgia|eunicea|antillogorgia|muricea|plexaura|diodogorgia/.test(nm)) return P('gorg');
+  if ((sp && sp.g === 'Anemone') || /anemone|entacmaea|heteractis|stichodactyla|macrodactyla|condylactis|phymanthus|epicystis/.test(nm)) return P('anemone');
+  if (/tridacna|hippopus|giant clam|\bclam\b|maxima|crocea|derasa|squamosa/.test(nm) && type !== 'fish') return P('clam');
+  if (type === 'sps' || /acropora|montipora|pocillopora|stylophora|seriatopora|birds ?nest|porites|cyphastrea|psammocora|anacropora|millepora/.test(nm)) {
+    const p = P('sps'); if (/montipora/.test(nm)) p.tips = ['Montipora is easier than Acropora; watch for montipora-eating nudibranchs, which leave white bite marks and egg spirals on the underside.', ...p.tips]; return p; }
+  if (type === 'lps' || /euphyllia|fimbriaphyllia|hammer|torch|frogspawn|octospawn|acanthastrea|micromussa|\bacan|blastomussa|duncan|caulastrea|candy cane|favia|favites|goniastrea|trachyphyllia|lobophyllia|symphyllia|scolymia|catalaphyllia|elegance|plerogyra|bubble coral|fungia|plate coral|goniopora|alveopora|cynarina|chalice|echinophyllia|mycedium|oxypora|echinopora|pectinia|turbinaria|leptastrea|galaxea/.test(nm)) {
+    const p = P('lps');
+    if (/euphyllia|fimbriaphyllia|hammer|torch|frogspawn|octospawn/.test(nm)) p.tips = ['Hammers, torches and frogspawn need 6 inches or more of space; torches sting hardest. They’re prone to brown jelly and Euphyllia-eating flatworms, so dip new ones.', ...p.tips];
+    if (/chalice|echinophyllia|mycedium|oxypora|echinopora|pectinia/.test(nm)) { p.light = 'Low to moderate, about 50–150 PAR. Chalices color up slowly after a move.'; p.tips = ['Chalices grow sideways over rock and fight other chalices; give each its own space.', ...p.tips]; }
+    if (/goniopora|alveopora|elegance|catalaphyllia/.test(nm)) p.tips = ['Goniopora and elegance corals are harder to keep long term; they’re best for experienced reefers.', ...p.tips];
+    if (/acanthastrea|micromussa|\bacan|blastomussa|duncan/.test(nm)) p.tips = ['Acans, blastos and duncans love food; feed each mouth when the tentacles are out.', ...p.tips];
+    return p; }
+  if (type === 'soft' || /sarcophyton|sinularia|lobophytum|capnella|cladiella|xenia|anthelia|briareum|clavularia|nephthea|litophyton|toadstool|leather|kenya|green star|star polyp|\bgsp\b|pulsing|cabbage|colt coral/.test(nm)) return P('softs');
+  if (type === 'macro' || /chaeto|caulerpa|gracilaria|ulva|halimeda|dragon'?s breath|botryocladia/.test(nm)) return P('macro');
+  if (type === 'plant') return P('plant');
+  if (type === 'invert') {
+    if (water === 'Freshwater') { if (/snail|nerite|mystery|ramshorn|apple snail|malaysian|assassin|rabbit snail/.test(nm)) return P('fwsnail'); if (/crayfish|crab|lobster|cambarellus|procambarus|cherax/.test(nm)) return P('crayfish'); return P('fwshrimp'); }
+    if (/shrimp|lysmata|stenopus|alpheus|thor\b|periclimenes|ancylomenes|hymenocera|mantis/.test(nm)) return P('mshrimp');
+    if (/snail|conch|nassarius|cerith|trochus|turbo|astr[a]?ea|nerite|abalone|limpet/.test(nm)) return P('snail');
+    if (/crab|hermit|mithrax|porcelain|lobster/.test(nm)) return P('crab');
+    if (/urchin|star|brittle|linckia|cucumber|sea apple/.test(nm)) return P('echino');
+    if (/feather duster|tube worm|sabellid|fan worm|sponge|tunicate|sea squirt|scallop|flame scallop/.test(nm)) return P('filterf');
+    return P(water === 'Freshwater' ? 'fwshrimp' : 'mshrimp');
+  }
+  if (type === 'fish') {
+    const c = careOf(sp, t.title || t.name || '', 'fish');
+    const base = water === 'Freshwater' ? 'ffish' : water === 'Brackish' ? 'bfish' : 'mfish';
+    let p = careLayer(P(base), CARE_FAM[c.fk] || CARE_FAM[c.fk === 'clown' ? 'clownfish' : '']);
+    p.key = base; p.fk = c.fk;
+    const diet = sp && sp.diet; const dt = CARE_DIET[water === 'Freshwater' ? 'Freshwater' : 'Marine'][diet];
+    const famFeed = CARE_FAM[c.fk] && CARE_FAM[c.fk].feed; if (dt && !famFeed) p.feed = dt;
+    if (sp && sp.minGal && !/gallons/.test(p.tank || '')) p.tank = `Needs at least ${sp.minGal} gallons. ${p.tank || ''}`.trim();
+    return p;
+  }
+  return null;
+}
+
+/* What the guide is about */
+function careTarget(ck){
+  const s = String(ck || ''); const i = s.indexOf(':'); const k = s.slice(0, i), v = s.slice(i + 1);
+  const act = S.config ? S.config.active : '';
+  const liveOf = kind => ({fish:'fish', coral:'lps', invert:'invert', plant:'plant', algae:'macro'})[kind] || '';
+  if (k === 'item') {
+    const it = itemById(v); if (!it) return null;
+    const sp = spById(it.species);
+    const gear = it.group === 'equipment' ? (findGear(it.brand) || findGear(it.name) || gearMatch([it.brand, it.name].filter(Boolean).join(' '))) : null;
+    return {ck:s, title:it.name, name:it.brand || '', sci:sp ? sp.s : '', group:it.group, type:it.type, sp, gear, item:it, tank:it.tank || act};
+  }
+  if (k === 'sp') { const sp = spById(v); return sp ? {ck:s, title:sp.n, sci:sp.s || '', group:'livestock', type:sp.t, sp, tank:act} : null; }
+  if (k === 'gear') { const g = findGear(v); return {ck:s, title:g ? g.n : v, group:'equipment', type:g ? g.t : 'custom', gear:g, tank:act}; }
+  if (k === 'wish') {
+    const w = (S.config.wish || []).find(x => x.id === v); if (!w) return null;
+    const sp = w.group === 'livestock' ? (spById(w.species) || orderMatchSpecies({name:w.name, common:w.name})) : null;
+    const gear = w.group === 'equipment' ? (findGear(w.brand) || findGear(w.name) || gearMatch([w.brand, w.name].filter(Boolean).join(' '))) : null;
+    return {ck:s, title:w.name, name:w.brand || '', sci:sp ? sp.s : '', group:w.group, type:w.type, sp, gear, tank:act, wish:w};
+  }
+  if (k === 'idf') {
+    const x = idfSubjects()[+v]; if (!x) return null;
+    const sp = idfSp(x); const eq = x.kind === 'equipment';
+    const gear = eq ? gearMatch([x.brand, x.model].filter(Boolean).join(' ') || x.common) : null;
+    return {ck:s, title:idfTitle(x, sp), sci:sp ? sp.s : x.scientific || '', group:eq ? 'equipment' : IDF_LIVE.includes(x.kind) || x.kind === 'algae' ? 'livestock' : x.kind, type:eq ? (x.type || (gear && gear.t) || 'custom') : sp ? sp.t : x.kind === 'coral' ? (['sps', 'lps', 'soft'].includes(x.coralType) ? x.coralType : '') : liveOf(x.kind), sp, gear, tank:IDF.tank || act, kind:x.kind};
+  }
+  if (k === 'name') {
+    const [nm, grp] = v.split('|'); if (!nm) return null;
+    if (grp === 'equipment') { const g = gearMatch(nm); return {ck:s, title:g ? g.n : nm, group:'equipment', type:g ? g.t : 'custom', gear:g, tank:act}; }
+    const sp = orderMatchSpecies({name:nm, common:nm});
+    return {ck:s, title:sp ? sp.n : nm, sci:sp ? sp.s || '' : '', group:'livestock', type:sp ? sp.t : '', sp, tank:act};
+  }
+  return null;
+}
+function careKey(t){ return t.sp ? 'sp:' + t.sp.id : t.gear ? 'gear:' + t.gear.n.toLowerCase() : (t.group === 'equipment' ? 'eq:' : 'nm:') + String(t.title || '').toLowerCase().trim(); }
+
+/* Your water against what it likes */
+function careConv(p, k, v){
+  const u = String(p.unit || '');
+  if (k === 'temp' && /C/.test(u)) return (v - 32) * 5 / 9;
+  if (k === 'sal' && /ppt|psu/i.test(u)) return (v - 1) * 1325;
+  if (k === 'alk' && /meq/i.test(u)) return v / 2.8;
+  if (k === 'alk' && /ppm/i.test(u)) return v * 17.86;
+  return v;
+}
+function careParamRows(prof, tankId){
+  const out = [];
+  for (const [k, rng] of Object.entries(prof.params || {})) {
+    const p = getParams(tankId).find(x => x.key === k); if (!p) continue;
+    const lo = careConv(p, k, rng[0]), hi = careConv(p, k, rng[1]);
+    const r = latestReading(tankId, k); let st = null;
+    if (r.v != null) { const span = (hi - lo) || 1; st = r.v < lo ? {cls:r.v < lo - span * 0.5 ? 'bad' : 'warn', label:'Low'} : r.v > hi ? {cls:r.v > hi + span * 0.5 ? 'bad' : 'warn', label:'High'} : {cls:'ok', label:'Good'}; }
+    out.push({p, lo, hi, v:r.v, at:r.at, st});
+  }
+  return out;
+}
+function careWaterHtml(prof, t){
+  const tank = tankById(t.tank) || activeTank();
+  const pw = ['ffish', 'fwshrimp', 'fwsnail', 'crayfish', 'plant'].includes(prof.key) ? 'Freshwater' : prof.key === 'bfish' ? 'Brackish' : 'Marine';
+  const tw = waterOf(tank.id);
+  const rows = careParamRows(prof, tank.id);
+  if (!rows.length && !Object.keys(prof.params || {}).length) return '';
+  if (pw !== tw) return `<div class="care-sec"><h4>Water it likes</h4><p class="small">${esc(WATER_LABEL[pw])}. ${esc(tank.name)} is set up as ${esc(WATER_LABEL[tw].toLowerCase())}, so it isn’t a fit there.</p></div>`;
+  const bad = rows.filter(r => r.st && r.st.cls !== 'ok');
+  const fmt = (p, x) => fmtNum(x, p.dec);
+  return `<div class="care-sec"><h4>Your water vs. what it likes</h4>
+    <p class="small muted">${esc(tank.name)}, from your latest tests.${bad.length ? ` <b class="care-flag">${bad.length} to look at.</b>` : rows.some(r => r.v != null) ? ' Everything tested is in its range.' : ''}</p>
+    <div class="care-tbl" role="table" aria-label="Water parameters">${rows.map(r => `<div class="care-row" role="row"><span role="cell" class="cn" style="--pc:var(--c-${r.p.color})"><i></i>${esc(r.p.short)}</span><span role="cell" class="cl">${fmt(r.p, r.lo)}–${fmt(r.p, r.hi)}${r.p.unit ? ' ' + esc(r.p.unit) : ''}</span><span role="cell" class="cv">${r.v != null ? `${fmt(r.p, r.v)} ${pill(r.st)}` : '<small class="muted">Not tested</small>'}</span></div>`).join('')}</div></div>`;
+}
+
+/* The guide itself */
+function careFacts(t){
+  const sp = t.sp; if (!sp || sp.basic) return sp && sp.fam ? `<p class="small muted">${esc(sp.fam)}</p>` : '';
+  const f = [sp.care ? ['Care level', sp.care] : null, sp.temp && sp.g !== 'SPS coral' && sp.g !== 'LPS coral' && sp.g !== 'Soft coral' ? ['Temperament', sp.temp] : null, sp.reef ? ['Reef safe', sp.reef] : null, sp.diet ? ['Diet', sp.diet[0].toUpperCase() + sp.diet.slice(1)] : null, sp.size ? ['Adult size', `${sp.size} in`] : null, sp.minGal ? ['Smallest tank', `${sp.minGal} gal`] : null].filter(Boolean);
+  return `${f.length ? `<div class="care-facts">${f.map(([k, v]) => `<span><small>${k}</small><b>${esc(v)}</b></span>`).join('')}</div>` : ''}${sp.note ? `<p class="small">${esc(sp.note)}</p>` : ''}`;
+}
+function careEqSchedule(t, prof){
+  const it = t.item;
+  const recs = it ? recsFor(it) : ((REC.equipment || {})[prof.eq] || []);
+  if (!recs.length) return '';
+  const tasks = it ? S.config.tasks.filter(x => x.item === it.id) : [];
+  return `<div class="care-sec"><h4>Maintenance schedule</h4>${recs.map((r, i) => { const has = it && tasks.some(x => x.title === r.t);
+    return `<div class="rec-line"><div><b>${esc(r.t)}</b><small>Every ${everyLabel(r.e)}${r.n ? ' · ' + esc(r.n) : ''}</small></div>${it ? (has ? '<span class="cal-ok small">On your task list</span>' : `<button class="btn small" type="button" data-action="care-rec" data-id="${esc(it.id)}" data-i="${i}">Remind me</button>`) : ''}</div>`; }).join('')}
+    ${it ? '' : '<p class="small muted">Add it to My Reef to turn these into reminders.</p>'}</div>`;
+}
+function careListHtml(title, list){ return list && list.length ? `<div class="care-sec"><h4>${title}</h4><ul class="care-ul">${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''; }
+function careTroubleHtml(list){ return list && list.length ? `<div class="care-sec"><h4>Signs of trouble</h4><dl class="care-tr">${list.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>` : ''; }
+function careAiHtml(t, prof){
+  const key = careKey(t); const c = (S.config.careTips || {})[key]; const busy = CARE.busy[key];
+  const can = !!APP.sample, web = !!(APP.sample && APP.sample.__bbr);
+  const head = `<h4>Tips from reefers and the maker</h4>`;
+  if (busy) return `<div class="care-sec care-ai">${head}<div class="hub-wait" role="status"><span class="spin" aria-hidden="true"></span>${web ? 'Searching forums and maker guides…' : 'Gathering tips…'}</div></div>`;
+  if (!c) return `<div class="care-sec care-ai">${head}<p class="small muted">${prof ? 'Hobbyist tricks from forums like Reef2Reef and Reddit, the maker’s own recommendations, and common mistakes to avoid.' : 'There’s no built-in guide for this yet. AI can put one together, with tips from forums and the maker.'}</p>
+    ${can ? `<button class="btn ${prof ? '' : 'primary'}" type="button" data-action="care-ai" data-ck="${esc(t.ck)}">${prof ? 'Get tips' : 'Make a care guide'}</button><small class="muted care-note">${web ? 'Uses your AI key and searches the web.' : 'Written by Claude from what it knows.'}</small>`
+      : aiNeedKey() ? `<button class="btn" type="button" data-action="ai-settings">Add an AI key for tips</button>` : '<small class="muted">AI tips aren’t available here.</small>'}</div>`;
+  const d = c.d || {};
+  const items = [];
+  const extra = !prof ? [careParamsAi(d.params), d.light ? `<p class="small"><b>Light:</b> ${esc(d.light)}</p>` : '', d.flow ? `<p class="small"><b>Flow:</b> ${esc(d.flow)}</p>` : '', d.place ? `<p class="small"><b>Placement:</b> ${esc(d.place)}</p>` : '', d.feed ? `<p class="small"><b>Feeding:</b> ${esc(d.feed)}</p>` : ''].join('') : '';
+  if (Array.isArray(d.maker) && d.maker.length) items.push(`<b class="care-h5">From the maker${t.group === 'livestock' ? ' or breeder' : ''}</b><ul class="care-ul">${d.maker.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`);
+  if (Array.isArray(d.hobby) && d.hobby.length) items.push(`<b class="care-h5">Tips from reefers</b><ul class="care-ul">${d.hobby.map(x => typeof x === 'string' ? `<li>${esc(x)}</li>` : `<li>${esc(x.tip || '')}${x.unusual ? ' <span class="pill warn">Unusual: try with care</span>' : ''}</li>`).join('')}</ul>`);
+  if (Array.isArray(d.mistakes) && d.mistakes.length) items.push(`<b class="care-h5">Common mistakes</b><ul class="care-ul">${d.mistakes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`);
+  if (Array.isArray(d.maintenance) && d.maintenance.length && t.group === 'equipment') items.push(`<b class="care-h5">Maintenance the maker suggests</b>${d.maintenance.slice(0, 8).map((m, i) => `<div class="rec-line"><div><b>${esc(m.task || '')}</b>${m.days ? `<small>Every ${everyLabel(Math.max(1, Math.round(m.days)))}</small>` : ''}</div>${t.item && m.days ? (hasTaskLike(t.item, String(m.task || '').slice(0, 120), 'maint') ? '<span class="cal-ok small">On your task list</span>' : `<button class="btn small" type="button" data-action="care-ai-task" data-ck="${esc(t.ck)}" data-i="${i}">Remind me</button>`) : ''}</div>`).join('')}`);
+  if (d.lifespan) items.push(`<p class="small"><b>${t.group === 'equipment' ? 'How long it lasts' : 'Lifespan'}:</b> ${esc(d.lifespan)}</p>`);
+  if (Array.isArray(d.warnings) && d.warnings.length) items.push(`<div class="idf-alert warn">${d.warnings.map(esc).join('<br>')}</div>`);
+  const src = (c.src || []).slice(0, 6);
+  return `<div class="care-sec care-ai">${head}${extra}${items.join('') || '<p class="small muted">No extra tips came back.</p>'}
+    ${src.length ? `<div class="care-src"><small class="muted">Sources</small>${src.map(s => `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t || s.u)}</a>`).join('')}</div>` : ''}
+    <small class="muted care-note">Written by AI ${c.web ? 'from web pages it found' : 'from what it knows'} on ${esc(fmtDateY(parseLocal(c.at)))}. Double-check anything new before you try it.</small>
+    ${can ? `<button class="btn small ghost" type="button" data-action="care-ai" data-ck="${esc(t.ck)}">Refresh tips</button>` : ''}</div>`;
+}
+function careParamsAi(pr){
+  if (!pr || typeof pr !== 'object') return '';
+  const ps = allParams(); const rows = Object.entries(pr).map(([k, r]) => { const p = ps.find(x => x.key === k); return p && Array.isArray(r) && r.length === 2 ? `${esc(p.short)} ${fmtNum(+r[0], p.dec)}–${fmtNum(+r[1], p.dec)}${p.unit ? ' ' + esc(p.unit) : ''}` : ''; }).filter(Boolean);
+  return rows.length ? `<p class="small"><b>Water:</b> ${rows.join(' · ')}</p>` : '';
+}
+function careSheetHtml(t){
+  const prof = careProfile(t);
+  const eq = t.group === 'equipment';
+  const kind = eq ? (GROUPS.equipment.types[t.type] || 'Equipment') : t.sp ? t.sp.g : prof ? prof.name : (GROUPS.livestock.types[t.type] || 'Livestock');
+  const sub = `${t.sci ? `<i>${esc(t.sci)}</i> · ` : ''}${esc(kind)}${prof && !eq && prof.name && prof.name !== kind ? ` · ${esc(prof.name)} guide` : ''}`;
+  let body = '';
+  if (prof && !eq) {
+    body += careFacts(t) + careWaterHtml(prof, t);
+    body += CARE_SEC.filter(([k]) => prof[k]).map(([k, l]) => `<div class="care-sec"><h4>${l}</h4><p class="small">${esc(prof[k])}</p></div>`).join('');
+    if (prof.safety) body += `<div class="idf-alert bad"><b>Safety:</b> ${esc(prof.safety)}</div>`;
+    body += careTroubleHtml(prof.trouble) + careListHtml('Tips', prof.tips);
+  } else if (prof && eq) {
+    const g = t.gear;
+    body += `${prof.what ? `<p class="small">${esc(prof.what)}</p>` : ''}${g && gearSummary(g) ? `<p class="small muted">${esc(g.n)} · ${esc(gearSummary(g))}</p>` : ''}`;
+    body += careEqSchedule(t, prof) + careListHtml('Make it last', prof.last) + careTroubleHtml(prof.trouble);
+    if (prof.life) body += `<div class="care-sec"><h4>When to replace it</h4><p class="small">${esc(prof.life)}</p></div>`;
+    body += `<p class="small muted">Check the manual for your exact model too; makers sometimes ask for a specific cleaner or schedule.</p>`;
+  } else if (t.sp) body += careFacts(t);
+  body += careAiHtml(t, prof);
+  if (!eq && t.sp) body += `<div class="care-sec"><h4>With ${esc((tankById(t.tank) || activeTank()).name)}</h4>${compatHtml(t.sp, t.tank)}</div>`;
+  return `<div class="form care" data-care-ck="${esc(t.ck)}"><p class="muted care-sub">${sub}</p>${body}
+    <p class="muted small">General guidance from common hobby references; individual animals and models vary.</p></div>`;
+}
+function careTitle(t){ return t.group === 'equipment' ? `Caring for ${t.title}` : `How to keep ${t.title}`; }
+function openCare(ck){
+  const t = careTarget(ck); if (!t) { toast('That item couldn’t be found.'); return; }
+  CARE.open = ck; openSheet(careTitle(t), careSheetHtml(t));
+}
+function careRefresh(ck){
+  const b = document.querySelector('#sheet .care'); if (!b || b.dataset.careCk !== ck) return;
+  const t = careTarget(ck); if (!t) return;
+  const sc = $('#sheet'); const y = sc.scrollTop;
+  b.outerHTML = careSheetHtml(t); sc.scrollTop = y;
+}
+
+/* AI tips */
+function careAiPrompt(t, prof){
+  const eq = t.group === 'equipment'; const tank = tankById(t.tank) || activeTank(); const water = waterOf(tank.id);
+  const what = eq ? `this piece of aquarium equipment: ${t.title}${t.gear && t.gear.n !== t.title ? ` (${t.gear.n})` : ''}${GROUPS.equipment.types[t.type] ? `, a ${GROUPS.equipment.types[t.type].toLowerCase()}` : ''}`
+    : `this ${t.sp ? t.sp.g.toLowerCase() : 'aquarium animal or plant'}: ${t.title}${t.sci ? ` (${t.sci})` : ''}`;
+  const web = !!(APP.sample && APP.sample.__bbr);
+  return `A home aquarium hobbyist wants to look after ${what}. Their tank is a ${water.toLowerCase()} aquarium${tank.displayGal ? ` of about ${tank.displayGal} gallons` : ''}.
+${web ? `Search the web for the maker’s or breeder’s own care or maintenance instructions${eq ? ' (the manual, FAQ or support pages)' : ''}, and for hobbyist forum threads (Reef2Reef, Reddit r/ReefTank or r/Aquariums, Nano-Reef, club forums), and base your answer on what you find.\n` : ''}
+Write practical advice in plain, friendly words for a beginner.
+Rules:
+- Only include advice that is safe for the animals, the tank and the person. Leave out anything that could crash a tank, poison livestock, risk electric shock, or expose someone to a toxin.
+- If you aren’t sure something is true, leave it out. Don’t invent manufacturer claims.
+- Hobbyist tips can include unusual or lesser-known tricks; mark those "unusual": true.
+- Keep each line short: one or two sentences.
+Return JSON only:
+{"maker": ["what the ${eq ? 'manufacturer' : 'breeder, supplier or a reputable care sheet'} recommends; empty if you don’t know"], "hobby": [{"tip": "a tip hobbyists share", "unusual": false}], "mistakes": ["common mistakes to avoid"], ${eq ? '"maintenance": [{"task": "what to do", "days": 30}], ' : ''}"lifespan": "${eq ? 'how long it usually lasts and when to replace it' : 'how long it usually lives in a home aquarium'}, or empty", "warnings": ["safety warnings, if any"]${prof ? '' : `, "params": {${eq ? '' : '"temp": [low, high] in °F, "sal": [low, high] as specific gravity (saltwater only), "alk": [low, high] in dKH (saltwater), "no3": [low, high], "po4": [low, high], "ph": [low, high]'}}, "light": "${eq ? '' : 'lighting needs'}", "flow": "${eq ? '' : 'flow needs'}", "place": "${eq ? 'where to install it' : 'where to place it'}", "feed": "${eq ? '' : 'feeding'}"`}}
+Give 4–8 hobby tips, 3–5 mistakes${eq ? ' and up to 6 maintenance tasks' : ''}.`;
+}
+async function careAiRun(ck){
+  const t = careTarget(ck); if (!t) return;
+  if (!APP.sample) { if (aiNeedKey()) openAiKeyPrompt('Care tips'); return; }
+  const key = careKey(t); if (CARE.busy[key]) return;
+  CARE.busy[key] = true; careRefresh(ck);
+  try {
+    const opts = {modelTier:'default'}; if (APP.sample.__bbr) opts.web = true;
+    const res = await APP.sample.json(careAiPrompt(t, careProfile(t)), opts);
+    const d = res && typeof res === 'object' ? res : {};
+    const src = Array.isArray(d.__sources) ? d.__sources : [];
+    delete d.__sources; const web = !!d.__web; delete d.__web;
+    S.config.careTips = S.config.careTips || {};
+    S.config.careTips[key] = {at:nowStr(), d, src, web};
+    const keys = Object.keys(S.config.careTips); if (keys.length > 80) keys.sort((a, b) => S.config.careTips[a].at < S.config.careTips[b].at ? -1 : 1).slice(0, keys.length - 80).forEach(k => delete S.config.careTips[k]);
+    saveConfig();
+  } catch (err) { toast(sampleErrText(err, 'the tips')); }
+  delete CARE.busy[key]; careRefresh(ck);
+}
+
+/* The care guide area under Identify */
+function careChips(list, more){ const n = CARE.more[more] ? list.length : 12; return `${list.slice(0, n).map(([ck, label]) => `<button class="chip-btn" type="button" data-action="care-open" data-ck="${esc(ck)}">${esc(label)}</button>`).join('')}${list.length > n ? `<button class="chip-btn ghost" type="button" data-action="care-more" data-k="${more}">+${list.length - n} more</button>` : ''}`; }
+function careHubHtml(){
+  const c = S.config; const items = c.items.filter(i => !i.gone);
+  const live = items.filter(i => i.group === 'livestock' && !['phyto', 'pods'].includes(i.type)).map(i => ['item:' + i.id, i.name]);
+  const gear = items.filter(i => i.group === 'equipment').map(i => ['item:' + i.id, i.name]);
+  const wish = (c.wish || []).filter(w => w.group === 'livestock' || w.group === 'equipment').map(w => ['wish:' + w.id, w.name]);
+  return `<div class="card care-hub">
+    <p class="small muted" style="margin:0">How to keep your fish, corals and invertebrates healthy, and your gear running longer. Pick one of yours, or look anything up.</p>
+    ${field('Look something up', `<input type="search" id="careQ" placeholder="A fish, coral, invert or piece of gear" autocomplete="off" enterkeyhint="search">`, 'careQ')}
+    <div id="careRes" role="region" aria-live="polite"></div>
+    ${live.length ? `<div class="care-grp"><small class="muted">Your livestock</small><div class="care-chips">${careChips(live, 'live')}</div></div>` : ''}
+    ${gear.length ? `<div class="care-grp"><small class="muted">Your equipment</small><div class="care-chips">${careChips(gear, 'gear')}</div></div>` : ''}
+    ${wish.length ? `<div class="care-grp"><small class="muted">On your wish list</small><div class="care-chips">${careChips(wish, 'wish')}</div></div>` : ''}
+    ${!live.length && !gear.length ? '<p class="small muted">Add livestock and equipment in My Reef and they’ll show up here.</p>' : ''}
+  </div>`;
+}
+function careSearchHtml(q){
+  q = String(q || '').trim(); if (q.length < 2) return '';
+  const lq = q.toLowerCase();
+  const mine = S.config.items.filter(i => (i.group === 'livestock' || i.group === 'equipment') && (`${i.name} ${i.brand || ''}`).toLowerCase().includes(lq)).slice(0, 4).map(i => ['item:' + i.id, i.name, 'Yours']);
+  const sps = searchSpecies(q, 5).map(s => ['sp:' + s.id, s.n, s.g]);
+  const gs = gearSearch(q, null, 4).map(g => ['gear:' + g.n, g.n, GROUPS.equipment.types[g.t] || 'Equipment']);
+  const rows = [...mine, ...sps, ...gs];
+  return `<div class="care-results">${rows.map(([ck, n, k]) => `<button class="care-res" type="button" data-action="care-open" data-ck="${esc(ck)}"><b>${esc(n)}</b><small>${esc(k)}</small></button>`).join('')}
+    <button class="care-res" type="button" data-action="care-open" data-ck="${esc('name:' + q + '|livestock')}"><b>“${esc(q)}”</b><small>Look it up as livestock</small></button>
+    <button class="care-res" type="button" data-action="care-open" data-ck="${esc('name:' + q + '|equipment')}"><b>“${esc(q)}”</b><small>Look it up as equipment</small></button></div>`;
+}
+document.addEventListener('input', e => { if (e.target && e.target.id === 'careQ') { const o = $('#careRes'); if (o) o.innerHTML = careSearchHtml(e.target.value); } });
+function viewCare(){ return `${pageHead('Care guide', 'How to keep each fish, coral and invertebrate healthy, and how to look after your gear so it lasts longer.')}<section class="section">${careHubHtml()}</section>`; }
+const CARE_ACTIONS = {
+  'care-open': el => openCare(el.dataset.ck),
+  'care-ai': el => careAiRun(el.dataset.ck),
+  'care-more': el => { CARE.more[el.dataset.k] = 1; render(); },
+  'care-rec': el => { const it = itemById(el.dataset.id); const r = it && recsFor(it)[+el.dataset.i]; if (!r) return; if (hasTaskLike(it, r.t, r.k)) { toast('That one is already on your task list'); return; } S.config.tasks.push(taskFromRec(it, r, S.config.prefs.time)); saveConfig(); toast('Added to your tasks'); careRefresh(CARE.open); },
+  'care-ai-task': el => { const t = careTarget(el.dataset.ck); if (!t || !t.item) return; const c = (S.config.careTips || {})[careKey(t)]; const m = c && c.d && (c.d.maintenance || [])[+el.dataset.i]; if (!m || !m.task) return; if (hasTaskLike(t.item, m.task, 'maint')) { toast('That one is already on your task list'); return; } S.config.tasks.push(mkTask({tank:t.item.tank, item:t.item.id, kind:'maint', title:String(m.task).slice(0, 120), every:Math.max(1, Math.round(+m.days || 30))})); saveConfig(); toast('Added to your tasks'); el.outerHTML = '<span class="cal-ok small">On your task list</span>'; },
+};
+
 /* ---------- Backup and restore: more ways to save a backup and to bring one back ---------- */
 const BK_ACCEPT = '.json,.txt,application/json,text/plain';
 const BK_COPY_MAX = 600000; // a bigger backup can't go through the phone's clipboard
@@ -7821,7 +8339,7 @@ function idfCard(x, i){
     ${live && sp && !have.length ? compatHtml(sp, IDF.tank || S.config.active) : ''}
     ${alts.length && x.confidence !== 'high' ? `<div class="idf-alts"><small class="muted">Could also be:</small>${alts.map((a, j) => `<button class="chip-btn" type="button" data-action="idf-alt" data-i="${i}" data-j="${j}">${esc(a.common || a.scientific)}</button>`).join('')}</div>` : ''}
     <div class="idf-acts">
-      ${sp && !sp.basic ? `<button class="btn small" type="button" data-action="open-species" data-id="${esc(sp.id)}">Care guide</button>` : ''}
+      ${live || x.kind === 'equipment' || sp ? `<button class="btn small" type="button" data-action="care-open" data-ck="idf:${i}">${x.kind === 'equipment' ? 'Care and maintenance' : 'How to care for it'}</button>` : ''}
       ${live || ['equipment', 'food', 'additive'].includes(x.kind) ? `<button class="btn small primary" type="button" data-action="idf-add" data-i="${i}">Add to My Reef</button>` : ''}
       ${live ? `<button class="btn small" type="button" data-action="idf-wish" data-i="${i}">Add to wish list</button>` : ''}
       ${x.kind === 'pest' || x.kind === 'algae' ? `<button class="btn small primary" type="button" data-action="idf-pest" data-i="${i}">Add to Pests</button>` : ''}
@@ -7862,7 +8380,8 @@ function viewIdentify(){
       <small class="muted">${hubCanRead() ? 'Get close and fill the frame. Under blue light, switch to white or use a lens filter so the colors read true. Up to 3 photos of the same thing help.' : 'Identifying photos needs an AI key: add one in Settings → AI features.'}</small>
     </div>
     <div id="idfOut">${IDF.html || ''}</div>
-  </section>`;
+  </section>
+  <section class="section"><div class="sec-head"><h2>Care guide</h2></div>${careHubHtml()}</section>`;
 }
 function idfToOrder(x){
   const sp = idfSp(x);
@@ -9591,6 +10110,7 @@ function openItem(id){
   openSheet(it.name, `<div class="form">
     ${p ? `<button type="button" data-action="open-photo" data-id="${esc(p.id)}" style="padding:0;border:0;background:none;cursor:pointer">${photoImg(p, 'hero-photo', it.name, fbKind(it))}</button>` : ''}
     ${canAddPhotos() ? `<div class="row"><label class="btn small" for="itemPhoto">${p ? 'Change photo' : 'Add photo'}</label><input type="file" id="itemPhoto" accept="image/*" hidden data-photo="item" data-id="${esc(it.id)}"></div>` : ''}
+    ${it.group === 'livestock' || it.group === 'equipment' ? `<div class="row"><button class="btn small primary" type="button" data-action="care-open" data-ck="item:${esc(it.id)}">${it.group === 'equipment' ? 'Care and maintenance' : 'How to keep it'}</button></div>` : ''}
     <dl class="kv"><dt>Type</dt><dd>${esc(GROUPS[it.group].label)} · ${esc(typeLabel)}</dd>
       ${it.brand ? `<dt>${it.group === 'livestock' ? 'Species' : 'Model'}</dt><dd>${esc(it.brand)}</dd>` : ''}
       <dt>System</dt><dd>${esc((tankById(it.tank) || {}).name || '')}</dd>
@@ -9770,6 +10290,7 @@ function openSpecies(id){
     <p>${esc(s.note || 'Listed by name only; there’s no care guide for this species yet.')}</p>
     <fieldset><legend>With ${esc(tank.name)}</legend>${compatHtml(s, tank.id)}</fieldset>
     ${owned.length ? `<p class="small cal-ok">In your reef: ${owned.map(i => esc(i.name)).join(', ')}</p>` : ''}
+    <div class="row"><button class="btn small" type="button" data-action="care-open" data-ck="sp:${s.id}">Full care guide</button></div>
     <div class="form-actions"><button class="btn" type="button" data-action="species-wish" data-id="${s.id}">Add to wish list</button><button class="btn primary" type="button" data-action="species-add" data-id="${s.id}">Add to my reef</button></div>
     <p class="muted small">General guidance from common hobby references; individual animals vary.</p>
   </div>`);
@@ -10586,7 +11107,7 @@ const SEARCH_PAGES = [
   ['today', 'Today', 'due tasks summary home'], ['tasks', 'Tasks', 'schedule reminders calendar'], ['reef', 'My Reef / My Tank', 'livestock equipment foods supplements media'], ['charts', 'Charts', 'graphs parameters trends dosing analytics console animation'],
   ['timeline', 'Timeline', 'log history entries journal'], ['gallery', 'Photo gallery', 'pictures albums'], ['notes', 'Notes', ''], ['wishlist', 'Wish list', 'want buy'], ['expenses', 'Expenses', 'money spent cost receipts'],
   ['tools', 'Calculators', 'dosing water change salinity converter turnover'], ['library', 'Species library', 'fish corals invertebrates plants care guides'], ['guide', 'Food & supplement guide', 'feeding'],
-  ['display', 'Wall display', 'wall display tablet kiosk panel crestron dashboard tv screen full screen'], ['deblue', 'Blue-light photo fix', 'photo blue light fix color correct white balance deblue picture camera'], ['pests', 'Pests', 'pests pest aiptasia majano flatworm aefw red bugs nudibranch vermetid sundial sea spider bubble algae valonia cyano cyanobacteria dinos dinoflagellates hair algae bryopsis diatoms bristle worm fireworm crab mantis asterina'], ['light', 'Light & Flow', 'light lighting schedule led ati straton radion hydra kessil moon moonlight sunrise sunset spawning flow pump wavemaker reefwave gyre pulse tide'], ['report', 'Report for your AI', 'report export ai chatgpt gemini claude copilot grok download share summary week month year data analysis advice'], ['identify', 'Identify with camera', 'camera photo picture identify identification what is this fish coral pest equipment device scan'], ['cultures', 'Cultures', 'phytoplankton phyto copepods pods cocoa pods culture golden fats tisochrysis t-iso tetraselmis ocean pastures rhodomonas pigment power chaetoceros living glass tisbe tigriopus tigger apocyclops split water change'], ['layout', 'Equipment layout', 'plumbing sump drawing stocking'], ['hub', 'Devices hub', 'hydros apex hanna reefbeat camera kasa wyze eufy lights cameras live view power watts electricity'], ['procedures', 'Test kit procedures', 'timer steps'], ['emergency', 'Emergency & vacation', 'contacts sitter power outage generator vacation phone numbers'], ['newtank', 'New tank guide', 'cycle cycling setup ammonia nitrite beginner'], ['icp', 'ICP tests', 'icp lab triton ati fauna marin trace elements metals'],
+  ['display', 'Wall display', 'wall display tablet kiosk panel crestron dashboard tv screen full screen'], ['deblue', 'Blue-light photo fix', 'photo blue light fix color correct white balance deblue picture camera'], ['pests', 'Pests', 'pests pest aiptasia majano flatworm aefw red bugs nudibranch vermetid sundial sea spider bubble algae valonia cyano cyanobacteria dinos dinoflagellates hair algae bryopsis diatoms bristle worm fireworm crab mantis asterina'], ['light', 'Light & Flow', 'light lighting schedule led ati straton radion hydra kessil moon moonlight sunrise sunset spawning flow pump wavemaker reefwave gyre pulse tide'], ['report', 'Report for your AI', 'report export ai chatgpt gemini claude copilot grok download share summary week month year data analysis advice'], ['care', 'Care guide', 'care guide how to keep look after maintain maintenance clean tips last longer forum manufacturer recommendations coral fish invert equipment gear'], ['identify', 'Identify with camera', 'camera photo picture identify identification what is this fish coral pest equipment device scan'], ['cultures', 'Cultures', 'phytoplankton phyto copepods pods cocoa pods culture golden fats tisochrysis t-iso tetraselmis ocean pastures rhodomonas pigment power chaetoceros living glass tisbe tigriopus tigger apocyclops split water change'], ['layout', 'Equipment layout', 'plumbing sump drawing stocking'], ['hub', 'Devices hub', 'hydros apex hanna reefbeat camera kasa wyze eufy lights cameras live view power watts electricity'], ['procedures', 'Test kit procedures', 'timer steps'], ['emergency', 'Emergency & vacation', 'contacts sitter power outage generator vacation phone numbers'], ['newtank', 'New tank guide', 'cycle cycling setup ammonia nitrite beginner'], ['icp', 'ICP tests', 'icp lab triton ati fauna marin trace elements metals'],
 ];
 function openSearch(){
   openSheet('Search', `<div class="form">${field('Search the app', `<input type="search" id="gSearch" data-autofocus placeholder="Gear, livestock, tasks, notes, species…" autocomplete="off" enterkeyhint="search">`, 'gSearch')}<div class="ord-hint"><span>Not sure what something is?</span><a class="btn small" href="#identify" data-action="go-identify">Identify with camera</a></div><div id="gResults" class="search-res" role="region" aria-live="polite"><small class="muted">Searches everything you’ve added, your notes and contacts, ${fmtAmt(speciesPool().length)} species, ${fmtAmt(GEAR.length)} gear models and every page.</small></div></div>`);
@@ -11846,15 +12367,25 @@ async function idbClear(){ if (IDB.ok) { try { await idbReq('readwrite', st => s
 const aiCfg = () => { try { return JSON.parse(localStorage.getItem('bbr-ai') || 'null'); } catch (e) { return null; } };
 function bbrSetupAI(){ const c = aiCfg(); if (!c || !c.key) { if (APP.sample && APP.sample.__bbr) APP.sample = null; return; } APP.sample = {__bbr:true, limits:async () => ({images:true}), json:(prompt, o) => aiJson(prompt, o || {}, c)}; }
 async function blobToB64(b){ const u = new Uint8Array(await b.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
+function aiBody(c, content, web){ const b = {model:c.model || 'claude-sonnet-5-5', max_tokens:web ? 6000 : 4096, messages:[{role:'user', content}]}; if (web) b.tools = [{type:'web_search_20250305', name:'web_search', max_uses:4}]; return b; }
+function aiSources(blocks){
+  const src = [], seen = new Set(); let searched = false;
+  const add = (u, t) => { if (!u || seen.has(u) || !/^https?:/i.test(u)) return; seen.add(u); src.push({u, t:t || ''}); };
+  for (const b of blocks) if (b.type === 'text' && Array.isArray(b.citations)) for (const ci of b.citations) add(ci.url, ci.title);
+  for (const b of blocks) if (b.type === 'web_search_tool_result' && Array.isArray(b.content)) { searched = true; if (src.length < 4) for (const x of b.content) add(x.url, x.title); }
+  return {src:src.slice(0, 8), searched};
+}
 async function aiJson(prompt, o, c){
   const content = [];
   for (const img of (o.images || [])) { if (!(img instanceof Blob)) continue; const type = /^image\/(jpeg|png|gif|webp)$/.test(img.type) ? img.type : 'image/jpeg'; content.push({type:'image', source:{type:'base64', media_type:type, data:await blobToB64(img)}}); }
   content.push({type:'text', text:prompt + '\n\nAnswer with one JSON object only, no other text.'});
-  let r; try { r = await fetch('https://api.anthropic.com/v1/messages', {method:'POST', headers:{'content-type':'application/json', 'x-api-key':c.key, 'anthropic-version':'2023-06-01', 'anthropic-dangerous-direct-browser-access':'true'}, body:JSON.stringify({model:c.model || 'claude-sonnet-5-5', max_tokens:4096, messages:[{role:'user', content}]})}); }
+  let r; try { r = await fetch('https://api.anthropic.com/v1/messages', {method:'POST', headers:{'content-type':'application/json', 'x-api-key':c.key, 'anthropic-version':'2023-06-01', 'anthropic-dangerous-direct-browser-access':'true'}, body:JSON.stringify(aiBody(c, content, o.web))}); }
   catch (e) { throw {code:'offline', message:'Couldn’t reach Anthropic. Check your connection.'}; }
+  if (!r.ok && o.web && r.status === 400) { o = {...o, web:false}; try { r = await fetch('https://api.anthropic.com/v1/messages', {method:'POST', headers:{'content-type':'application/json', 'x-api-key':c.key, 'anthropic-version':'2023-06-01', 'anthropic-dangerous-direct-browser-access':'true'}, body:JSON.stringify(aiBody(c, content, false))}); } catch (e) { throw {code:'offline', message:'Couldn’t reach Anthropic. Check your connection.'}; } }
   if (!r.ok) { let m = ''; try { const j = await r.json(); m = j && j.error && j.error.message; } catch (e) {} throw {code:r.status === 401 ? 'bad_key' : r.status === 429 ? 'rate_limited' : 'ai_error', message:r.status === 401 ? 'Anthropic didn’t accept the API key in Settings → AI features.' : (m || 'Anthropic answered ' + r.status)}; }
   const j = await r.json(); const txt = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
-  try { return JSON.parse(txt); } catch (e) {} const m = txt.match(/\{[\s\S]*\}/); if (m) { try { return JSON.parse(m[0]); } catch (e) {} }
+  const fin = x => { if (o.web && x && typeof x === 'object') { const w = aiSources(j.content || []); x.__sources = w.src; x.__web = w.searched; } return x; };
+  try { return fin(JSON.parse(txt)); } catch (e) {} const m = txt.match(/\{[\s\S]*\}/); if (m) { try { return fin(JSON.parse(m[0])); } catch (e) {} }
   throw {code:'bad_json', message:'The AI reply couldn’t be read. Try again.'};
 }
 function blobDownload(filename, data){
@@ -14144,7 +14675,7 @@ document.addEventListener('scroll', e => { const t = e.target; if (t && t.matche
 window.addEventListener('resize', updateRowFades);
 try { new MutationObserver(updateRowFades).observe(document.body, {childList:true, subtree:true}); } catch (e) {}
 
-Object.assign(ACTIONS, V13_ACTIONS); Object.assign(FORMS, V13_FORMS); Object.assign(ACTIONS, BK_ACTIONS); Object.assign(FORMS, BK_FORMS);
+Object.assign(ACTIONS, V13_ACTIONS); Object.assign(FORMS, V13_FORMS); Object.assign(ACTIONS, BK_ACTIONS); Object.assign(ACTIONS, CARE_ACTIONS); Object.assign(FORMS, BK_FORMS);
 bbrBoot();
 updateRowFades();
 </script>
