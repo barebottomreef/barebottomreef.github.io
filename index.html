@@ -1603,6 +1603,99 @@ html.wall #main{max-width:none;padding:0}
 .care-note{display:block;margin-top:6px}
 .care-src{display:grid;gap:4px;margin-top:10px;font-size:.88rem}
 .care-src a{color:var(--accent);word-break:break-word}
+html.intro-open,html.intro-open body{overflow:hidden}
+.intro,.wb{position:fixed;inset:0;z-index:300;display:grid;place-items:center;color:#fff;opacity:0;transition:opacity .45s ease;overflow:hidden;background:#061428}
+.intro.in,.wb.in{opacity:1}.intro.out,.wb.out{opacity:0;pointer-events:none}
+.ocean{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.oc-bg{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% -10%,#1b6f9c 0%,#0d3b66 35%,#081f3d 70%,#040c1e 100%)}
+.oc-caustic{position:absolute;inset:-50%;background:radial-gradient(circle at 20% 30%,rgba(140,220,255,.10) 0 6%,transparent 7%) 0 0/140px 120px,radial-gradient(circle at 70% 60%,rgba(140,220,255,.08) 0 5%,transparent 6%) 0 0/180px 150px;animation:ocCaus 26s linear infinite;opacity:.8;will-change:transform}
+@keyframes ocCaus{to{transform:translate3d(140px,120px,0)}}
+.oc-rays span{position:absolute;top:-20%;left:var(--x);width:16%;height:120%;background:linear-gradient(180deg,rgba(190,240,255,.30),rgba(190,240,255,0) 75%);transform-origin:50% 0;transform:rotate(var(--r));animation:ocRay var(--d) ease-in-out infinite alternate;will-change:transform,opacity}
+@keyframes ocRay{0%{opacity:.25;transform:rotate(var(--r)) translateX(-10px)}100%{opacity:.6;transform:rotate(calc(var(--r) + 4deg)) translateX(14px)}}
+.oc-bubbles i{position:absolute;bottom:-20px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(255,255,255,.15) 40%,rgba(255,255,255,.05) 70%);box-shadow:inset 0 0 2px rgba(255,255,255,.6);animation:ocBub var(--d) linear var(--dl) infinite;will-change:transform,opacity}
+@keyframes ocBub{0%{transform:translate3d(0,0,0);opacity:0}8%{opacity:.85}100%{transform:translate3d(var(--dx),-115vh,0);opacity:0}}
+.oc-snow i{position:absolute;left:var(--x);top:var(--y);width:2px;height:2px;border-radius:50%;background:#dff6ff;opacity:var(--o);animation:ocSnow var(--d) linear var(--dl) infinite}
+@keyframes ocSnow{0%{transform:translate3d(0,-10vh,0)}100%{transform:translate3d(20px,30vh,0)}}
+.oc-fish{position:absolute;left:0;width:64px;height:32px;opacity:.85;animation:ocFish 28s linear infinite;will-change:transform}
+.oc-fish.f1{top:30%;animation-duration:30s;animation-delay:-6s}
+.oc-fish.f2{top:52%;width:44px;height:22px;animation-duration:24s;animation-delay:-16s}
+.oc-fish.f3{top:18%;width:36px;height:18px;animation-duration:36s;animation-delay:-25s;opacity:.6}
+@keyframes ocFish{0%{transform:translate3d(-20vw,0,0)}50%{transform:translate3d(55vw,-18px,0)}100%{transform:translate3d(120vw,6px,0)}}
+.oc-tail{transform-box:fill-box;transform-origin:100% 50%;animation:ocTail .45s ease-in-out infinite alternate}
+@keyframes ocTail{from{transform:scaleY(.75)}to{transform:scaleY(1.1)}}
+.oc-reef{position:absolute;left:0;right:0;bottom:0;width:100%;height:34%}
+.oc-blade,.oc-coral{transform-box:fill-box;transform-origin:50% 100%;animation:ocSway var(--d,7s) ease-in-out infinite alternate}
+.oc-coral.c2{--d:8.5s}.oc-coral.c3{--d:6s}
+@keyframes ocSway{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+.oc-vignette{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 50%,rgba(2,8,20,.6) 100%)}
+.ocean.calm .oc-rays span{opacity:.3}
+.intro-body{position:relative;z-index:1;width:min(440px,92vw);display:grid;justify-items:center;text-align:center;gap:10px;padding:24px 0 calc(24px + env(safe-area-inset-bottom))}
+.intro-skip{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;z-index:2;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:8px 18px;min-height:44px;font:inherit;font-weight:600;cursor:pointer}
+.intro-logo .bbr-logo{width:min(118px,28vw);height:auto;filter:drop-shadow(0 10px 30px rgba(34,199,169,.35))}
+.bbr-logo.anim{animation:lgIn .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lgIn{from{transform:scale(.6) translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.bbr-logo .lg-needle{transform-box:view-box;transform-origin:50px 50px}
+.bbr-logo.anim .lg-needle{animation:lgNeedle 1.6s cubic-bezier(.3,1.4,.4,1) .3s both}
+@keyframes lgNeedle{from{transform:rotate(-115deg)}to{transform:rotate(0)}}
+.bbr-logo.anim .lg-arc{stroke-dasharray:170;stroke-dashoffset:170;animation:lgArc 1.4s ease .2s forwards}
+@keyframes lgArc{to{stroke-dashoffset:0}}
+.bbr-logo .lg-dot{animation:lgDot 2.4s ease-in-out infinite}
+@keyframes lgDot{0%,100%{opacity:.55}50%{opacity:1}}
+.intro-title{margin:4px 0 0;font-size:clamp(1.9rem,8vw,2.6rem);letter-spacing:.02em;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.4);animation:inUp .7s ease .35s both}
+.intro-tag{margin:0;color:#cfe9ff;font-size:1.05rem;animation:inUp .7s ease .5s both}
+@keyframes inUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.intro-cards{position:relative;width:100%;height:140px;margin-top:10px;animation:inUp .7s ease .65s both}
+.intro-card{position:absolute;inset:0;display:flex;gap:14px;align-items:center;text-align:left;padding:16px 18px;border-radius:20px;background:rgba(8,26,52,.6);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 40px rgba(0,0,0,.3);opacity:0;transform:translateX(30px) scale(.98);transition:opacity .45s ease,transform .45s ease}
+.intro-card.on{opacity:1;transform:none}
+.intro-card .gi{flex:none;width:52px;height:52px;border-radius:16px}
+.intro-card .gi svg{width:28px;height:28px}
+.intro-card h2{margin:0 0 4px;font-size:1.12rem;color:#fff;text-transform:none;letter-spacing:0}
+.intro-card p{margin:0;color:#d5e6f5;font-size:.95rem;line-height:1.4}
+.intro-dots{display:flex;gap:2px;margin:2px 0}
+.intro-dots button{width:26px;height:26px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.intro-dots button::before{content:'';width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.4);transition:width .3s,background .3s}
+.intro-dots button[aria-selected=true]::before{width:22px;background:#fff}
+.intro-go{min-width:230px;min-height:52px;font-size:1.05rem;margin-top:4px;animation:inUp .7s ease .8s both}
+.intro-foot{color:#a9c7e4;animation:inUp .7s ease .9s both}
+.wb-card{position:relative;z-index:1;width:min(400px,90vw);display:grid;justify-items:center;text-align:center;gap:10px;padding:28px 22px 22px;border-radius:26px;background:rgba(8,24,48,.62);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.4);transform:translateY(16px) scale(.98);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.wb.in .wb-card{transform:none}
+.wb-logo .bbr-logo{width:84px;height:auto}
+.wb-card h1{margin:4px 0 0;font-size:clamp(1.45rem,6.4vw,1.9rem);line-height:1.2;color:#fff;text-transform:none;letter-spacing:0}
+.wb-sub{margin:0;color:#cfe9ff;font-size:1.02rem}
+.wb-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0}
+.wb-chip{padding:6px 11px;border-radius:999px;font-size:.86rem;font-weight:600;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.wb-chip.ok{background:rgba(34,199,169,.22);border-color:rgba(34,199,169,.55)}
+.wb-chip.warn{background:rgba(250,176,5,.2);border-color:rgba(250,176,5,.55)}
+.wb-chip.bad{background:rgba(250,82,82,.22);border-color:rgba(250,82,82,.6)}
+.wb-acts{display:grid;gap:8px;width:100%;margin-top:4px}
+.wb-acts .btn{min-height:50px;width:100%;justify-content:center}
+.wb .btn.ghost{color:#fff;border-color:rgba(255,255,255,.32);background:transparent}
+.wb-meta{color:#a9c7e4}
+@media (prefers-reduced-motion:reduce){.ocean *,.intro *,.wb *{animation:none !important;transition:none !important}.intro-card{transition:none}.bbr-logo.anim .lg-arc{stroke-dashoffset:0}}
+.tc-card{display:grid;gap:12px}
+.tc-top{display:flex;align-items:center;gap:12px}
+.tc-ring{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#22c7a9 calc(var(--p) * 1%),var(--line) 0);position:relative;font-weight:700;font-size:.85rem}
+.tc-ring::before{content:'';position:absolute;inset:5px;border-radius:50%;background:var(--surface)}
+.tc-ring span{position:relative}
+.tc-tt{flex:1;display:grid;min-width:0}
+.tc-tt small{color:var(--muted)}
+.tc-list{display:grid;gap:6px}
+.tc-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;min-height:54px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;font:inherit;cursor:pointer;transition:background .2s,border-color .2s}
+.tc-box{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;transition:background .2s,border-color .2s}
+.tc-box svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s}
+.tc-row.done{border-color:rgba(34,199,169,.55);background:rgba(34,199,169,.10)}
+.tc-row.done .tc-box{background:#22c7a9;border-color:#22c7a9}
+.tc-row.done .tc-box svg{opacity:1;transform:none}
+.tc-row.done .tc-txt b{color:var(--muted)}
+.tc-txt{display:grid;min-width:0}
+.tc-txt small{color:var(--muted);font-size:.85rem;line-height:1.35}
+.tc-clist{display:grid;gap:6px}
+.tc-ci{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px}
+.tc-sw{flex:1;display:flex;gap:10px;align-items:center;cursor:pointer;min-width:0}
+.tc-sw input{width:22px;height:22px;flex:none;accent-color:#22c7a9}
+.tc-sw span{display:grid;min-width:0}.tc-sw small{color:var(--muted);font-size:.82rem}
+.tc-cb{display:flex;gap:4px;flex:none}
+.tc-cb .icon-btn{width:40px;height:40px}
 </style>
 </head>
 <body>
@@ -4611,7 +4704,7 @@ function render(){
   document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.tab === tab) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   const m = $('#main');
   const note = APP.note ? `<div class="note">${esc(APP.note)}</div>` : '';
-  if (!S.config) { m.innerHTML = note + (APP.loaded ? viewSetup() : viewLoading()); bkAfter(); return; }
+  if (!S.config) { m.innerHTML = note + (APP.loaded ? viewSetup() : viewLoading()); bkAfter(); b26After(); return; }
   if (ANIM.list.length) animStop();
   CHARTS = {};
   const views = {devlogs:viewDevlogs, display:viewDisplay, deblue:viewDeblue, pests:viewPests, light:viewLight, report:viewReport, identify:viewIdentify, care:viewCare, cultures:viewCultures, today:viewToday, tasks:viewTasks, reef:viewReef, charts:viewCharts, more:viewMore, timeline:viewTimeline, gallery:viewGallery, notes:viewNotes, wishlist:viewWish, expenses:viewExpenses, tools:viewTools, library:viewLibrary, procedures:viewProcedures, layout:viewLayout, guide:viewGuide, hub:viewHub, emergency:viewEmergency, newtank:viewNewTank, icp:viewIcp, sensors:viewSensors};
@@ -4777,6 +4870,7 @@ function viewToday(){
     <div class="sec-head"><h2>Today’s tasks</h2><a class="small" href="#tasks">All tasks</a></div>
     ${today.length ? list(today) : `<div class="empty"><span>${soon.length ? `Nothing else due today. Next up: <b>${esc(soon[0].title)}</b>, ${relDue(parseLocal(soon[0].nextDue)).label.toLowerCase()}.` : 'No tasks yet. Add gear, livestock or supplements under My Reef and pick the reminders you want.'}</span></div>`}
   </section>`)}
+  ${W('check', tankCheckHtml(tank))}
   ${W('water', `<section class="section">
     <div class="sec-head"><h2>Water chemistry <span class="sweep-lab" id="sweepLab" aria-live="off"></span></h2><span class="sec-acts"><button class="btn small" type="button" data-action="hub-capture">Read a screenshot</button><button class="btn small" type="button" data-action="log-test">Log a test</button><button class="btn small" type="button" data-action="chem-share">Share</button></span></div>
     <div class="vials">${params.map(p => vialTile(p, tank)).join('')}</div>
@@ -7328,6 +7422,7 @@ var MIG = {save:false};
 try { if (!localStorage.getItem('reef-fs21')) { localStorage.setItem('reef-fs21', '1'); if (localStorage.getItem('reef-fs') === 's') { localStorage.removeItem('reef-fs'); document.documentElement.removeAttribute('data-fs'); } } } catch (e) {}
 function b21After(){
   bkAfter();
+  b26After();
   if (MIG.save) { MIG.save = false; setTimeout(() => { if (S.config) saveConfig(); }, 0); }
   if (ROUTE === 'identify' && aiNeedKey() && !APP.aiPrompted) { APP.aiPrompted = true; setTimeout(() => { if (ROUTE === 'identify' && !sheetOpen()) openAiKeyPrompt('Identifying fish, corals and pests from a photo'); }, 60); }
   if (ROUTE === 'layout' && document.querySelector('.eq3d-coach')) setTimeout(eqHintHide, 6500);
@@ -7348,6 +7443,336 @@ if (IN_APP) {
   if (!navigator.share) { try { navigator.share = d => { BBRApp.share((d && d.title) || '', [d && d.text, d && d.url].filter(Boolean).join('\n')); return Promise.resolve(); }; } catch (e) {} }
 }
 window.bbrBack = () => { try { if (sheetOpen()) { closeSheet(); return true; } } catch (e) {} return false; };
+
+/* =========================================================
+   Intro (animated, introduces the app), Welcome back (when the app is
+   opened again), and the Tank check: a customizable daily look-over that
+   also feeds the Android home screen widget.
+   ========================================================= */
+function bbrLogoSvg(anim){
+  const ticks = [-120, -90, -60, -30, 0, 30, 60, 90, 120].map(a => { const r = Math.PI * (a - 90) / 180; const x1 = 50 + 30 * Math.cos(r), y1 = 50 + 30 * Math.sin(r), x2 = 50 + 34 * Math.cos(r), y2 = 50 + 34 * Math.sin(r); return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`; }).join('');
+  return `<svg class="bbr-logo${anim ? ' anim' : ''}" viewBox="0 0 100 100" role="img" aria-label="BBR Console">
+    <defs><linearGradient id="lgArc" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#22c7a9"/><stop offset=".55" stop-color="#4aa3df"/><stop offset="1" stop-color="#7c83ff"/></linearGradient>
+    <radialGradient id="lgBg" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="#26307a"/><stop offset="1" stop-color="#0f1640"/></radialGradient></defs>
+    <rect x="2" y="2" width="96" height="96" rx="24" fill="url(#lgBg)"/>
+    <path class="lg-arc" d="M24.1 65 A30 30 0 1 1 75.9 65" fill="none" stroke="url(#lgArc)" stroke-width="7" stroke-linecap="round"/>
+    <g stroke="#c9d3ff" stroke-width="1.6" stroke-linecap="round" opacity=".7">${ticks}</g>
+    <g class="lg-needle"><line x1="50" y1="50" x2="62" y2="33" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+    <circle cx="50" cy="50" r="4.2" fill="#fff"/>
+    <circle class="lg-dot" cx="70.5" cy="27" r="3" fill="#e8fbff"/>
+    <text x="50" y="80" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-weight="800" font-size="17" fill="#fff" letter-spacing=".5">BBR</text>
+    <path d="M30 88 q5 -3 10 0 t10 0 t10 0 t10 0" fill="none" stroke="#22c7a9" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+}
+function oceanHtml(calm){
+  const rnd = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
+  const bubbles = Array.from({length:calm ? 10 : 18}, () => `<i style="--x:${rnd(2, 98)}%;--s:${rnd(4, 14)}px;--d:${rnd(7, 15)}s;--dl:-${rnd(0, 15)}s;--dx:${rnd(-30, 30)}px"></i>`).join('');
+  const snow = Array.from({length:calm ? 14 : 26}, () => `<i style="--x:${rnd(0, 100)}%;--y:${rnd(0, 100)}%;--d:${rnd(14, 30)}s;--dl:-${rnd(0, 30)}s;--o:${rnd(.25, .7)}"></i>`).join('');
+  const fish = (cls, c1, c2) => `<svg class="oc-fish ${cls}" viewBox="0 0 64 32" aria-hidden="true"><path class="oc-tail" d="M12 16 L0 6 L3 16 L0 26 Z" fill="${c2}"/><ellipse cx="34" cy="16" rx="24" ry="11" fill="${c1}"/><path d="M28 6 q8 -6 16 0" fill="${c2}"/><circle cx="50" cy="13" r="2.2" fill="#0b1b33"/></svg>`;
+  const blade = (x, h, d, c) => `<path class="oc-blade" style="--d:${d}s" d="M${x} 200 C ${x - 6} ${200 - h * .4}, ${x + 8} ${200 - h * .7}, ${x + 2} ${200 - h}" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  return `<div class="ocean${calm ? ' calm' : ''}" aria-hidden="true">
+    <div class="oc-bg"></div><div class="oc-caustic"></div>
+    <div class="oc-rays"><span style="--r:-18deg;--x:12%;--d:9s"></span><span style="--r:-8deg;--x:34%;--d:12s"></span><span style="--r:6deg;--x:58%;--d:10s"></span><span style="--r:16deg;--x:80%;--d:14s"></span></div>
+    <div class="oc-snow">${snow}</div>
+    ${fish('f1', '#ffd43b', '#fab005')}${fish('f2', '#4dabf7', '#1c7ed6')}${calm ? '' : fish('f3', '#ff8787', '#f03e3e')}
+    <div class="oc-bubbles">${bubbles}</div>
+    <svg class="oc-reef" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice">
+      <g opacity=".55">${blade(30, 120, 5.5, '#1f7a6a')}${blade(48, 90, 6.5, '#2b8a3e')}${blade(330, 130, 6, '#1f7a6a')}${blade(352, 95, 5, '#2f9e44')}${blade(372, 115, 7, '#1f7a6a')}</g>
+      <path d="M0 200 V170 Q40 150 80 165 T170 160 T260 168 T340 155 T400 165 V200 Z" fill="#081a33"/>
+      <g class="oc-coral" fill="#7c3aed" opacity=".85"><path d="M110 170 c-4 -20 -16 -26 -12 -40 c3 10 8 14 10 4 c2 12 10 10 8 -2 c6 10 4 26 -2 38 z"/></g>
+      <g class="oc-coral c2" fill="#e8590c" opacity=".8"><path d="M250 168 c0 -16 -10 -22 -8 -34 c4 8 8 8 8 0 c4 8 10 8 10 0 c3 12 -2 24 -6 34 z"/></g>
+      <g fill="#0c8599" opacity=".7"><circle cx="190" cy="160" r="9"/><circle cx="202" cy="156" r="7"/><circle cx="178" cy="157" r="6"/></g>
+      <g class="oc-coral c3" fill="#f06595" opacity=".75"><path d="M300 162 q-6 -18 4 -28 q-2 12 6 14 q4 -12 12 -10 q-8 8 -4 22 z"/></g>
+    </svg>
+    <div class="oc-vignette"></div>
+  </div>`;
+}
+
+/* Intro */
+const INTRO_CARDS = [
+  ['test', 'Log tests in seconds', 'Track alkalinity, calcium, nitrate and more, and spot drift before it turns into a problem.'],
+  ['tasks', 'Never miss a task', 'Dosing, feeding and maintenance reminders, on your phone and your calendar.'],
+  ['identify', 'Identify anything', 'Snap a fish, coral, pest or piece of gear to find out what it is.'],
+  ['care', 'Care guides', 'How to keep every animal and look after your gear, checked against your own water.'],
+  ['chart', 'All your data in one place', 'Charts, plus logs from Red Sea, Hydros, Apex and Hanna gear.'],
+  ['emergency', 'Ready for anything', 'Emergency steps, a sitter sheet, a 3D tank plan and backups.'],
+];
+const INTRO = {i:0, timer:0, hold:0};
+function introSeen(){ try { if (localStorage.getItem('bbr-intro-seen')) return true; } catch (e) {} return !!(S.config && S.config.prefs && S.config.prefs.introSeen); }
+function introMark(){ try { localStorage.setItem('bbr-intro-seen', '1'); } catch (e) {} if (S.config) { S.config.prefs.introSeen = 1; saveConfig(); } }
+function openIntro(){
+  if ($('#intro')) return;
+  closeWelcomeBack(true);
+  INTRO.i = 0;
+  const local = !S.config || APP.mode !== 'cloud';
+  const el = document.createElement('div');
+  el.id = 'intro'; el.className = 'intro'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', `Welcome to ${APP_NAME}`);
+  el.innerHTML = `${oceanHtml(false)}
+    <button class="intro-skip" type="button" data-action="intro-close">Skip</button>
+    <div class="intro-body">
+      <div class="intro-logo">${bbrLogoSvg(true)}</div>
+      <h1 class="intro-title">${APP_NAME}</h1>
+      <p class="intro-tag">Your reef, steady and thriving.</p>
+      <div class="intro-cards" id="introCards" aria-live="polite">${INTRO_CARDS.map(([ic, t, d], i) => `<div class="intro-card${i === 0 ? ' on' : ''}" data-i="${i}" aria-hidden="${i === 0 ? 'false' : 'true'}">${gIcon(ic)}<div><h2>${t}</h2><p>${d}</p></div></div>`).join('')}</div>
+      <div class="intro-dots" role="tablist" aria-label="Features">${INTRO_CARDS.map((c, i) => `<button type="button" role="tab" data-action="intro-go" data-i="${i}" aria-label="${esc(c[1])}" aria-selected="${i === 0}"></button>`).join('')}</div>
+      <button class="btn primary intro-go" type="button" data-action="intro-close">${S.config ? 'Let’s go' : 'Get started'}</button>
+      <small class="intro-foot">Free · No ads · Your data stays ${local ? 'on your device' : 'in your Claude account'}</small>
+    </div>`;
+  document.body.appendChild(el);
+  document.documentElement.classList.add('intro-open');
+  requestAnimationFrame(() => el.classList.add('in'));
+  introTick();
+  let x0 = null;
+  el.addEventListener('pointerdown', e => { x0 = e.clientX; INTRO.hold = Date.now() + 10000; });
+  el.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) introGo(INTRO.i + (dx < 0 ? 1 : -1)); });
+  setTimeout(() => { const b = el.querySelector('.intro-go'); if (b) b.focus({preventScroll:true}); }, 400);
+}
+function introGo(i){
+  const el = $('#intro'); if (!el) return;
+  const n = INTRO_CARDS.length; INTRO.i = (i + n) % n;
+  el.querySelectorAll('.intro-card').forEach(c => { const on = +c.dataset.i === INTRO.i; c.classList.toggle('on', on); c.setAttribute('aria-hidden', on ? 'false' : 'true'); });
+  el.querySelectorAll('.intro-dots button').forEach(b => b.setAttribute('aria-selected', String(+b.dataset.i === INTRO.i)));
+}
+function introTick(){ clearTimeout(INTRO.timer); INTRO.timer = setTimeout(() => { if (!$('#intro')) return; if (Date.now() > INTRO.hold) introGo(INTRO.i + 1); introTick(); }, 4500); }
+function closeIntro(){
+  const el = $('#intro'); if (!el) return;
+  clearTimeout(INTRO.timer); introMark();
+  el.classList.remove('in'); el.classList.add('out');
+  document.documentElement.classList.remove('intro-open');
+  setTimeout(() => el.remove(), 450);
+  APP.wbDone = true; wbStamp();
+}
+
+/* Welcome back */
+const WB_MSGS = {
+  steady:['Welcome back{, name}!', 'Let’s keep your {reef} steady.'],
+  good:['Good to see you again{, name}.', 'Here’s where your tank stands.'],
+  missed:['Welcome back{, name}!', 'Your {reef} missed you.'],
+  ready:['Hey{ name}, ready to check on the tank?', 'Here’s what’s waiting for you.'],
+  pickup:['Welcome back{, name}.', 'Let’s pick up where you left off.'],
+  stable:['Back at it{, name}!', 'Stability starts here.'],
+  help:['Welcome back{, name}.', 'How can I help with your tank today?'],
+  time:['Good {daypart}{, name}.', 'Let’s check on your {reef}.'],
+};
+const WB_LABELS = [['steady', 'Welcome back! Let’s keep your reef steady.'], ['good', 'Good to see you again. Here’s where your tank stands.'], ['missed', 'Welcome back! Your reef missed you.'], ['ready', 'Hey, ready to check on the tank?'], ['pickup', 'Welcome back. Let’s pick up where you left off.'], ['stable', 'Back at it! Stability starts here.'], ['help', 'Welcome back. How can I help with your tank today?'], ['time', 'Good morning (or afternoon, evening). Let’s check on your reef.'], ['surprise', 'Surprise me: a different one each time']];
+function wbMode(){ const m = S.config && S.config.prefs.wbMode; return m === 'off' || m === 'daily' ? m : 'every'; }
+function wbStamp(){ try { localStorage.setItem('bbr-last-seen', String(Date.now())); } catch (e) {} }
+function wbText(){
+  const p = S.config.prefs; let k = p.wbMsg in WB_MSGS ? p.wbMsg : p.wbMsg === 'surprise' ? 'surprise' : 'steady';
+  if (k === 'surprise') { const ks = Object.keys(WB_MSGS); let last = ''; try { last = localStorage.getItem('bbr-wb-last') || ''; } catch (e) {} const pool = ks.filter(x => x !== last); k = pool[Math.floor(Math.random() * pool.length)]; try { localStorage.setItem('bbr-wb-last', k); } catch (e) {} }
+  const name = String(p.userName || '').trim().slice(0, 40);
+  const h = new Date().getHours(); const day = h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening';
+  const reef = waterOf(activeTank().id) === 'Marine' ? 'reef' : 'tank';
+  const fill = s => s.replace('{, name}', name ? `, ${name}` : '').replace('{ name}', name ? ` ${name}` : '').replace('{daypart}', day).replace('{reef}', reef);
+  return {h:fill(WB_MSGS[k][0]), s:fill(WB_MSGS[k][1]), k};
+}
+function wbStatus(){
+  const tank = activeTank(); const sod = startOfDay(new Date()), eod = addDays(sod, 1);
+  const tasks = liveTasks(); const past = groupTasks(tasks.filter(t => parseLocal(t.nextDue) < sod)).length; const today = groupTasks(tasks.filter(t => { const d = parseLocal(t.nextDue); return d >= sod && d < eod; })).length;
+  const last = entriesFor(tank.id, null, null, 'test').pop(); const days = last ? Math.floor((sod - startOfDay(parseLocal(last.at))) / 86400000) : null;
+  const off = getParams(tank.id).map(p => ({p, r:latestReading(tank.id, p.key)})).filter(x => x.r.v != null && status(x.p, x.r.v).cls !== 'ok');
+  const tc = tcState(tank);
+  const chips = [];
+  if (past) chips.push(['bad', `${past} past due`]);
+  if (today) chips.push(['', `${today} due today`]);
+  if (!past && !today) chips.push(['ok', 'No tasks due today']);
+  chips.push(days === null ? ['warn', 'No tests yet'] : [days > 7 ? 'warn' : '', days === 0 ? 'Tested today' : days === 1 ? 'Last test yesterday' : `Last test ${days} days ago`]);
+  off.slice(0, 2).forEach(x => chips.push(['warn', `${x.p.short} ${status(x.p, x.r.v).label.toLowerCase()}`]));
+  if (tc.items.length) chips.push([tc.n >= tc.items.length ? 'ok' : '', `Tank check ${tc.n}/${tc.items.length}`]);
+  const act = past || today ? ['tasks', 'See today’s tasks'] : days === null || days > 3 ? ['test', 'Log a test'] : tc.items.length && tc.n < tc.items.length ? ['check', 'Do the tank check'] : ['today', 'Open my tank'];
+  return {chips, act, tank};
+}
+function wbShouldShow(){
+  if (!S.config || !APP.loaded || APP.wbDone || $('#intro') || $('#wb')) return false;
+  if (wbMode() === 'off') return false;
+  try { if (sessionStorage.getItem('bbr-wb')) return false; } catch (e) {}
+  let last = 0; try { last = +localStorage.getItem('bbr-last-seen') || 0; } catch (e) {}
+  if (!last) return false; // first visit on this device
+  if (Date.now() - last < 2 * 60000) return false; // just reloaded
+  if (wbMode() === 'daily') { let d = ''; try { d = localStorage.getItem('bbr-wb-day') || ''; } catch (e) {} if (d === todayStr()) return false; }
+  return true;
+}
+function openWelcomeBack(preview){
+  if ($('#wb')) return;
+  APP.wbDone = true;
+  try { sessionStorage.setItem('bbr-wb', '1'); localStorage.setItem('bbr-wb-day', todayStr()); } catch (e) {}
+  const t = wbText(), st = wbStatus();
+  const now = new Date();
+  const el = document.createElement('div');
+  el.id = 'wb'; el.className = 'wb'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'wbH');
+  el.innerHTML = `${oceanHtml(true)}
+    <div class="wb-card">
+      <div class="wb-logo">${bbrLogoSvg(true)}</div>
+      <h1 id="wbH">${esc(t.h)}</h1>
+      <p class="wb-sub">${esc(t.s)}</p>
+      <div class="wb-chips">${st.chips.map(([c, l]) => `<span class="wb-chip ${c}">${esc(l)}</span>`).join('')}</div>
+      <div class="wb-acts"><button class="btn primary" type="button" data-action="wb-go" data-to="${st.act[0]}">${st.act[1]}</button><button class="btn ghost" type="button" data-action="wb-close">${preview ? 'Close preview' : 'Just looking'}</button></div>
+      <small class="wb-meta">${esc(st.tank.name)} · ${now.toLocaleDateString([], {weekday:'long', month:'short', day:'numeric'})}</small>
+    </div>`;
+  document.body.appendChild(el);
+  document.documentElement.classList.add('intro-open');
+  requestAnimationFrame(() => el.classList.add('in'));
+  el.addEventListener('click', e => { if (e.target === el) closeWelcomeBack(); });
+  setTimeout(() => { const b = el.querySelector('.wb-acts .btn'); if (b) b.focus({preventScroll:true}); }, 400);
+}
+function closeWelcomeBack(now){
+  const el = $('#wb'); if (!el) return;
+  if (now) { el.remove(); document.documentElement.classList.remove('intro-open'); return; }
+  el.classList.remove('in'); el.classList.add('out'); document.documentElement.classList.remove('intro-open');
+  setTimeout(() => el.remove(), 400);
+}
+function wbGo(to){
+  closeWelcomeBack();
+  if (to === 'test') { setTimeout(() => ACTIONS['log-test'] && ACTIONS['log-test']($('[data-action=log-test]') || document.body), 250); return; }
+  if (to === 'tasks' || to === 'check' || to === 'today') {
+    if (ROUTE !== 'today') location.hash = '#today';
+    setTimeout(() => { const s = document.querySelector(to === 'tasks' ? '[data-sid="tasks"]' : to === 'check' ? '[data-sid="check"]' : '.summary'); if (s) s.scrollIntoView({behavior:'smooth', block:'start'}); }, 350);
+  }
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) wbStamp(); });
+window.addEventListener('pagehide', wbStamp);
+setInterval(() => { if (!document.hidden) wbStamp(); }, 60000);
+document.addEventListener('keydown', e => {
+  if ($('#intro')) { if (e.key === 'Escape') closeIntro(); else if (e.key === 'ArrowRight') { INTRO.hold = Date.now() + 10000; introGo(INTRO.i + 1); } else if (e.key === 'ArrowLeft') { INTRO.hold = Date.now() + 10000; introGo(INTRO.i - 1); } }
+  else if ($('#wb') && e.key === 'Escape') closeWelcomeBack();
+});
+function b26After(){
+  if (!APP.loaded) return;
+  if (!APP.b26Boot) {
+    APP.b26Boot = true;
+    const o = S.config && S.config.order && S.config.order.today; if (o && o.length && !o.includes('check')) { const i = o.indexOf('tasks'); o.splice(i >= 0 ? i + 1 : 1, 0, 'check'); saveConfig(); }
+    if (!introSeen()) { setTimeout(() => { if (!introSeen()) openIntro(); }, 150); }
+    else if (wbShouldShow()) setTimeout(() => { if (wbShouldShow()) openWelcomeBack(); }, 150);
+    else wbStamp();
+    tcPull();
+  }
+  tcPush();
+}
+function welcomeBlock(){
+  const p = S.config.prefs;
+  return `<div class="settings-block" id="wbBlock"><h3>Welcome screens</h3>
+    <p class="small muted" style="margin:0 0 8px">A Welcome back screen when you open ${APP_NAME} again, with what needs doing.</p>
+    <div class="seg" role="group" aria-label="Show Welcome back">${[['every', 'Every time'], ['daily', 'Once a day'], ['off', 'Off']].map(([k, l]) => `<button type="button" data-action="wb-mode" data-v="${k}" aria-pressed="${wbMode() === k}">${l}</button>`).join('')}</div>
+    <form class="form" data-form="wb-set" style="margin-top:10px"><div class="grid2">
+      ${field('Greeting', `<select name="msg" id="wb-msg">${WB_LABELS.map(([k, l]) => `<option value="${k}"${(p.wbMsg || 'steady') === k ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`, 'wb-msg')}
+      ${field('Your first name (optional)', `<input name="name" id="wb-name" value="${esc(p.userName || '')}" maxlength="40" autocomplete="given-name" placeholder="Used in the greeting">`, 'wb-name')}
+    </div><div class="form-actions"><button class="btn small" type="button" data-action="wb-preview">Preview</button><button class="btn small" type="button" data-action="intro-open">Watch the intro</button><button class="btn small primary" type="submit">Save</button></div></form></div>`;
+}
+
+/* Tank check: the daily look-over */
+const TC_DEF = [
+  {id:'temp', label:'Temperature', detail:'The thermometer reads where it should.', on:1},
+  {id:'fish', label:'Fish behavior', detail:'Everyone out, eating and breathing normally.', on:1},
+  {id:'corals', label:'Corals open', detail:'Polyps out, no new pale or receding spots.', w:'Marine', on:1},
+  {id:'plants', label:'Plants healthy', detail:'No melting, yellowing or new algae on leaves.', w:'Freshwater', on:1},
+  {id:'equip', label:'Equipment running', detail:'Return pump, powerheads, heater and skimmer on.', fw:'Filter, heater and air pump running.', on:1},
+  {id:'level', label:'Water level and top-off', detail:'Sump level steady and the top-off reservoir has water.', fw:'Water topped up with conditioned water.', on:1},
+  {id:'leaks', label:'No leaks', detail:'No drips, wet floor, or salt creep on cords and plugs.', fw:'No drips or wet floor around the tank.', on:1},
+  {id:'clear', label:'Water clarity', detail:'Clear, with no cloudiness, film or odd smell.', on:1},
+  {id:'count', label:'Headcount', detail:'Count fish and inverts; look for anyone missing.', on:0},
+  {id:'sal', label:'Salinity', detail:'Refractometer or probe in range.', w:'Marine', on:0},
+  {id:'pests', label:'Algae and pests', detail:'No new nuisance algae, aiptasia or pests.', fw:'No new nuisance algae or pest snails.', on:0},
+  {id:'food', label:'Leftover food', detail:'Nothing uneaten rotting on the rock or sand.', on:0},
+  {id:'lights', label:'Lights on schedule', detail:'Lights came on and went off at the right times.', on:0},
+  {id:'skim', label:'Skimmer cup', detail:'Not overflowing; empty it if it’s full.', w:'Marine', on:0},
+  {id:'filter', label:'Filter flow', detail:'Filter running strong; no slowed outflow.', w:'Freshwater', on:0},
+];
+function tcList(){
+  const c = S.config; if (!c.tc || !Array.isArray(c.tc.items)) c.tc = {items:TC_DEF.map(d => ({id:d.id, on:d.on}))};
+  const have = new Set(c.tc.items.map(x => x.id)); TC_DEF.forEach(d => { if (!have.has(d.id)) c.tc.items.push({id:d.id, on:0}); });
+  return c.tc.items;
+}
+function tcItems(tank){
+  const w = waterOf(tank.id); const fw = w !== 'Marine';
+  return tcList().map(x => { const d = TC_DEF.find(y => y.id === x.id);
+    if (d) { if (d.w && d.w !== w) return null; return {id:x.id, on:!!x.on, label:x.label || d.label, detail:x.detail || (fw && d.fw ? d.fw : d.detail), built:true}; }
+    return x.custom ? {id:x.id, on:!!x.on, label:x.label, detail:x.detail || '', custom:true} : null; }).filter(Boolean);
+}
+function tcDay(tank, date){ const D = S.config.tcDone || {}; return (D[date || todayStr()] || {})[tank.id] || {d:[], f:0, at:0}; }
+function tcState(tank){
+  const items = tcItems(tank).filter(x => x.on); const day = tcDay(tank); const set = new Set(day.d || []);
+  const n = items.filter(x => set.has(x.id)).length;
+  let streak = 0; const D = S.config.tcDone || {}; let d = new Date(); if (!(n && n >= items.length)) d = addDays(startOfDay(d), -1);
+  for (let i = 0; i < 400; i++) { const k = dateKey(d); const r = (D[k] || {})[tank.id]; if (!r || !r.f) break; streak++; d = addDays(startOfDay(d), -1); }
+  return {items, set, n, streak};
+}
+function dateKey(d){ const z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; }
+function tcSave(tank, ids, at){
+  const D = S.config.tcDone = S.config.tcDone || {}; const k = todayStr();
+  const items = tcItems(tank).filter(x => x.on); const set = new Set(ids);
+  D[k] = D[k] || {}; D[k][tank.id] = {d:[...set], f:items.length && items.every(x => set.has(x.id)) ? 1 : 0, at:at || Date.now()};
+  const cut = dateKey(addDays(new Date(), -60)); Object.keys(D).forEach(x => { if (x < cut) delete D[x]; });
+  saveConfig();
+}
+function tankCheckHtml(tank){ return `<section class="section tc-sec"><div class="sec-head"><h2>Tank check</h2><button class="btn small" type="button" data-action="tc-custom">Customize</button></div><div class="card tc-card" id="tcCard">${tcCardInner(tank)}</div></section>`; }
+function tcCardInner(tank){
+  const st = tcState(tank); const tot = st.items.length;
+  if (!tot) return `<p class="small muted" style="margin:0">Pick the things you want to look over each day.</p><button class="btn small" type="button" data-action="tc-custom">Choose checks</button>`;
+  const pct = Math.round(st.n / tot * 100); const all = st.n >= tot;
+  return `<div class="tc-top"><div class="tc-ring${all ? ' full' : ''}" style="--p:${pct}" role="img" aria-label="${st.n} of ${tot} done"><span>${st.n}/${tot}</span></div>
+      <div class="tc-tt"><b>${all ? 'All good today' : 'Today’s look-over'}</b><small>${all ? 'Nice work. See you tomorrow.' : `${tot - st.n} left`}${st.streak ? ` · ${st.streak}-day streak` : ''}</small></div>
+      ${all ? `<button class="btn small ghost" type="button" data-action="tc-reset">Undo</button>` : `<button class="btn small" type="button" data-action="tc-all">All good</button>`}</div>
+    ${all ? '' : `<div class="tc-list">${st.items.map(x => { const d = st.set.has(x.id); return `<button class="tc-row${d ? ' done' : ''}" type="button" data-action="tc-tog" data-id="${esc(x.id)}" aria-pressed="${d}"><span class="tc-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="tc-txt"><b>${esc(x.label)}</b>${x.detail ? `<small>${esc(x.detail)}</small>` : ''}</span></button>`; }).join('')}</div>`}`;
+}
+function tcPaint(){ const el = $('#tcCard'); if (el) el.innerHTML = tcCardInner(activeTank()); tcPush(); }
+function tcToggle(id){ const tank = activeTank(); const day = tcDay(tank); const set = new Set(day.d || []); if (set.has(id)) set.delete(id); else set.add(id); tcSave(tank, [...set]); tcPaint(); }
+function openTcCustom(){
+  const tank = activeTank(); const items = tcItems(tank);
+  openSheet('Customize tank check', `<div class="form tc-cust">
+    <p class="small muted">Choose what to look over each day on ${esc(tank.name)}, and put them in your order. Checks reset every morning.</p>
+    <div class="tc-clist">${items.map((x, i) => `<div class="tc-ci">
+      <label class="tc-sw"><input type="checkbox" data-tc-on="${esc(x.id)}"${x.on ? ' checked' : ''}><span><b>${esc(x.label)}</b>${x.detail ? `<small>${esc(x.detail)}</small>` : ''}</span></label>
+      <span class="tc-cb"><button class="icon-btn" type="button" data-action="tc-move" data-id="${esc(x.id)}" data-d="-1" aria-label="Move ${esc(x.label)} up"${i === 0 ? ' disabled' : ''}>↑</button><button class="icon-btn" type="button" data-action="tc-move" data-id="${esc(x.id)}" data-d="1" aria-label="Move ${esc(x.label)} down"${i === items.length - 1 ? ' disabled' : ''}>↓</button>${x.custom ? `<button class="icon-btn" type="button" data-action="tc-del" data-id="${esc(x.id)}" aria-label="Delete ${esc(x.label)}">✕</button>` : ''}</span></div>`).join('')}</div>
+    <form class="form" data-form="tc-add" style="margin-top:12px"><h4 style="margin:0">Add your own check</h4><div class="grid2">${field('What to check', '<input name="label" id="tc-label" maxlength="40" placeholder="e.g. Clownfish in the anemone" required>', 'tc-label')}${field('What “good” looks like (optional)', '<input name="detail" id="tc-detail" maxlength="80" placeholder="e.g. Hosting and eating">', 'tc-detail')}</div>
+    <div class="form-actions"><button class="btn small ghost" type="button" data-action="tc-defaults">Reset to the usual checks</button><button class="btn small primary" type="submit">Add check</button></div></form>
+    ${IN_APP ? '<p class="small muted">Want it on your home screen? Long-press an empty spot on your home screen, tap Widgets, and add BBR Console’s Tank check.</p>' : ''}
+  </div>`);
+}
+function tcCustRefresh(){ const sc = $('#sheet'); const y = sc ? sc.scrollTop : 0; openTcCustom(); if (sc) sc.scrollTop = y; render(); }
+document.addEventListener('change', e => { const el = e.target; if (el && el.dataset && el.dataset.tcOn) { const x = tcList().find(i => i.id === el.dataset.tcOn); if (x) { x.on = el.checked ? 1 : 0; saveConfig(); render(); tcPush(); } } });
+
+/* Home screen widget (Android app 2.0.2+) */
+function tcWidgetJson(){
+  const tank = activeTank(); const st = tcState(tank);
+  return JSON.stringify({v:1, date:todayStr(), tank:{id:tank.id, name:tank.name}, items:st.items.slice(0, 8).map(x => ({id:x.id, label:x.label, done:st.set.has(x.id)})), total:st.items.length, n:st.n, streak:st.streak, at:(tcDay(tank).at || 0)});
+}
+function tcPush(){
+  if (!IN_APP || typeof BBRApp.setWidget !== 'function' || !S.config) return;
+  let j = ''; try { j = tcWidgetJson(); } catch (e) { return; }
+  if (j === APP.tcLast) return; APP.tcLast = j;
+  try { BBRApp.setWidget(j); } catch (e) {}
+}
+function tcPull(){
+  if (!IN_APP || typeof BBRApp.widgetState !== 'function' || !S.config) return;
+  let s = null; try { s = JSON.parse(BBRApp.widgetState() || 'null'); } catch (e) {}
+  if (!s || s.date !== todayStr() || !Array.isArray(s.done)) return;
+  const tank = tankById(s.tank) || null; if (!tank) return;
+  const day = tcDay(tank); if ((+s.at || 0) <= (day.at || 0)) return;
+  tcSave(tank, s.done, +s.at); if (ROUTE === 'today') tcPaint();
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.config && APP.loaded) { tcPull(); tcPush(); } });
+const B26_ACTIONS = {
+  'intro-open': () => { closeSheet(); setTimeout(openIntro, 200); },
+  'intro-close': () => closeIntro(),
+  'intro-go': el => { INTRO.hold = Date.now() + 10000; introGo(+el.dataset.i); },
+  'wb-close': () => closeWelcomeBack(),
+  'wb-go': el => wbGo(el.dataset.to),
+  'wb-preview': () => { closeSheet(); APP.wbDone = false; try { sessionStorage.removeItem('bbr-wb'); } catch (e) {} setTimeout(() => openWelcomeBack(true), 200); },
+  'wb-mode': el => { S.config.prefs.wbMode = el.dataset.v; saveConfig(); const b = $('#wbBlock'); if (b) b.outerHTML = welcomeBlock(); },
+  'tc-tog': el => tcToggle(el.dataset.id),
+  'tc-all': () => { const tank = activeTank(); tcSave(tank, tcState(tank).items.map(x => x.id)); tcPaint(); toast('All good today'); },
+  'tc-reset': () => { tcSave(activeTank(), []); tcPaint(); },
+  'tc-custom': () => openTcCustom(),
+  'tc-move': el => { const L = tcList(); const vis = tcItems(activeTank()).map(x => x.id); const i = vis.indexOf(el.dataset.id), j = i + (+el.dataset.d); if (i < 0 || j < 0 || j >= vis.length) return; const a = L.findIndex(x => x.id === vis[i]), b = L.findIndex(x => x.id === vis[j]); [L[a], L[b]] = [L[b], L[a]]; saveConfig(); tcCustRefresh(); },
+  'tc-del': el => { const L = tcList(); const i = L.findIndex(x => x.id === el.dataset.id); if (i >= 0) L.splice(i, 1); saveConfig(); tcCustRefresh(); },
+  'tc-defaults': () => { S.config.tc = {items:TC_DEF.map(d => ({id:d.id, on:d.on})).concat((S.config.tc && S.config.tc.items || []).filter(x => x.custom).map(x => ({...x, on:0})))}; saveConfig(); tcCustRefresh(); toast('Back to the usual checks'); },
+};
+const B26_FORMS = {
+  'wb-set': f => { const v = Object.fromEntries(new FormData(f)); S.config.prefs.wbMsg = v.msg in WB_MSGS || v.msg === 'surprise' ? v.msg : 'steady'; S.config.prefs.userName = String(v.name || '').trim().slice(0, 40); saveConfig(); toast('Saved'); },
+  'tc-add': f => { const v = Object.fromEntries(new FormData(f)); const label = String(v.label || '').trim().slice(0, 40); if (!label) return; tcList().push({id:'c_' + uid(), custom:1, on:1, label, detail:String(v.detail || '').trim().slice(0, 80)}); saveConfig(); tcCustRefresh(); toast('Check added'); },
+};
+
+const B26_BACK = window.bbrBack;
+window.bbrBack = () => { if ($('#intro')) { closeIntro(); return true; } if ($('#wb')) { closeWelcomeBack(); return true; } return B26_BACK ? B26_BACK() : false; };
 
 /* =========================================================
    Care guide: how to keep each fish, coral and invertebrate, and how to
@@ -10366,6 +10791,7 @@ function openSettings(){
     <div class="settings-block"><h3>Appearance</h3>
       <div class="seg" role="group" aria-label="Theme">${[['auto','Match device'],['light','Light'],['dark','Dark']].map(([k, l]) => `<button type="button" data-action="theme-set" data-v="${k}" aria-pressed="${THEME.pref === k}">${l}</button>`).join('')}</div>
       <small class="muted">You can also switch with the moon/sun button at the top.</small></div>
+    ${welcomeBlock()}
     <div class="settings-block"><h3>Wall display</h3><p class="muted small" style="margin:0 0 8px">A big, glanceable view of your readings for a tablet or a wall panel.</p><button class="btn small" type="button" data-action="go-display">Open wall display</button></div>
     <div class="settings-block" id="expBlock"><h3>Experimental</h3><p class="muted small" style="margin:0 0 8px"><b>Live sensors</b> reads DIY Wi-Fi sensor boards (ESP32) that report to a Google Sheet. Hydros, Apex, ReefBeat and Hanna readings come in through Devices hub and Equipment logs instead.</p>
       <div class="seg" role="group" aria-label="Live sensors">${[['on', 'On'], ['off', 'Off']].map(([k, l]) => `<button type="button" data-action="exp-sensors" data-v="${k}" aria-pressed="${(k === 'on') === expSensors()}">${l}</button>`).join('')}</div>
@@ -11107,7 +11533,7 @@ const SEARCH_PAGES = [
   ['today', 'Today', 'due tasks summary home'], ['tasks', 'Tasks', 'schedule reminders calendar'], ['reef', 'My Reef / My Tank', 'livestock equipment foods supplements media'], ['charts', 'Charts', 'graphs parameters trends dosing analytics console animation'],
   ['timeline', 'Timeline', 'log history entries journal'], ['gallery', 'Photo gallery', 'pictures albums'], ['notes', 'Notes', ''], ['wishlist', 'Wish list', 'want buy'], ['expenses', 'Expenses', 'money spent cost receipts'],
   ['tools', 'Calculators', 'dosing water change salinity converter turnover'], ['library', 'Species library', 'fish corals invertebrates plants care guides'], ['guide', 'Food & supplement guide', 'feeding'],
-  ['display', 'Wall display', 'wall display tablet kiosk panel crestron dashboard tv screen full screen'], ['deblue', 'Blue-light photo fix', 'photo blue light fix color correct white balance deblue picture camera'], ['pests', 'Pests', 'pests pest aiptasia majano flatworm aefw red bugs nudibranch vermetid sundial sea spider bubble algae valonia cyano cyanobacteria dinos dinoflagellates hair algae bryopsis diatoms bristle worm fireworm crab mantis asterina'], ['light', 'Light & Flow', 'light lighting schedule led ati straton radion hydra kessil moon moonlight sunrise sunset spawning flow pump wavemaker reefwave gyre pulse tide'], ['report', 'Report for your AI', 'report export ai chatgpt gemini claude copilot grok download share summary week month year data analysis advice'], ['care', 'Care guide', 'care guide how to keep look after maintain maintenance clean tips last longer forum manufacturer recommendations coral fish invert equipment gear'], ['identify', 'Identify with camera', 'camera photo picture identify identification what is this fish coral pest equipment device scan'], ['cultures', 'Cultures', 'phytoplankton phyto copepods pods cocoa pods culture golden fats tisochrysis t-iso tetraselmis ocean pastures rhodomonas pigment power chaetoceros living glass tisbe tigriopus tigger apocyclops split water change'], ['layout', 'Equipment layout', 'plumbing sump drawing stocking'], ['hub', 'Devices hub', 'hydros apex hanna reefbeat camera kasa wyze eufy lights cameras live view power watts electricity'], ['procedures', 'Test kit procedures', 'timer steps'], ['emergency', 'Emergency & vacation', 'contacts sitter power outage generator vacation phone numbers'], ['newtank', 'New tank guide', 'cycle cycling setup ammonia nitrite beginner'], ['icp', 'ICP tests', 'icp lab triton ati fauna marin trace elements metals'],
+  ['display', 'Wall display', 'wall display tablet kiosk panel crestron dashboard tv screen full screen'], ['deblue', 'Blue-light photo fix', 'photo blue light fix color correct white balance deblue picture camera'], ['pests', 'Pests', 'pests pest aiptasia majano flatworm aefw red bugs nudibranch vermetid sundial sea spider bubble algae valonia cyano cyanobacteria dinos dinoflagellates hair algae bryopsis diatoms bristle worm fireworm crab mantis asterina'], ['light', 'Light & Flow', 'light lighting schedule led ati straton radion hydra kessil moon moonlight sunrise sunset spawning flow pump wavemaker reefwave gyre pulse tide'], ['report', 'Report for your AI', 'report export ai chatgpt gemini claude copilot grok download share summary week month year data analysis advice'], ['today', 'Tank check', 'tank check daily look over checklist routine inspect widget'], ['care', 'Care guide', 'care guide how to keep look after maintain maintenance clean tips last longer forum manufacturer recommendations coral fish invert equipment gear'], ['identify', 'Identify with camera', 'camera photo picture identify identification what is this fish coral pest equipment device scan'], ['cultures', 'Cultures', 'phytoplankton phyto copepods pods cocoa pods culture golden fats tisochrysis t-iso tetraselmis ocean pastures rhodomonas pigment power chaetoceros living glass tisbe tigriopus tigger apocyclops split water change'], ['layout', 'Equipment layout', 'plumbing sump drawing stocking'], ['hub', 'Devices hub', 'hydros apex hanna reefbeat camera kasa wyze eufy lights cameras live view power watts electricity'], ['procedures', 'Test kit procedures', 'timer steps'], ['emergency', 'Emergency & vacation', 'contacts sitter power outage generator vacation phone numbers'], ['newtank', 'New tank guide', 'cycle cycling setup ammonia nitrite beginner'], ['icp', 'ICP tests', 'icp lab triton ati fauna marin trace elements metals'],
 ];
 function openSearch(){
   openSheet('Search', `<div class="form">${field('Search the app', `<input type="search" id="gSearch" data-autofocus placeholder="Gear, livestock, tasks, notes, species…" autocomplete="off" enterkeyhint="search">`, 'gSearch')}<div class="ord-hint"><span>Not sure what something is?</span><a class="btn small" href="#identify" data-action="go-identify">Identify with camera</a></div><div id="gResults" class="search-res" role="region" aria-live="polite"><small class="muted">Searches everything you’ve added, your notes and contacts, ${fmtAmt(speciesPool().length)} species, ${fmtAmt(GEAR.length)} gear models and every page.</small></div></div>`);
@@ -14675,7 +15101,7 @@ document.addEventListener('scroll', e => { const t = e.target; if (t && t.matche
 window.addEventListener('resize', updateRowFades);
 try { new MutationObserver(updateRowFades).observe(document.body, {childList:true, subtree:true}); } catch (e) {}
 
-Object.assign(ACTIONS, V13_ACTIONS); Object.assign(FORMS, V13_FORMS); Object.assign(ACTIONS, BK_ACTIONS); Object.assign(ACTIONS, CARE_ACTIONS); Object.assign(FORMS, BK_FORMS);
+Object.assign(ACTIONS, V13_ACTIONS); Object.assign(FORMS, V13_FORMS); Object.assign(ACTIONS, BK_ACTIONS); Object.assign(ACTIONS, CARE_ACTIONS); Object.assign(ACTIONS, B26_ACTIONS); Object.assign(FORMS, B26_FORMS); Object.assign(FORMS, BK_FORMS);
 bbrBoot();
 updateRowFades();
 </script>
