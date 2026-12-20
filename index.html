@@ -1696,6 +1696,84 @@ html.intro-open,html.intro-open body{overflow:hidden}
 .tc-sw span{display:grid;min-width:0}.tc-sw small{color:var(--muted);font-size:.82rem}
 .tc-cb{display:flex;gap:4px;flex:none}
 .tc-cb .icon-btn{width:40px;height:40px}
+.hc.hc3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}
+.hc.hc3 .hc-s{flex-direction:column;text-align:center;gap:4px}
+.hc.hc3 .hc-s>span{display:grid;justify-items:center;gap:2px}
+.hc.hc3 .hc-f{grid-column:1 / -1}
+.hus-weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end}
+.hus-wk{display:grid;justify-items:center;gap:4px;text-align:center}
+.hus-wk b{font-size:.9rem}
+.hus-wk small{color:var(--muted);font-size:.75rem;line-height:1.2}
+.hus-col{display:flex;align-items:flex-end;width:28px;height:56px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.hus-col i{display:block;width:100%;border-radius:6px 6px 0 0;background:#22c7a9}
+.hus-col i.warn{background:#fab005}.hus-col i.bad{background:#fa5252}.hus-col i.neutral{background:var(--line)}
+.hus-wk.none b{color:var(--muted)}
+.dc-row{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 16px) / 3);gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px}
+.dc-mini{display:grid;justify-items:center;gap:5px;padding:12px 6px 10px;text-align:center;cursor:pointer;scroll-snap-align:start;min-width:0;border-top:3px solid var(--dc)}
+.dc-mini .dc-mn{font-size:calc(15px*var(--fz))}
+.dc-mini small{font-size:calc(12px*var(--fz));line-height:1.2}
+.dc-mini .pill{font-size:calc(11px*var(--fz))}
+.dc-gauge{position:relative;display:block;width:52px;height:104px;border-radius:12px 12px 14px 14px;border:1px solid var(--line);overflow:hidden;flex:none;background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 7%,transparent),var(--surface-2) 22%,var(--surface-2) 78%,color-mix(in srgb,var(--ink) 7%,transparent));box-shadow:inset 0 0 14px rgba(0,0,0,.16)}
+.dc-gauge.big{width:72px;height:156px;border-radius:16px 16px 18px 18px}
+.dc-liq{position:absolute;left:0;right:0;bottom:0;height:var(--p);background:linear-gradient(180deg,color-mix(in srgb,var(--dc) 70%,#fff) 0%,var(--dc) 40%,color-mix(in srgb,var(--dc) 78%,#000) 100%);box-shadow:0 0 18px color-mix(in srgb,var(--dc) 45%,transparent);transition:height .9s cubic-bezier(.22,1,.36,1)}
+.dc-liq::before{content:'';position:absolute;left:-50%;top:-4px;width:200%;height:8px;border-radius:45%;background:color-mix(in srgb,var(--dc) 55%,#fff);opacity:.6}
+.dc-liq.live::before{animation:dcWave 5s linear infinite}
+@keyframes dcWave{0%{transform:translateX(0) scaleY(1)}50%{transform:translateX(12%) scaleY(.6)}100%{transform:translateX(0) scaleY(1)}}
+.dc-bub{position:absolute;inset:0;overflow:hidden}
+.dc-bub i{position:absolute;bottom:-6px;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.55);animation:dcBub 4.5s ease-in infinite}
+.dc-bub i:nth-child(1){left:22%}.dc-bub i:nth-child(2){left:55%;animation-delay:1.6s;width:4px;height:4px}.dc-bub i:nth-child(3){left:74%;animation-delay:3s}
+@keyframes dcBub{0%{transform:translateY(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-140px);opacity:0}}
+.dc-ticks{position:absolute;inset:0 5px;z-index:1;pointer-events:none}
+.dc-ticks i{position:absolute;left:0;transform:translateY(50%);display:flex;align-items:center;gap:3px;font-style:normal;font-size:8px;font-weight:700;color:color-mix(in srgb,var(--ink) 45%,transparent);line-height:1}
+.dc-ticks i::before{content:'';width:7px;height:1px;background:currentColor}
+.dc-gauge:not(.big) .dc-ticks i{font-size:0}
+.dc-pct{position:absolute;inset:0;display:grid;place-items:center;z-index:2;pointer-events:none}
+.dc-pct b{padding:2px 6px;border-radius:7px;background:color-mix(in srgb,var(--bg) 82%,transparent);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);font-size:calc(13px*var(--fz));font-weight:800;color:var(--ink)}
+.dc-sum{margin:8px 2px 0}
+.dc-alert{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;margin:0 0 8px;font-size:calc(14px*var(--fz));font-weight:600;border:1px solid}
+.dc-alert.warn{background:color-mix(in srgb,var(--warn) 13%,transparent);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+.dc-alert.bad{background:color-mix(in srgb,var(--bad) 12%,transparent);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.dc-alert .btn{flex:none}
+.dc-intro p{margin:0 0 10px}
+.dc-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dc-kpi{display:grid;gap:2px;padding:12px 14px;min-width:0}
+.dc-kpi>small:first-child{font-size:calc(12px*var(--fz));font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.dc-kpi b{font-size:calc(20px*var(--fz));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dc-kpi b.warn{color:var(--warn)}.dc-kpi b.bad{color:var(--bad)}
+.dc-cards{display:grid;grid-auto-flow:column;grid-auto-columns:88%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;scrollbar-width:thin}
+.dc-card{scroll-snap-align:start;min-width:0;border-top:4px solid var(--dc);display:flex;flex-direction:column;gap:6px}
+.dc-card.empty{border-color:var(--bad)}
+.dc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.dc-ttl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.dc-ttl h3{margin:0;font-size:calc(18px*var(--fz))}
+.dc-brand{margin:0;overflow-wrap:anywhere}
+.dc-body{display:flex;gap:14px;align-items:stretch;margin:6px 0}
+.dc-metrics{flex:1;display:grid;gap:6px;min-width:0;align-content:start}
+.dc-left{display:grid;padding:8px 10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.dc-left b{font-size:calc(19px*var(--fz))}
+.dc-left small{font-size:calc(12px*var(--fz));color:var(--muted)}
+.dc-m{display:flex;justify-content:space-between;gap:8px;font-size:calc(13.5px*var(--fz))}
+.dc-m span{color:var(--muted)}
+.dc-m b{text-align:right}.dc-m b.warn{color:var(--warn)}.dc-m b.bad{color:var(--bad)}
+.dc-tip{margin:0}
+.dc-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.dc-acts .btn{padding-left:4px;padding-right:4px;justify-content:center}
+.dc-swipe{margin:2px 2px 0}
+.dc-filters{display:grid;gap:8px;margin-bottom:10px}
+.dc-hist{display:grid;gap:8px}
+.dc-h{padding:10px 12px;border-left:4px solid var(--dc)}
+.dc-h1{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.dc-h1 .dc-cost{margin-left:auto;color:var(--ok)}
+.dc-chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:calc(12px*var(--fz));font-weight:700;color:var(--dc);background:color-mix(in srgb,var(--dc) 15%,transparent);border:1px solid color-mix(in srgb,var(--dc) 35%,transparent)}
+.dc-h2{margin-top:3px}
+.dc-h3{margin-top:6px;gap:6px}
+.dc-exp{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:calc(14px*var(--fz));cursor:pointer}
+.dc-exp span{display:grid;gap:2px}
+.dc-exp input{margin-top:3px;width:18px;height:18px;flex:none}
+.dc-vols{gap:6px;margin:-4px 0 10px}
+.dc-dose{display:grid;gap:8px}
+@media (min-width:760px){.dc-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.dc-cards{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}.dc-swipe{display:none}.dc-filters{grid-template-columns:1fr auto}}
+@media (prefers-reduced-motion:reduce){.dc-liq{transition:none}.dc-liq.live::before,.dc-bub i{animation:none}.dc-bub{display:none}}
 </style>
 </head>
 <body>
@@ -4686,7 +4764,7 @@ function starterConfig(){
 /* =========================================================
    Routing and rendering
    ========================================================= */
-const ROUTES = ['today','tasks','reef','charts','more','cultures','identify','care','report','light','pests','display','deblue','timeline','gallery','notes','wishlist','expenses','tools','library','procedures','layout','guide','hub','emergency','newtank','icp','sensors','devlogs'];
+const ROUTES = ['today','tasks','reef','charts','more','cultures','identify','care','containers','report','light','pests','display','deblue','timeline','gallery','notes','wishlist','expenses','tools','library','procedures','layout','guide','hub','emergency','newtank','icp','sensors','devlogs'];
 let ROUTE = 'today';
 const tabOf = r => ['today','tasks','reef','charts'].includes(r) ? r : 'more';
 function route(){ const h = (location.hash || '').slice(1); ROUTE = ROUTES.includes(h) ? h : 'today'; }
@@ -4707,7 +4785,7 @@ function render(){
   if (!S.config) { m.innerHTML = note + (APP.loaded ? viewSetup() : viewLoading()); bkAfter(); b26After(); return; }
   if (ANIM.list.length) animStop();
   CHARTS = {};
-  const views = {devlogs:viewDevlogs, display:viewDisplay, deblue:viewDeblue, pests:viewPests, light:viewLight, report:viewReport, identify:viewIdentify, care:viewCare, cultures:viewCultures, today:viewToday, tasks:viewTasks, reef:viewReef, charts:viewCharts, more:viewMore, timeline:viewTimeline, gallery:viewGallery, notes:viewNotes, wishlist:viewWish, expenses:viewExpenses, tools:viewTools, library:viewLibrary, procedures:viewProcedures, layout:viewLayout, guide:viewGuide, hub:viewHub, emergency:viewEmergency, newtank:viewNewTank, icp:viewIcp, sensors:viewSensors};
+  const views = {devlogs:viewDevlogs, display:viewDisplay, deblue:viewDeblue, pests:viewPests, light:viewLight, report:viewReport, identify:viewIdentify, care:viewCare, containers:viewContainers, cultures:viewCultures, today:viewToday, tasks:viewTasks, reef:viewReef, charts:viewCharts, more:viewMore, timeline:viewTimeline, gallery:viewGallery, notes:viewNotes, wishlist:viewWish, expenses:viewExpenses, tools:viewTools, library:viewLibrary, procedures:viewProcedures, layout:viewLayout, guide:viewGuide, hub:viewHub, emergency:viewEmergency, newtank:viewNewTank, icp:viewIcp, sensors:viewSensors};
   m.innerHTML = note + views[ROUTE]();
   if (ROUTE !== 'layout' && EQ3.r) eqDispose();
   document.documentElement.classList.toggle('wall', ROUTE === 'display'); if (ROUTE === 'display') wallStart(); else wallStop();
@@ -4878,6 +4956,7 @@ function viewToday(){
   ${W('health', healthCompactHtml(tank))}
   ${W('setup', setupTodayHtml(tank))}
   ${W('dosing', dosingTodayHtml(tank))}
+  ${W('containers', dcTodayHtml(tank))}
   ${W('devices', hubStrip())}
   ${W('sensors', expSensors() ? sensorsTodayHtml(tank) : '')}
   ${W('nutrients', nutTodayHtml(tank))}
@@ -5250,6 +5329,7 @@ document.addEventListener('pointerdown', onChartPointer);
 
 /* ---------- More ---------- */
 const ICONS = {
+  containers:'<path d="M9 3h5v3l3 3.5V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V9.5L9 6z"/><path d="M6 14h11"/><path d="M17 10.5h1.5a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5H17"/>',
   care:'<path d="M12 20.5s-7.5-4.6-9-9.6A4.8 4.8 0 0 1 12 7.6a4.8 4.8 0 0 1 9 3.3c-1.5 5-9 9.6-9 9.6z"/><path d="M12 10.5v5.5M9.25 13.25h5.5"/>',
   report:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 12.5h6M9 16.5h4"/>',
   identify:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12c1.8-2.4 3.6-3.5 5.5-3.5 1.6 0 3 .8 4.5 2.2-1.5 1.6-2.9 2.3-4.5 2.3-1.9 0-3.7-.3-5.5 1M15 11.2h.01"/>',
@@ -5280,6 +5360,7 @@ function viewMore(){
   return `<section class="section"><div class="sec-head"><h2>More</h2>${arrangeBtn()}</div>
   ${grp('Your setup', `${tile('light','light','Light & Flow','Schedules, moon, tides')}
     ${tile('hub','hub','Devices hub', hubList().length ? n(hubList().length, 'device', 'devices') : 'Hydros, Apex, Hanna')}
+    ${tile('containers','containers','Dosing containers', (() => { const a = dcAlerts(tank); const L = dcAll(tank.id); return a.length ? `${a.length} need${a.length === 1 ? 's' : ''} a refill` : L.length ? n(L.length, 'container', 'containers') : 'Alk, Cal, Mag countdown'; })())}
     ${tile('devlogs','chart','Equipment logs', dlDevs().length ? n(dlDevs().length, 'device', 'devices') : 'Graphs and estimates', 'dl-home')}
     ${tile('layout','layout','Equipment layout','3D model and plumbing')}
     ${tile('cultures','cultures','Cultures', (() => { const a = cultList().filter(c => c.status !== 'ended'); return a.length ? n(a.length, 'culture', 'cultures') : 'Phyto and pods'; })())}
@@ -5432,6 +5513,7 @@ Object.assign(ICONS, {
   power:'<path d="M13 2.5 4.5 14h7l-1 7.5 8.5-11.5h-7Z"/>',
 });
 const ICOL = {
+  containers:['#15aabf','#9775fa'],
   care:['#0ca678','#2f9e44'],
   light:['#ea7a12','#d9364f'], moon:['#3f3bb0','#7b57d4'], flow:['#0b84d0','#13a596'], fish:['#11956a','#0e86a0'], coral:['#dd4f2a','#c92d6c'],
   dose:['#5048d4','#8a3dd0'], test:['#1873d1','#6a44e0'], share:['#d6336c','#e8590c'], display:['#2a66d8','#5a39c2'], tasks:['#26913e','#0f8ca0'],
@@ -7206,10 +7288,11 @@ function healthCompactHtml(tank){
   if (!P.ever.length) return `<section class="section"><div class="sec-head"><h2>System health</h2><button class="btn small" type="button" data-action="log-test">Log a test</button></div><div class="empty"><span>Log a few water tests and the app scores how healthy and how steady ${esc(tank.name)} is.</span></div></section>`;
   const [rc, rl] = scoreLabel(P.reef), [sc, sl] = scoreLabel(P.stability);
   return `<section class="section"><div class="sec-head"><h2>System health</h2><button class="btn small" type="button" data-action="pulse-open">Details</button></div>
-    <button class="card hc" type="button" data-action="pulse-open" aria-label="Tank health details">
+    <button class="card hc hc3" type="button" data-action="pulse-open" aria-label="Tank health details">
       <span class="hc-s">${ringSvg(P.reef, 'Reef score')}<span><b>Reef</b><span class="pill ${rc}">${rl}</span></span></span>
       <span class="hc-s">${ringSvg(P.stability, 'Stability score')}<span><b>Stability</b><span class="pill ${sc}">${P.stability == null ? 'Needs 3+ tests' : sl}</span></span></span>
-      <span class="hc-f"><b>${P.inRange.length}/${P.recent.length}</b> in range${P.late.length ? ` · <b class="due warn">${P.late.length}</b> late` : ''}</span>
+      <span class="hc-s">${ringSvg(P.hus.score, 'Husbandry score')}<span><b>Husbandry</b><span class="pill ${scoreLabel(P.hus.score)[0]}">${husLabel(P.hus)}</span></span></span>
+      <span class="hc-f"><b>${P.inRange.length}/${P.recent.length}</b> in range${P.late.length ? ` · <b class="due warn">${P.late.length}</b> late` : ''} · <b>${P.hus.done}</b> done, <b>${P.hus.skip}</b> skipped in 30 days</span>
       ${P.next.length ? `<span class="hc-n"><b>Next:</b> ${esc(P.next[0].t)}</span>` : ''}
     </button></section>`;
 }
@@ -7423,6 +7506,7 @@ try { if (!localStorage.getItem('reef-fs21')) { localStorage.setItem('reef-fs21'
 function b21After(){
   bkAfter();
   b26After();
+  dcAfter();
   if (MIG.save) { MIG.save = false; setTimeout(() => { if (S.config) saveConfig(); }, 0); }
   if (ROUTE === 'identify' && aiNeedKey() && !APP.aiPrompted) { APP.aiPrompted = true; setTimeout(() => { if (ROUTE === 'identify' && !sheetOpen()) openAiKeyPrompt('Identifying fish, corals and pests from a photo'); }, 60); }
   if (ROUTE === 'layout' && document.querySelector('.eq3d-coach')) setTimeout(eqHintHide, 6500);
@@ -7443,6 +7527,337 @@ if (IN_APP) {
   if (!navigator.share) { try { navigator.share = d => { BBRApp.share((d && d.title) || '', [d && d.text, d && d.url].filter(Boolean).join('\n')); return Promise.resolve(); }; } catch (e) {} }
 }
 window.bbrBack = () => { try { if (sheetOpen()) { closeSheet(); return true; } } catch (e) {} return false; };
+
+/* ---------- Dosing containers: Alk, Cal and Mag jugs that count down with the doser ---------- */
+const DC_GAL = 3785, DC_FLOZ = 29.5735, DC_MONTH = 30.44;
+const dcMl = v => Math.round(+v || 0).toLocaleString('en-US');
+const DC_COL = {alk:'#15aabf', cal:'#f59f00', mag:'#9775fa'};
+const DC_MORE = ['#20c997', '#ff6b6b', '#4dabf7', '#e64980', '#94d82d'];
+const DC_DEF = [
+  {key:'alk', name:'Alkalinity', short:'Alk', re:/alk|soda ?ash|bicarb|carbonate|\bkh\b|part ?1\b|buffer/i, no:/kalk/i},
+  {key:'cal', name:'Calcium', short:'Cal', re:/calc|\bca\b|cacl|part ?2\b|kalk/i},
+  {key:'mag', name:'Magnesium', short:'Mag', re:/magn|\bmg\b/i},
+];
+function dcData(){ const c = S.config; if (!c.dc) c.dc = {list:[], refills:[], filter:'all', sort:'new', toExp:false}; if (!c.dc.list) c.dc.list = []; if (!c.dc.refills) c.dc.refills = []; return c.dc; }
+function dcAll(tankId){ return (S.config && S.config.dc ? S.config.dc.list : []).filter(c => c.tank === tankId); }
+function dcById(id){ return dcData().list.find(c => c.id === id); }
+function dcShort(c){ const d = DC_DEF.find(x => x.key === c.key); return d && c.name === d.name ? d.short : c.name.split(/\s+/)[0].slice(0, 10); }
+function dcUnitMl(u){ u = String(u || 'ml').trim().toLowerCase(); return u === 'ml' || u === 'milliliter' || u === 'millilitre' ? 1 : u === 'l' || u === 'liter' || u === 'litre' ? 1000 : u === 'fl oz' || u === 'oz' ? DC_FLOZ : null; }
+function dcLinked(c){ const it = c.item ? itemById(c.item) : null; return it && !it.gone && it.auto && it.auto.on && dcUnitMl(it.unit) ? it : null; }
+function dcRateOn(c, day){ const it = dcLinked(c); return it ? autoPerDayOn(it, day) * dcUnitMl(it.unit) : (num(c.daily) || 0); }
+function dcRate(c){ return dcRateOn(c, todayStr()); }
+function dcUsed(c, from, to){
+  if (!(to > from)) return 0;
+  if (!dcLinked(c)) return (num(c.daily) || 0) * (to - from) / DAY;
+  let t = from, used = 0, n = 0;
+  while (t < to && n++ < 4000) { const d = new Date(t); const next = Math.min(+addDays(startOfDay(d), 1), to); used += dcRateOn(c, toLocalStr(d).slice(0, 10)) * (next - t) / DAY; t = next; }
+  return used;
+}
+function dcLeft(c, now){ if (c.paused) return Math.max(0, +c.base || 0); return Math.max(0, (+c.base || 0) - dcUsed(c, +c.baseAt || Date.now(), now || Date.now())); }
+function dcRebase(c){ c.base = dcLeft(c); c.baseAt = Date.now(); }
+function dcState(c){
+  const left = dcLeft(c), start = +c.start || DC_GAL, rate = dcRate(c);
+  const pct = Math.max(0, Math.min(100, left / start * 100));
+  const days = left <= 0.5 ? 0 : rate > 0 ? left / rate : Infinity;
+  const emptyAt = isFinite(days) && !c.paused ? new Date(Date.now() + days * DAY) : null;
+  const lowPct = num(c.lowPct), lowDays = num(c.lowDays);
+  const low = (lowPct != null && pct <= lowPct) || (lowDays != null && isFinite(days) && days <= lowDays);
+  const status = left <= 0.5 ? 'empty' : c.paused ? 'paused' : rate <= 0 ? 'nodose' : low ? 'low' : 'ok';
+  const cost = num(c.cost); const monthly = cost != null && start > 0 && !c.paused ? cost / start * rate * DC_MONTH : cost != null ? 0 : null;
+  return {left, start, rate, pct, days, emptyAt, status, monthly, flOz:left / DC_FLOZ, linked:dcLinked(c)};
+}
+const DC_PILL = {ok:['ok', 'Active'], low:['warn', 'Low'], empty:['bad', 'Empty'], paused:['neutral', 'Paused'], nodose:['neutral', 'Set dose']};
+function dcDaysTxt(st){ return st.status === 'empty' ? '0 days' : !isFinite(st.days) ? '–' : `${fmtNum(st.days, st.days < 10 ? 1 : 0)} day${st.days >= 0.95 && st.days < 1.05 ? '' : 's'}`; }
+function dcRefills(tankId){ const ids = new Set(dcAll(tankId).map(c => c.id)); return dcData().refills.filter(r => r.tank === tankId || ids.has(r.cid)); }
+function dcHistory(tankId){
+  const rs = dcRefills(tankId).slice().sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : 0);
+  const last = {}, gaps = {}, since = {};
+  for (const r of rs) { const t = parseLocal(r.at); if (last[r.cid] != null) { const g = Math.max(0, (t - last[r.cid]) / DAY); since[r.id] = g; (gaps[r.cid] = gaps[r.cid] || []).push(g); } else since[r.id] = null; last[r.cid] = +t; }
+  const avg = {}; for (const k in gaps) avg[k] = gaps[k].reduce((a, b) => a + b, 0) / gaps[k].length;
+  const now = new Date(), y = now.getFullYear(), m = now.getMonth(); let month = 0, monthN = 0, ytd = 0, ytdN = 0;
+  for (const r of rs) { const d = parseLocal(r.at); const cost = +r.cost || 0; if (d.getFullYear() === y) { ytd += cost; ytdN++; if (d.getMonth() === m) { month += cost; monthN++; } } }
+  return {rs, since, avg, month, monthN, ytd, ytdN};
+}
+function dcAlerts(tank){
+  return dcAll(tank.id).map(c => ({c, st:dcState(c)})).filter(x => x.st.status === 'empty' || x.st.status === 'low').sort((a, b) => a.st.days - b.st.days)
+    .map(x => ({...x, text:x.st.status === 'empty' ? `${x.c.name} container empty — refill needed` : `Low ${x.c.name} container — ${isFinite(x.st.days) ? dcDaysTxt(x.st) + ' left' : Math.round(x.st.pct) + '% left'} (${dcMl(x.st.left)} mL)`}));
+}
+function dcNext(tank){ let best = null; for (const c of dcAll(tank.id)) { const st = dcState(c); if (c.paused && st.status !== 'empty') continue; if (!isFinite(st.days)) continue; if (!best || st.days < best.st.days) best = {c, st}; } return best; }
+function dcSuggest(tank, def){
+  const adds = S.config.items.filter(i => i.group === 'additive' && i.tank === tank.id && !i.gone);
+  const hit = it => def.re.test(`${it.name} ${it.brand || ''}`) && !(def.no && def.no.test(`${it.name} ${it.brand || ''}`));
+  return adds.filter(hit).sort((a, b) => (b.auto && b.auto.on ? 1 : 0) - (a.auto && a.auto.on ? 1 : 0))[0] || null;
+}
+function dcDailyFromTask(it){ if (!it || !dcUnitMl(it.unit)) return null; const t = S.config.tasks.find(x => x.item === it.id && x.kind === 'dose' && !x.ended); const a = t ? num(t.amount) ?? num(it.dose) : null; return a != null && t && t.every ? Math.round(a / t.every * dcUnitMl(it.unit) * 100) / 100 : null; }
+function dcNew(tank, o){
+  const now = Date.now(); const used = dcAll(tank.id).map(c => c.color);
+  return {id:uid(), tank:tank.id, key:'other', name:'Supplement', brand:'', color:DC_MORE.find(x => !used.includes(x)) || DC_MORE[0], start:DC_GAL, base:DC_GAL, baseAt:now, filledAt:nowStr(), daily:null, per:null, count:null, item:'', cost:null, lowPct:15, lowDays:3, paused:false, ...o};
+}
+function dcSetup(tank){
+  const D = dcData(); const have = dcAll(tank.id).map(c => c.key);
+  for (const def of DC_DEF) {
+    if (have.includes(def.key)) continue;
+    const it = dcSuggest(tank, def);
+    D.list.push(dcNew(tank, {key:def.key, name:def.name, color:DC_COL[def.key], item:it ? it.id : '', brand:it ? (it.brand && it.brand !== it.name ? `${it.brand}` : it.name) : '', daily:it && !(it.auto && it.auto.on) ? dcDailyFromTask(it) : null}));
+  }
+  saveConfig();
+}
+
+/* drawing */
+function dcGauge(c, st, big){
+  const live = st.status !== 'paused' && st.status !== 'empty' && st.rate > 0;
+  return `<span class="dc-gauge${big ? ' big' : ''}" style="--dc:${esc(c.color || '#15aabf')};--p:${st.pct.toFixed(1)}%" role="img" aria-label="${esc(c.name)} ${Math.round(st.pct)}% full">
+    <span class="dc-ticks" aria-hidden="true">${[100, 75, 50, 25].map(v => `<i style="bottom:${v === 100 ? 96 : v}%">${v}</i>`).join('')}</span>
+    <span class="dc-liq${live ? ' live' : ''}">${live ? '<span class="dc-bub"><i></i><i></i><i></i></span>' : ''}</span>
+    <span class="dc-pct"><b>${Math.round(st.pct)}%</b></span></span>`;
+}
+function dcMetrics(c, st, H){
+  const avg = H && H.avg[c.id];
+  const row = (k, v, cls) => `<div class="dc-m"><span>${k}</span><b${cls ? ` class="${cls}"` : ''}>${v}</b></div>`;
+  return `<div class="dc-metrics">
+    <div class="dc-left"><small>Remaining</small><b>${dcMl(st.left)} mL</b><small>${fmtNum(st.flOz, 1)} fl oz of ${dcMl(st.start)} mL</small></div>
+    ${row('Daily dose', st.rate > 0 ? `${fmtNum(st.rate, st.rate < 10 ? 1 : 0)} mL/day` : 'Not set')}
+    ${row('Days left', dcDaysTxt(st), st.status === 'empty' ? 'bad' : st.status === 'low' ? 'warn' : '')}
+    ${row('Empty on', st.status === 'empty' ? 'Empty now' : c.paused ? 'Paused' : st.emptyAt ? fmtDateY(st.emptyAt) : '–')}
+    ${row('Cost a month', st.monthly == null ? '–' : money(st.monthly))}
+    ${H ? row('Refilled every', avg != null ? `${fmtNum(avg, 1)} days` : '–') : ''}
+  </div>`;
+}
+function dcCardHtml(c, H, inSheet){
+  const st = dcState(c); const [pc, pl] = DC_PILL[st.status]; const it = st.linked;
+  return `<article class="card dc-card${st.status === 'empty' ? ' empty' : ''}" style="--dc:${esc(c.color)}" data-dc="${esc(c.id)}">
+    <div class="dc-head"><div class="dc-ttl"><h3>${esc(c.name)}</h3><span class="pill ${pc}">${pl}</span></div>${inSheet ? '' : `<button class="btn small ghost dc-gear" type="button" data-action="dc-cfg" data-id="${esc(c.id)}" aria-label="Settings for ${esc(c.name)}">Settings</button>`}</div>
+    <p class="small muted dc-brand">${esc(c.brand || (it ? it.name : 'Your supplement'))}${it ? ` · follows ${esc(it.auto.by || 'doser')} schedule` : ''}</p>
+    <div class="dc-body">${dcGauge(c, st, true)}${dcMetrics(c, st, H)}</div>
+    ${st.status === 'nodose' ? `<p class="small dc-tip">Set the daily dose so the countdown can start.</p>` : c.paused ? `<p class="small muted dc-tip">Paused${c.pausedAt ? ' since ' + fmtDate(new Date(c.pausedAt)) : ''}. The level stays put until you resume.</p>` : ''}
+    <div class="dc-acts"><button class="btn small primary" type="button" data-action="dc-refill" data-id="${esc(c.id)}">${Math.abs(st.start - DC_GAL) < 2 ? 'Refill (1 gal)' : 'Refill'}</button>
+      <button class="btn small" type="button" data-action="dc-pause" data-id="${esc(c.id)}">${c.paused ? 'Resume' : 'Pause'}</button>
+      <button class="btn small" type="button" data-action="${st.status === 'nodose' ? 'dc-cfg' : 'dc-adjust'}" data-id="${esc(c.id)}">${st.status === 'nodose' ? 'Set dose' : 'Adjust mL'}</button></div>
+  </article>`;
+}
+function dcAlertsHtml(tank){
+  return dcAlerts(tank).map(a => `<div class="dc-alert ${a.st.status === 'empty' ? 'bad' : 'warn'}" role="status"><span>${esc(a.text)}</span><button class="btn small" type="button" data-action="dc-refill" data-id="${esc(a.c.id)}">Refill now</button></div>`).join('');
+}
+function dcTodayHtml(tank){
+  const L = dcAll(tank.id);
+  if (!L.length) {
+    if (S.config.prefs.dcHide) return '';
+    const hasDose = S.config.items.some(i => i.tank === tank.id && !i.gone && (i.group === 'additive' || (i.group === 'equipment' && ['doser', 'controller'].includes(i.type))));
+    if (!hasDose) return '';
+    return `<section class="section"><div class="sec-head"><h2>Dosing containers</h2></div><div class="card dc-intro"><p class="small"><b>Know when your Alk, Cal and Mag jugs run dry.</b> Each container counts down with your doser and warns you before it’s empty.</p>
+      <div class="row"><button class="btn small primary" type="button" data-action="dc-setup">Set up containers</button><button class="btn small ghost" type="button" data-action="dc-hide">Not now</button></div></div></section>`;
+  }
+  const nx = dcNext(tank); const tot = L.reduce((a, c) => { const st = dcState(c); return st.monthly == null ? a : a + st.monthly; }, 0); const anyCost = L.some(c => num(c.cost) != null);
+  return `<section class="section"><div class="sec-head"><h2>Dosing containers</h2><a class="small" href="#containers">Details</a></div>
+    ${dcAlertsHtml(tank)}
+    <div class="dc-row">${L.map(c => { const st = dcState(c); const [pc, pl] = DC_PILL[st.status];
+      return `<button class="card dc-mini" type="button" data-action="dc-view" data-id="${esc(c.id)}" style="--dc:${esc(c.color)}">${dcGauge(c, st)}<b class="dc-mn">${esc(dcShort(c))}</b><span class="pill ${pc}">${pl}</span><small class="muted">${st.status === 'nodose' ? 'Tap to set' : st.status === 'paused' ? dcMl(st.left) + ' mL' : dcDaysTxt(st) + ' left'}</small></button>`; }).join('')}</div>
+    ${nx ? `<p class="small muted dc-sum">${nx.st.status === 'empty' ? `<b>${esc(nx.c.name)}</b> is empty` : `Next to run out: <b>${esc(nx.c.name)}</b> in ${dcDaysTxt(nx.st)}${nx.st.emptyAt ? ` (${fmtDate(nx.st.emptyAt)})` : ''}`}${anyCost ? ` · ${money(tot)}/mo` : ''}</p>` : ''}
+  </section>`;
+}
+function viewContainers(){
+  const tank = activeTank(); const L = dcAll(tank.id); const D = dcData();
+  if (!L.length) return `${pageHead('Dosing containers', 'Your Alk, Cal and Mag jugs count down with your doser, so you know when to mix more.')}
+    <section class="section"><div class="card dc-intro"><p>Starts each container at 1 gallon (3,785 mL), takes off your daily dose, and warns you when it’s low or empty. It also logs every refill and what your dosing costs a month.</p>
+      <div class="row"><button class="btn primary" type="button" data-action="dc-setup">Set up Alk, Cal and Mag</button><button class="btn" type="button" data-action="dc-add">Add one container</button></div></div></section>`;
+  const H = dcHistory(tank.id); const nx = dcNext(tank);
+  const tot = L.reduce((a, c) => { const st = dcState(c); return st.monthly == null ? a : a + st.monthly; }, 0); const mlDay = L.reduce((a, c) => a + (c.paused ? 0 : dcRate(c)), 0);
+  const allPaused = L.every(c => c.paused);
+  const kpi = (lab, big, sub, cls) => `<div class="card dc-kpi"><small>${lab}</small><b${cls ? ` class="${cls}"` : ''}>${big}</b><small class="muted">${sub}</small></div>`;
+  const filt = D.filter && (D.filter === 'all' || L.some(c => c.id === D.filter)) ? D.filter : 'all';
+  const rows = H.rs.filter(r => filt === 'all' || r.cid === filt).sort((a, b) => D.sort === 'old' ? (a.at < b.at ? -1 : 1) : (a.at < b.at ? 1 : -1));
+  return `${pageHead('Dosing containers', `${esc(tank.name)} · counts down with your doser`)}
+  ${dcAlertsHtml(tank) ? `<section class="section">${dcAlertsHtml(tank)}</section>` : ''}
+  <section class="section"><div class="dc-kpis">
+    ${kpi('Next to run out', nx ? esc(nx.c.name) : '–', nx ? (nx.st.status === 'empty' ? 'Refill now' : `${dcDaysTxt(nx.st)} left${nx.st.emptyAt ? ' · ' + fmtDate(nx.st.emptyAt) : ''}`) : allPaused ? 'All paused' : 'Set a daily dose', nx && nx.st.status === 'empty' ? 'bad' : nx && nx.st.status === 'low' ? 'warn' : '')}
+    ${kpi('Cost a month', L.some(c => num(c.cost) != null) ? money(tot) : '–', `${fmtNum(mlDay, mlDay < 10 ? 1 : 0)} mL/day in all`)}
+    ${kpi('Spent this month', money(H.month), `${H.monthN} refill${H.monthN === 1 ? '' : 's'}`)}
+    ${kpi('Spent this year', money(H.ytd), `${H.ytdN} refill${H.ytdN === 1 ? '' : 's'}`)}
+  </div></section>
+  <section class="section"><div class="sec-head"><h2>Containers</h2><span class="sec-acts"><button class="btn small" type="button" data-action="dc-pause-all">${allPaused ? 'Resume all' : 'Pause all'}</button><button class="btn small" type="button" data-action="dc-add">Add</button></span></div>
+    <div class="dc-cards">${L.map(c => dcCardHtml(c, H)).join('')}</div>
+    ${L.length > 1 ? '<p class="small muted dc-swipe">Swipe to see each container.</p>' : ''}
+  </section>
+  <section class="section"><div class="sec-head"><h2>Refill history</h2><button class="btn small" type="button" data-action="dc-csv"${H.rs.length ? '' : ' disabled'}>Export CSV</button></div>
+    <div class="dc-filters"><div class="seg" role="group" aria-label="Show refills for">${[['all', 'All']].concat(L.map(c => [c.id, dcShort(c)])).map(([k, l]) => `<button type="button" data-action="dc-filter" data-v="${esc(k)}" aria-pressed="${filt === k}">${esc(l)}</button>`).join('')}</div>
+      <div class="seg" role="group" aria-label="Sort refills">${[['new', 'Newest first'], ['old', 'Oldest first']].map(([k, l]) => `<button type="button" data-action="dc-sort" data-v="${k}" aria-pressed="${(D.sort || 'new') === k}">${l}</button>`).join('')}</div></div>
+    ${rows.length ? `<div class="dc-hist">${rows.map(r => { const c = dcById(r.cid); const s = H.since[r.id]; const d = parseLocal(r.at);
+      return `<div class="card dc-h" style="--dc:${esc(c ? c.color : '#adb5bd')}"><div class="dc-h1"><span class="dc-chip">${esc(c ? dcShort(c) : (r.name || 'Removed'))}</span><b>${fmtDateY(d)}</b><small class="muted">${fmtTime(d)}</small><b class="dc-cost">${num(r.cost) != null ? money(r.cost) : '–'}</b></div>
+        <div class="small dc-h2">${dcMl(r.vol)} mL added${s != null ? ` · ${fmtNum(s, 1)} days since last` : ' · first logged'}</div>${r.note ? `<div class="small muted dc-h2">${esc(r.note)}</div>` : ''}
+        <div class="row dc-h3"><button class="btn small ghost" type="button" data-action="dc-redit" data-id="${esc(r.id)}">Edit</button><button class="btn small ghost" type="button" data-action="dc-rdel" data-id="${esc(r.id)}">Delete</button></div></div>`; }).join('')}</div>`
+      : `<div class="empty">${H.rs.length ? 'No refills for this container yet.' : 'Each time you tap Refill, it’s logged here with the date, amount and cost.'}</div>`}
+    <label class="dc-exp"><input type="checkbox" data-action="dc-toexp"${D.toExp ? ' checked' : ''}> <span>Count refill costs in Expenses<small class="muted">Leave off if you already log the bulk supplement you mix from, so it isn’t counted twice.</small></span></label>
+  </section>`;
+}
+
+/* sheets */
+function openDcView(id){ const c = dcById(id); if (!c) return; openSheet(c.name, `${dcCardHtml(c, dcHistory(c.tank), true)}<div class="row" style="margin-top:12px"><button class="btn small" type="button" data-action="dc-cfg" data-id="${esc(c.id)}">Settings</button><a class="btn small ghost" href="#containers" data-action="dc-go">All containers and refills</a></div>`); }
+function openDcCfg(id){
+  const tank = activeTank(); const isNew = !id; const c = isNew ? dcNew(tank, {}) : dcById(id); if (!c) return;
+  const adds = S.config.items.filter(i => i.group === 'additive' && i.tank === c.tank && !i.gone);
+  const it = dcLinked(c); const rate = dcRate(c);
+  openSheet(isNew ? 'Add a container' : `${c.name} settings`, `<form class="form" data-form="dc-cfg" autocomplete="off"><input type="hidden" name="id" value="${isNew ? '' : esc(c.id)}">
+    <div class="grid2">${field('Name', `<input id="dcName" name="name" required maxlength="30" value="${esc(c.name)}">`, 'dcName')}${field('Brand or mix', `<input id="dcBrand" name="brand" maxlength="40" value="${esc(c.brand || '')}" placeholder="BRS Soda Ash">`, 'dcBrand')}</div>
+    ${field('Follow a supplement’s doser schedule', `<select id="dcItem" name="item"><option value="">No, I’ll type the daily dose</option>${opts(adds.map(a => [a.id, a.name + (a.auto && a.auto.on ? ` (${autoText(a)})` : '')]), c.item || '')}</select>`, 'dcItem', adds.length ? 'When the supplement is set to automatic dosing on its page, the daily dose comes from there and changes when you change it.' : 'Add your supplements under My Reef to link them here.')}
+    <fieldset class="dc-dose"><legend>Daily dose</legend>
+      ${field('Daily dose (mL a day)', `<input id="dcDaily" name="daily" type="number" inputmode="decimal" min="0" step="0.1" value="${it ? fmtNum(rate, 2) : esc(c.daily ?? '')}"${it ? ' disabled' : ''} placeholder="55">`, 'dcDaily', it ? `From the doser schedule: ${esc(autoText(it))}.` : '')}
+      <div class="grid2">${field('mL per dose', `<input id="dcPer" name="per" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(c.per ?? '')}"${it ? ' disabled' : ''} placeholder="5">`, 'dcPer')}${field('Doses a day', `<input id="dcCount" name="count" type="number" inputmode="numeric" min="1" step="1" value="${esc(c.count ?? '')}"${it ? ' disabled' : ''} placeholder="11">`, 'dcCount')}</div>
+      <small class="muted">Optional: fill in mL per dose and doses a day and the daily dose is worked out for you.</small></fieldset>
+    <div class="grid2">${field('Full container (mL)', `<input id="dcStart" name="start" type="number" inputmode="numeric" min="50" step="1" required value="${esc(c.start)}">`, 'dcStart', '1 US gallon = 3,785 mL')}${field('Cost of a full container ($)', `<input id="dcCost" name="cost" type="number" inputmode="decimal" min="0" step="0.01" value="${esc(c.cost ?? '')}" placeholder="12.50">`, 'dcCost')}</div>
+    <div class="row dc-vols">${[[3785, '1 gal'], [1893, '½ gal'], [7571, '2 gal'], [5000, '5 L']].map(([v, l]) => `<button class="btn small ghost" type="button" data-action="dc-vol" data-v="${v}">${l}</button>`).join('')}</div>
+    ${field('Last filled', `<input id="dcFilled" name="filled" type="datetime-local" required value="${esc(String(c.filledAt || nowStr()).slice(0, 16))}">`, 'dcFilled', isNew ? 'The countdown starts from a full container at this time.' : 'Changing this restarts the countdown from a full container at that time.')}
+    <fieldset><legend>Warn me when it’s low</legend><div class="grid2">${field('% left', `<input id="dcLowP" name="lowPct" type="number" inputmode="numeric" min="0" max="90" step="1" value="${esc(c.lowPct ?? '')}">`, 'dcLowP')}${field('Days left', `<input id="dcLowD" name="lowDays" type="number" inputmode="numeric" min="0" max="60" step="1" value="${esc(c.lowDays ?? '')}">`, 'dcLowD')}</div><small class="muted">Warns at whichever comes first. Leave one blank to use only the other.</small></fieldset>
+    <div class="form-actions">${isNew ? '<span></span>' : `<button class="btn ghost danger" type="button" data-action="dc-del" data-id="${esc(c.id)}">Delete</button>`}<button class="btn primary" type="submit">${isNew ? 'Add container' : 'Save'}</button></div></form>`);
+  const sync = () => { const p = num($('#dcPer').value), n = num($('#dcCount').value); if (p != null && n != null && !$('#dcDaily').disabled) $('#dcDaily').value = Math.round(p * n * 100) / 100; };
+  $('#dcPer') && $('#dcPer').addEventListener('input', sync); $('#dcCount') && $('#dcCount').addEventListener('input', sync);
+  $('#dcItem') && $('#dcItem').addEventListener('change', e => { const a = itemById(e.target.value); const on = !!(a && a.auto && a.auto.on && dcUnitMl(a.unit)); ['#dcDaily', '#dcPer', '#dcCount'].forEach(s => { $(s).disabled = on; }); if (on) $('#dcDaily').value = fmtNum(autoPerDayOn(a, todayStr()) * dcUnitMl(a.unit), 2); else if (a && $('#dcDaily').value === '') { const d = dcDailyFromTask(a); if (d != null) $('#dcDaily').value = d; } if (a && !$('#dcBrand').value) $('#dcBrand').value = a.name; });
+}
+function submitDcCfg(f){
+  const v = formVals(f); const tank = activeTank(); const D = dcData(); const isNew = !v.id; const c = isNew ? dcNew(tank, {}) : dcById(v.id); if (!c) return;
+  const start = Math.max(50, num(v.start) || DC_GAL); const filled = v.filled || nowStr();
+  if (!isNew) dcRebase(c);
+  c.name = (v.name || c.name).slice(0, 30); c.brand = (v.brand || '').slice(0, 40); c.item = v.item || '';
+  if (!dcLinked(c)) { c.daily = num(v.daily) != null ? Math.max(0, num(v.daily)) : null; c.per = num(v.per); c.count = num(v.count); }
+  c.cost = num(v.cost) != null ? Math.max(0, num(v.cost)) : null; c.lowPct = num(v.lowPct); c.lowDays = num(v.lowDays);
+  if (isNew) { const d = DC_DEF.find(x => x.re.test(c.name) && !(x.no && x.no.test(c.name))); if (d && !dcAll(tank.id).some(x => x.key === d.key)) { c.key = d.key; c.color = DC_COL[d.key]; } }
+  if (isNew || filled !== String(c.filledAt || '').slice(0, 16)) { c.filledAt = filled; c.base = start; c.baseAt = Math.min(Date.now(), +parseLocal(filled)); if (c.paused) { c.base = dcLeft({...c, paused:false}); c.baseAt = Date.now(); } }
+  else if (c.base > start) c.base = start;
+  c.start = start;
+  if (isNew) D.list.push(c);
+  saveConfig(); closeSheet(); render(); toast(isNew ? `${c.name} added` : 'Saved');
+}
+function openDcRefill(id){
+  const c = dcById(id); if (!c) return;
+  openSheet(`Refill ${c.name}`, `<form class="form" data-form="dc-refill" autocomplete="off"><input type="hidden" name="id" value="${esc(c.id)}">
+    <p class="small muted">Sets the container back to full and logs the refill.</p>
+    <div class="grid2">${field('Amount added (mL)', `<input id="dcrVol" name="vol" type="number" inputmode="numeric" min="1" step="1" required value="${esc(c.start)}">`, 'dcrVol')}${field('Cost ($)', `<input id="dcrCost" name="cost" type="number" inputmode="decimal" min="0" step="0.01" value="${num(c.cost) != null ? (+c.cost).toFixed(2) : ''}" placeholder="0.00">`, 'dcrCost')}</div>
+    ${field('When', `<input id="dcrAt" name="at" type="datetime-local" required value="${esc(nowStr())}">`, 'dcrAt')}
+    ${field('Note (optional)', `<input id="dcrNote" name="note" maxlength="120" placeholder="Fresh mix, cleaned the dosing line">`, 'dcrNote')}
+    <div class="form-actions"><span></span><button class="btn primary" type="submit">Log refill</button></div></form>`);
+}
+function submitDcRefill(f){
+  const v = formVals(f); const c = dcById(v.id); if (!c) return; const D = dcData();
+  const vol = Math.max(1, num(v.vol) || c.start); const at = v.at || nowStr(); const cost = num(v.cost);
+  D.refills.push({id:uid(), cid:c.id, tank:c.tank, name:c.name, at, vol, cost:cost != null ? Math.max(0, cost) : null, note:(v.note || '').slice(0, 120)});
+  c.base = vol; c.baseAt = Math.min(Date.now(), +parseLocal(at)); c.filledAt = at; if (vol > c.start) c.start = vol;
+  if (num(c.cost) == null && cost != null && cost > 0 && Math.abs(vol - c.start) < 2) c.cost = cost;
+  if (c.paused) { c.base = vol; c.baseAt = Date.now(); }
+  saveConfig(); closeSheet(); render(); toast(`${c.name} refilled to ${dcMl(vol)} mL`);
+}
+function openDcAdjust(id, mode){
+  const c = dcById(id); if (!c) return; const left = Math.round(dcLeft(c)); mode = mode || 'sub';
+  openSheet(`Adjust ${c.name}`, `<form class="form" data-form="dc-adjust" autocomplete="off"><input type="hidden" name="id" value="${esc(c.id)}"><input type="hidden" name="mode" value="${mode}">
+    <p class="small muted">For priming the line, a test dose or matching what you see in the jug. This isn’t logged as a refill.</p>
+    <div class="seg" role="group" aria-label="How to adjust">${[['sub', 'Take off mL'], ['set', 'Set the level']].map(([k, l]) => `<button type="button" data-action="dc-adj-mode" data-id="${esc(c.id)}" data-v="${k}" aria-pressed="${mode === k}">${l}</button>`).join('')}</div>
+    ${field(mode === 'sub' ? 'mL to take off' : 'mL in the container now', `<input id="dcaAmt" name="amt" type="number" inputmode="decimal" min="0" step="1" required value="${mode === 'sub' ? 50 : left}">`, 'dcaAmt', `Now: about ${dcMl(left)} mL of ${dcMl(c.start)} mL`)}
+    <div class="form-actions"><span></span><button class="btn primary" type="submit">Save</button></div></form>`);
+}
+function submitDcAdjust(f){
+  const v = formVals(f); const c = dcById(v.id); if (!c) return; const amt = Math.max(0, num(v.amt) || 0); const left = dcLeft(c);
+  c.base = v.mode === 'set' ? Math.min(amt, c.start) : Math.max(0, left - amt); c.baseAt = Date.now();
+  saveConfig(); closeSheet(); render(); toast(`${c.name}: ${dcMl(c.base)} mL left`);
+}
+function openDcRedit(id){
+  const r = dcData().refills.find(x => x.id === id); if (!r) return; const c = dcById(r.cid);
+  openSheet('Edit refill', `<form class="form" data-form="dc-redit" autocomplete="off"><input type="hidden" name="id" value="${esc(r.id)}">
+    <p class="small muted">${esc(c ? c.name : r.name || '')} · changes your history and spending, not the level in the container.</p>
+    <div class="grid2">${field('Amount added (mL)', `<input id="dceVol" name="vol" type="number" inputmode="numeric" min="1" step="1" required value="${esc(r.vol)}">`, 'dceVol')}${field('Cost ($)', `<input id="dceCost" name="cost" type="number" inputmode="decimal" min="0" step="0.01" value="${num(r.cost) != null ? (+r.cost).toFixed(2) : ''}">`, 'dceCost')}</div>
+    ${field('When', `<input id="dceAt" name="at" type="datetime-local" required value="${esc(String(r.at).slice(0, 16))}">`, 'dceAt')}
+    ${field('Note', `<input id="dceNote" name="note" maxlength="120" value="${esc(r.note || '')}">`, 'dceNote')}
+    <div class="form-actions"><button class="btn ghost danger" type="button" data-action="dc-rdel" data-id="${esc(r.id)}">Delete</button><button class="btn primary" type="submit">Save</button></div></form>`);
+}
+function submitDcRedit(f){
+  const v = formVals(f); const r = dcData().refills.find(x => x.id === v.id); if (!r) return;
+  r.vol = Math.max(1, num(v.vol) || r.vol); r.cost = num(v.cost) != null ? Math.max(0, num(v.cost)) : null; r.at = v.at || r.at; r.note = (v.note || '').slice(0, 120);
+  saveConfig(); closeSheet(); render(); toast('Refill updated');
+}
+function dcCsv(tank){
+  const H = dcHistory(tank.id); const q = s => `"${String(s ?? '').replace(/"/g, '""')}"`;
+  const rows = H.rs.slice().sort((a, b) => a.at < b.at ? 1 : -1).map(r => { const c = dcById(r.cid); const d = parseLocal(r.at); const s = H.since[r.id];
+    return [q(`${toLocalStr(d).slice(0, 10)} ${fmtTime(d)}`), q(c ? c.name : r.name || ''), Math.round(+r.vol || 0), num(r.cost) != null ? (+r.cost).toFixed(2) : '', s != null ? s.toFixed(1) : '', q(r.note || '')].join(','); });
+  return ['Date,Supplement,Volume Added (mL),Cost ($),Days Since Last Refill,Notes'].concat(rows).join('\n');
+}
+function dcAfter(){
+  const o = S.config && S.config.order && S.config.order.today; if (o && o.length && !o.includes('containers')) { const i = o.indexOf('dosing'); o.splice(i >= 0 ? i + 1 : o.length, 0, 'containers'); saveConfig(); }
+}
+const DC_ACTIONS = {
+  'dc-setup': () => { dcSetup(activeTank()); render(); const L = dcAll(activeTank().id); toast('Containers added. Set each daily dose and cost.'); const first = L.find(c => dcState(c).status === 'nodose'); if (first) openDcCfg(first.id); },
+  'dc-hide': () => { S.config.prefs.dcHide = 1; saveConfig(); render(); toast('Hidden. You’ll find it under More › Dosing containers.'); },
+  'dc-add': () => openDcCfg(null),
+  'dc-view': el => openDcView(el.dataset.id),
+  'dc-go': () => { closeSheet(); location.hash = '#containers'; },
+  'dc-cfg': el => openDcCfg(el.dataset.id),
+  'dc-vol': el => { const i = $('#dcStart'); if (i) i.value = el.dataset.v; },
+  'dc-refill': el => openDcRefill(el.dataset.id),
+  'dc-adjust': el => openDcAdjust(el.dataset.id),
+  'dc-adj-mode': el => openDcAdjust(el.dataset.id, el.dataset.v),
+  'dc-pause': el => { const c = dcById(el.dataset.id); if (!c) return; if (c.paused) { c.paused = false; c.pausedAt = null; c.baseAt = Date.now(); } else { dcRebase(c); c.paused = true; c.pausedAt = Date.now(); } saveConfig(); if (sheetOpen()) openDcView(c.id); render(); toast(`${c.name} ${c.paused ? 'paused' : 'resumed'}`); },
+  'dc-pause-all': () => { const L = dcAll(activeTank().id); const all = L.every(c => c.paused); for (const c of L) { if (all) { c.paused = false; c.pausedAt = null; c.baseAt = Date.now(); } else if (!c.paused) { dcRebase(c); c.paused = true; c.pausedAt = Date.now(); } } saveConfig(); render(); toast(all ? 'All containers resumed' : 'All containers paused'); },
+  'dc-del': el => { const c = dcById(el.dataset.id); if (!c) return; confirmSheet(`Delete ${c.name}?`, 'The container goes away. Its refills stay in your history.', 'Delete', () => { const D = dcData(); D.list = D.list.filter(x => x.id !== c.id); saveConfig(); closeSheet(); render(); toast('Deleted'); }); },
+  'dc-filter': el => { dcData().filter = el.dataset.v; saveConfig(); render(); },
+  'dc-sort': el => { dcData().sort = el.dataset.v; saveConfig(); render(); },
+  'dc-redit': el => openDcRedit(el.dataset.id),
+  'dc-rdel': el => { const D = dcData(); const r = D.refills.find(x => x.id === el.dataset.id); if (!r) return; confirmSheet('Delete this refill?', `${fmtDateY(parseLocal(r.at))} · ${dcMl(r.vol)} mL. The level in the container doesn’t change.`, 'Delete', () => { D.refills = D.refills.filter(x => x.id !== r.id); saveConfig(); closeSheet(); render(); toast('Refill deleted'); }); },
+  'dc-csv': async () => { await offerDownload(`bbr-console-refills-${todayStr()}.csv`, dcCsv(activeTank())); toast('Refill history exported'); },
+  'dc-toexp': () => { const D = dcData(); D.toExp = !D.toExp; saveConfig(); render(); toast(D.toExp ? 'Refill costs now show in Expenses' : 'Refill costs left out of Expenses'); },
+};
+const DC_FORMS = {'dc-cfg':submitDcCfg, 'dc-refill':submitDcRefill, 'dc-adjust':submitDcAdjust, 'dc-redit':submitDcRedit};
+
+/* ---------- Husbandry: how well the care routine is kept up ----------
+   Done tasks count for it; skipped tasks and past-due tasks count against it. */
+const HUS_CAT = {dose:'Dosing', feed:'Feeding', maint:'Maintenance', misc:'Maintenance', media:'Maintenance', test:'Testing', water:'Water changes'};
+const HUS_COL = {Dosing:'#4dabf7', Feeding:'#ffa94d', Maintenance:'#9775fa', Testing:'#22c7a9', 'Water changes':'#74c0fc', Other:'#adb5bd'};
+function husbandry(tankId, days){
+  days = days || 30;
+  const sod = startOfDay(new Date()); const from = addDays(sod, -(days - 1));
+  const cats = {}, per = {}; let done = 0, skip = 0, miss = 0;
+  const bump = (cat, k, n) => { const c = cats[cat] = cats[cat] || {done:0, skip:0, miss:0}; c[k] += n || 1; };
+  const wk = [0, 1, 2, 3].map(w => ({from:addDays(sod, -(7 * w + 6)), to:addDays(sod, -(7 * w) + 1), done:0, skip:0, miss:0}));
+  const inWeek = d => wk.find(w => d >= w.from && d < w.to);
+  for (const e of entriesFor(tankId, addDays(sod, -27), null)) {
+    const d = parseLocal(e.at); const w = inWeek(d); const inWin = d >= from;
+    if (e.t === 'skip') {
+      if (w) w.skip++;
+      if (!inWin) continue;
+      skip++; bump(HUS_CAT[e.kind] || 'Other', 'skip');
+      const key = e.task || e.title; const p = per[key] = per[key] || {title:e.title || 'Task', done:0, skip:0}; p.skip++;
+      continue;
+    }
+    const ids = Array.isArray(e.tasks) && e.tasks.length ? e.tasks : e.task ? [e.task] : [];
+    if (!ids.length) continue;
+    if (w) w.done += ids.length;
+    if (!inWin) continue;
+    done += ids.length;
+    for (const id of ids) { const t = taskById(id); bump(HUS_CAT[t ? t.kind : e.t] || 'Other', 'done'); const p = per[id] = per[id] || {title:t ? t.title : (e.title || 'Task'), done:0, skip:0}; p.done++; }
+  }
+  const late = [];
+  for (const t of liveTasks().filter(t => t.tank === tankId)) {
+    const due = parseLocal(t.nextDue); if (!(due < sod)) continue;
+    const lateDays = Math.max(1, Math.round((sod - startOfDay(due)) / DAY));
+    const every = t.kind === 'media' || !t.every ? 0 : +t.every;
+    const n = every ? Math.min(1 + Math.floor((lateDays - 1) / every), Math.ceil(days / every)) : 1;
+    miss += n; wk[0].miss += n; late.push({t, n, lateDays}); bump(HUS_CAT[t.kind] || 'Other', 'miss', n);
+  }
+  const tot = done + skip + miss;
+  const pct = (a, b) => b ? Math.round(a / b * 100) : null;
+  const weeks = wk.map((w, i) => ({label:['This week', 'Last week', '2 weeks ago', '3 weeks ago'][i], done:w.done, skip:w.skip, miss:w.miss, score:pct(w.done, w.done + w.skip + w.miss)})).reverse();
+  const skipped = Object.values(per).filter(p => p.skip).sort((a, b) => b.skip - a.skip || a.title.localeCompare(b.title));
+  return {score:pct(done, tot), done, skip, miss, tot, days, cats, per, late, weeks, skipped};
+}
+function husLabel(H){ return H.score == null ? 'No tasks yet' : scoreLabel(H.score)[1]; }
+function husFacts(H){ return `${H.done} done · ${H.skip} skipped${H.miss ? ` · ${H.miss} past due` : ''}`; }
+function husHtml(H){
+  if (H.score == null) return `<fieldset><legend>Husbandry over ${H.days} days</legend><small class="muted">Mark tasks done or skip them, and this score shows how well the routine is kept up. Done tasks count for it; skipped and past-due tasks count against it.</small></fieldset>`;
+  const bar = (v, c) => `<span class="sbar"${c ? ` style="--pc:${c}"` : ''}><i style="width:${v}%"></i></span>`;
+  const cats = Object.entries(H.cats).map(([k, c]) => ({k, ...c, tot:c.done + c.skip + c.miss})).filter(c => c.tot).sort((a, b) => (a.done / a.tot) - (b.done / b.tot));
+  return `<fieldset><legend>Husbandry over ${H.days} days</legend>
+    <p class="small" style="margin:0 0 10px"><b>${H.done} done</b> · ${H.skip} skipped${H.miss ? ` · ${H.miss} past due` : ''}. Done tasks count for the score; skipped and past-due tasks count against it.</p>
+    <div class="hus-weeks" role="img" aria-label="Husbandry by week: ${H.weeks.map(w => `${w.label} ${w.score == null ? 'no tasks' : w.score + '%'}`).join(', ')}">${H.weeks.map(w => `<span class="hus-wk${w.score == null ? ' none' : ''}"><b>${w.score == null ? '–' : w.score + '%'}</b><span class="hus-col"><i class="${scoreLabel(w.score)[0]}" style="height:${w.score == null ? 4 : Math.max(6, w.score)}%"></i></span><small>${w.label}</small></span>`).join('')}</div>
+    <div class="stab-list" style="margin-top:12px">${cats.map(c => { const s = Math.round(c.done / c.tot * 100); return `<div class="stab-row"><span><b>${esc(c.k)}</b><small class="muted">${c.done} done${c.skip ? ` · ${c.skip} skipped` : ''}${c.miss ? ` · ${c.miss} past due` : ''}</small></span>${bar(s, HUS_COL[c.k])}<b>${s}</b></div>`; }).join('')}</div>
+    ${H.skipped.length ? `<p class="small" style="margin:12px 0 0"><b>Skipped most:</b> ${H.skipped.slice(0, 4).map(p => `${esc(p.title)} (${p.skip}×)`).join(', ')}</p>` : ''}
+    ${H.late.length ? `<p class="small" style="margin:6px 0 0"><b>Past due now:</b> ${H.late.slice(0, 4).map(x => `${esc(x.t.title)} (${x.lateDays} day${x.lateDays === 1 ? '' : 's'})`).join(', ')}</p>` : ''}
+  </fieldset>`;
+}
 
 /* =========================================================
    Intro (animated, introduces the app), Welcome back (when the app is
@@ -7578,6 +7993,7 @@ function wbStatus(){
   chips.push(days === null ? ['warn', 'No tests yet'] : [days > 7 ? 'warn' : '', days === 0 ? 'Tested today' : days === 1 ? 'Last test yesterday' : `Last test ${days} days ago`]);
   off.slice(0, 2).forEach(x => chips.push(['warn', `${x.p.short} ${status(x.p, x.r.v).label.toLowerCase()}`]));
   if (tc.items.length) chips.push([tc.n >= tc.items.length ? 'ok' : '', `Tank check ${tc.n}/${tc.items.length}`]);
+  dcAlerts(tank).slice(0, 2).forEach(a => chips.push([a.st.status === 'empty' ? 'bad' : 'warn', `${dcShort(a.c)} container ${a.st.status === 'empty' ? 'empty' : 'low'}`]));
   const act = past || today ? ['tasks', 'See today’s tasks'] : days === null || days > 3 ? ['test', 'Log a test'] : tc.items.length && tc.n < tc.items.length ? ['check', 'Do the tank check'] : ['today', 'Open my tank'];
   return {chips, act, tank};
 }
@@ -9780,6 +10196,7 @@ function expenseRows(all){
   for (const it of S.config.items) { if (!it.purchase || num(it.purchase.cost) == null) continue; if (!all && it.tank !== tank.id) continue;
     rows.push({src:'item', id:it.id, name:it.name, from:it.purchase.from || '', at:it.purchase.on || (it.added || '').slice(0, 10), qty:it.qty || '1', cost:+it.purchase.cost, cat:itemExpCat(it), tank:it.tank}); }
   for (const x of S.expenses) { if (!all && x.tank !== tank.id) continue; rows.push({src:'exp', ...x, cost:+x.cost || 0}); }
+  if (S.config.dc && S.config.dc.toExp) for (const r of S.config.dc.refills || []) { if (!(+r.cost > 0)) continue; if (!all && r.tank !== tank.id) continue; const c = dcById(r.cid); rows.push({src:'refill', id:r.id, name:`${c ? c.name : r.name || 'Supplement'} refill`, from:c ? c.brand || '' : '', at:String(r.at).slice(0, 10), qty:'1', cost:+r.cost, cat:'food', tank:r.tank}); }
   return rows.sort((a, b) => (b.at || '').localeCompare(a.at || ''));
 }
 /* ---------- Calculators ---------- */
@@ -11533,7 +11950,7 @@ const SEARCH_PAGES = [
   ['today', 'Today', 'due tasks summary home'], ['tasks', 'Tasks', 'schedule reminders calendar'], ['reef', 'My Reef / My Tank', 'livestock equipment foods supplements media'], ['charts', 'Charts', 'graphs parameters trends dosing analytics console animation'],
   ['timeline', 'Timeline', 'log history entries journal'], ['gallery', 'Photo gallery', 'pictures albums'], ['notes', 'Notes', ''], ['wishlist', 'Wish list', 'want buy'], ['expenses', 'Expenses', 'money spent cost receipts'],
   ['tools', 'Calculators', 'dosing water change salinity converter turnover'], ['library', 'Species library', 'fish corals invertebrates plants care guides'], ['guide', 'Food & supplement guide', 'feeding'],
-  ['display', 'Wall display', 'wall display tablet kiosk panel crestron dashboard tv screen full screen'], ['deblue', 'Blue-light photo fix', 'photo blue light fix color correct white balance deblue picture camera'], ['pests', 'Pests', 'pests pest aiptasia majano flatworm aefw red bugs nudibranch vermetid sundial sea spider bubble algae valonia cyano cyanobacteria dinos dinoflagellates hair algae bryopsis diatoms bristle worm fireworm crab mantis asterina'], ['light', 'Light & Flow', 'light lighting schedule led ati straton radion hydra kessil moon moonlight sunrise sunset spawning flow pump wavemaker reefwave gyre pulse tide'], ['report', 'Report for your AI', 'report export ai chatgpt gemini claude copilot grok download share summary week month year data analysis advice'], ['today', 'Tank check', 'tank check daily look over checklist routine inspect widget'], ['care', 'Care guide', 'care guide how to keep look after maintain maintenance clean tips last longer forum manufacturer recommendations coral fish invert equipment gear'], ['identify', 'Identify with camera', 'camera photo picture identify identification what is this fish coral pest equipment device scan'], ['cultures', 'Cultures', 'phytoplankton phyto copepods pods cocoa pods culture golden fats tisochrysis t-iso tetraselmis ocean pastures rhodomonas pigment power chaetoceros living glass tisbe tigriopus tigger apocyclops split water change'], ['layout', 'Equipment layout', 'plumbing sump drawing stocking'], ['hub', 'Devices hub', 'hydros apex hanna reefbeat camera kasa wyze eufy lights cameras live view power watts electricity'], ['procedures', 'Test kit procedures', 'timer steps'], ['emergency', 'Emergency & vacation', 'contacts sitter power outage generator vacation phone numbers'], ['newtank', 'New tank guide', 'cycle cycling setup ammonia nitrite beginner'], ['icp', 'ICP tests', 'icp lab triton ati fauna marin trace elements metals'],
+  ['display', 'Wall display', 'wall display tablet kiosk panel crestron dashboard tv screen full screen'], ['deblue', 'Blue-light photo fix', 'photo blue light fix color correct white balance deblue picture camera'], ['pests', 'Pests', 'pests pest aiptasia majano flatworm aefw red bugs nudibranch vermetid sundial sea spider bubble algae valonia cyano cyanobacteria dinos dinoflagellates hair algae bryopsis diatoms bristle worm fireworm crab mantis asterina'], ['light', 'Light & Flow', 'light lighting schedule led ati straton radion hydra kessil moon moonlight sunrise sunset spawning flow pump wavemaker reefwave gyre pulse tide'], ['report', 'Report for your AI', 'report export ai chatgpt gemini claude copilot grok download share summary week month year data analysis advice'], ['today', 'Tank check', 'tank check daily look over checklist routine inspect widget'], ['containers', 'Dosing containers', 'dosing container containers jug gallon refill alk alkalinity calcium magnesium hydros doser countdown runs out empty low supplement cost month'], ['care', 'Care guide', 'care guide how to keep look after maintain maintenance clean tips last longer forum manufacturer recommendations coral fish invert equipment gear'], ['identify', 'Identify with camera', 'camera photo picture identify identification what is this fish coral pest equipment device scan'], ['cultures', 'Cultures', 'phytoplankton phyto copepods pods cocoa pods culture golden fats tisochrysis t-iso tetraselmis ocean pastures rhodomonas pigment power chaetoceros living glass tisbe tigriopus tigger apocyclops split water change'], ['layout', 'Equipment layout', 'plumbing sump drawing stocking'], ['hub', 'Devices hub', 'hydros apex hanna reefbeat camera kasa wyze eufy lights cameras live view power watts electricity'], ['procedures', 'Test kit procedures', 'timer steps'], ['emergency', 'Emergency & vacation', 'contacts sitter power outage generator vacation phone numbers'], ['newtank', 'New tank guide', 'cycle cycling setup ammonia nitrite beginner'], ['icp', 'ICP tests', 'icp lab triton ati fauna marin trace elements metals'],
 ];
 function openSearch(){
   openSheet('Search', `<div class="form">${field('Search the app', `<input type="search" id="gSearch" data-autofocus placeholder="Gear, livestock, tasks, notes, species…" autocomplete="off" enterkeyhint="search">`, 'gSearch')}<div class="ord-hint"><span>Not sure what something is?</span><a class="btn small" href="#identify" data-action="go-identify">Identify with camera</a></div><div id="gResults" class="search-res" role="region" aria-live="polite"><small class="muted">Searches everything you’ve added, your notes and contacts, ${fmtAmt(speciesPool().length)} species, ${fmtAmt(GEAR.length)} gear models and every page.</small></div></div>`);
@@ -11849,17 +12266,20 @@ function tankPulse(tankId){
   const fresh = ever.length ? Math.round((1 - stale.length / ever.length) * 100) : null;
   const live = liveTasks().filter(t => t.tank === tankId); const late = live.filter(t => parseLocal(t.nextDue) < startOfDay(now));
   const care = live.length ? Math.round(clamp(100 - late.length / live.length * 140, 0, 100)) : 100;
+  const hus = husbandry(tankId);
   const inPct = recent.length ? Math.round(inRange.length / recent.length * 100) : null;
-  const reef = inPct == null ? null : Math.round(0.4 * inPct + 0.3 * (stability ?? inPct) + 0.15 * (fresh ?? 100) + 0.15 * care);
+  const reef = inPct == null ? null : Math.round(0.4 * inPct + 0.3 * (stability ?? inPct) + 0.15 * (fresh ?? 100) + 0.15 * (hus.score ?? care));
   const next = [];
   for (const x of recent) { const st = status(x.p, x.r.v); if (st.cls === 'ok') continue; const low = x.r.v < x.p.lo;
     next.push({lvl:st.cls === 'bad' ? 'bad' : 'warn', w:3, t:`${x.p.name} is ${low ? 'low' : 'high'} at ${fmtNum(x.r.v, x.p.dec)} ${x.p.unit} (target ${fmtNum(x.p.lo, x.p.dec)}–${fmtNum(x.p.hi, x.p.dec)})`, a:'Retest to confirm, then correct it slowly over a few days.'}); }
   for (const x of stab.filter(x => (x.score < 70 && (x.min < x.p.lo || x.max > x.p.hi)) || x.score < 45).sort((a, b) => a.score - b.score)) next.push({lvl:'warn', w:2, t:`${x.p.name} swung ${fmtNum(x.min, x.p.dec)}–${fmtNum(x.max, x.p.dec)} ${x.p.unit} in the last 30 days`, a:PULSE_TIP[x.p.key] || 'Small, regular changes keep it steadier than big corrections.'});
   for (const x of stale.slice(0, 3)) next.push({lvl:'warn', w:1, t:`${x.p.name} hasn’t been tested in ${Math.round((now - x.r.at) / DAY)} days`, a:'Test it so the scores reflect the tank today.'});
   if (late.length) next.push({lvl:'warn', w:1.5, t:`${late.length} task${late.length > 1 ? 's are' : ' is'} past due`, a:'Do them or move them on the Tasks tab.'});
+  for (const p of hus.skipped.filter(p => p.skip >= 3).slice(0, 2)) next.push({lvl:'warn', w:1.2, t:`${p.title} was skipped ${p.skip} times in the last 30 days`, a:'If it isn’t needed that often, change how often it repeats on the Tasks tab.'});
+  { const tk = tankById(tankId); if (tk) for (const x of dcAlerts(tk).slice(0, 2)) next.push({lvl:x.st.status === 'empty' ? 'bad' : 'warn', w:x.st.status === 'empty' ? 2 : 1.3, t:x.text, a:'Mix a new batch, then tap Refill under Dosing containers.'}); }
   for (const it of rodiUnits().filter(i => i.tank === tankId)) { const last = rodiReads(it.id).pop(); if (last && num(last.di) > 0) next.push({lvl:'bad', w:2.5, t:`${it.name}: after DI reads ${fmtNum(last.di)} ppm`, a:'Replace the DI resin before making more water.'}); }
   next.sort((a, b) => b.w - a.w);
-  return {params, rows, ever, recent, inRange, inPct, stab, stability, fresh, care, late, reef, next};
+  return {params, rows, ever, recent, inRange, inPct, stab, stability, fresh, care, hus, late, reef, next};
 }
 function ringSvg(v, label){
   const r = 26, c = 2 * Math.PI * r; const [cls] = scoreLabel(v); const f = v == null ? 0 : v / 100;
@@ -11871,8 +12291,8 @@ function pulseHtml(tank){
   const [rc, rl] = scoreLabel(P.reef), [sc, sl] = scoreLabel(P.stability);
   return `<section class="section"><div class="sec-head"><h2>Tank health</h2><span class="sec-acts"><button class="btn small" type="button" data-action="pulse-open">Details</button>${hubCanRead() ? `<button class="btn small" type="button" data-action="advisor-run">AI check-up</button>` : ''}</span></div>
     <button class="card pulse" type="button" data-action="pulse-open">
-      <span class="pulse-scores"><span class="pscore">${ringSvg(P.reef, 'Reef score')}<span><b>Reef score</b><span class="pill ${rc}">${rl}</span></span></span><span class="pscore">${ringSvg(P.stability, 'Stability score')}<span><b>Stability</b><span class="pill ${sc}">${P.stability == null ? 'Needs 3+ tests' : sl}</span></span></span></span>
-      <span class="pulse-facts"><span><b>${P.inRange.length} of ${P.recent.length}</b> in range</span><span><b>${P.recent.length - P.inRange.length}</b> out of range</span>${P.late.length ? `<span><b>${P.late.length}</b> past due</span>` : ''}</span>
+      <span class="pulse-scores"><span class="pscore">${ringSvg(P.reef, 'Reef score')}<span><b>Reef score</b><span class="pill ${rc}">${rl}</span></span></span><span class="pscore">${ringSvg(P.stability, 'Stability score')}<span><b>Stability</b><span class="pill ${sc}">${P.stability == null ? 'Needs 3+ tests' : sl}</span></span></span><span class="pscore">${ringSvg(P.hus.score, 'Husbandry score')}<span><b>Husbandry</b><span class="pill ${scoreLabel(P.hus.score)[0]}">${husLabel(P.hus)}</span></span></span></span>
+      <span class="pulse-facts"><span><b>${P.inRange.length} of ${P.recent.length}</b> in range</span><span><b>${P.hus.done}</b> tasks done, <b>${P.hus.skip}</b> skipped</span><span><b>${P.recent.length - P.inRange.length}</b> out of range</span>${P.late.length ? `<span><b>${P.late.length}</b> past due</span>` : ''}</span>
       ${sparkHtml(tank.id)}
       ${P.next.length ? `<span class="pulse-next"><b>Next up:</b> ${esc(P.next[0].t)}. <span class="muted">${esc(P.next[0].a)}</span></span>` : '<span class="pulse-next"><b>Next up:</b> nothing urgent. Keep testing on schedule.</span>'}
       ${adv && adv.res ? `<span class="pulse-ai"><b>AI check-up ${esc(fmtDate(parseLocal(adv.at)))}:</b> ${esc(adv.res.headline || '')}</span>` : ''}
@@ -11882,10 +12302,11 @@ function openPulse(){
   const tank = activeTank(); const P = tankPulse(tank.id); const adv = ((S.config.advice || {})[tank.id]) || null;
   const bar = (v) => `<span class="sbar"><i style="width:${v}%"></i></span>`;
   openSheet('Tank health · ' + tank.name, `<div class="form">
-    <div class="pulse-scores">${[['Reef score', P.reef], ['Stability', P.stability]].map(([l, v]) => `<span class="pscore">${ringSvg(v, l)}<span><b>${l}</b><span class="pill ${scoreLabel(v)[0]}">${scoreLabel(v)[1]}</span></span></span>`).join('')}</div>
+    <div class="pulse-scores">${[['Reef score', P.reef], ['Stability', P.stability], ['Husbandry', P.hus.score]].map(([l, v]) => `<span class="pscore">${ringSvg(v, l)}<span><b>${l}</b><span class="pill ${scoreLabel(v)[0]}">${scoreLabel(v)[1]}</span></span></span>`).join('')}</div>
     ${P.next.length ? `<fieldset><legend>What to look at next</legend><div class="next-list">${P.next.map(n => `<div class="fit-v ${n.lvl}">${cmpIcon(n.lvl)}<span>${esc(n.t)}.<br><span class="muted">${esc(n.a)}</span></span></div>`).join('')}</div></fieldset>` : ''}
     ${P.stab.length ? `<fieldset><legend>Stability over 30 days</legend><div class="stab-list">${P.stab.slice().sort((a, b) => a.score - b.score).map(x => `<div class="stab-row" style="--pc:var(--c-${x.p.color})"><span><b>${esc(x.p.short)}</b><small class="muted">${fmtNum(x.min, x.p.dec)}–${fmtNum(x.max, x.p.dec)} ${esc(x.p.unit)} · ${x.pts.length} tests</small></span>${bar(x.score)}<b>${x.score}</b></div>`).join('')}</div><small class="muted">Steady parameters score high. Each one is scored on how much it moved compared with the width of your target range.</small></fieldset>` : '<small class="muted">Stability needs at least 3 tests of a parameter in the last 30 days.</small>'}
-    <fieldset><legend>How the reef score works</legend><dl class="kv"><dt>In range</dt><dd>${P.inPct ?? '–'}% of tested parameters (40%)</dd><dt>Stability</dt><dd>${P.stability ?? '–'} (30%)</dd><dt>Tested lately</dt><dd>${P.fresh ?? '–'}% tested in the last 14 days (15%)</dd><dt>Care on time</dt><dd>${P.care}% (15%)</dd></dl></fieldset>
+    ${husHtml(P.hus)}
+    <fieldset><legend>How the reef score works</legend><dl class="kv"><dt>In range</dt><dd>${P.inPct ?? '–'}% of tested parameters (40%)</dd><dt>Stability</dt><dd>${P.stability ?? '–'} (30%)</dd><dt>Tested lately</dt><dd>${P.fresh ?? '–'}% tested in the last 14 days (15%)</dd><dt>Husbandry</dt><dd>${P.hus.score ?? P.care}% of tasks done rather than skipped or left past due (15%)</dd></dl></fieldset>
     <fieldset><legend>AI check-up</legend><div id="advOut">${adv && adv.res ? advisorHtml(adv) : `<small class="muted">${hubCanRead() ? 'Reads your last 45 days of tests, dosing, livestock and care, and writes a short assessment with next steps. General guidance; it can be wrong.' : 'The AI check-up needs an AI key: add one in Settings → AI features.'}</small>`}</div>
       ${hubCanRead() ? `<button class="btn small primary" type="button" data-action="advisor-run">${adv ? 'Run a new check-up' : 'Run a check-up'}</button>` : ''}</fieldset>
   </div>`);
@@ -13137,7 +13558,7 @@ function viewExpenses(){
   <section class="section"><div class="sec-head"><h2>By category</h2></div>
     <div class="card">${Object.keys(EXP_CATS).map(k => `<div class="cat-row"><span>${EXP_CATS[k]}</span><span class="money">${money(totals[k] || 0)}</span><span class="cat-bar"><span style="width:${Math.round((totals[k] || 0) / cmax * 100)}%"></span></span></div>`).join('')}</div></section>
   <section class="section"><div class="sec-head"><h2>Itemized</h2></div>
-    ${rows.length ? `<div class="exp-list">${rows.map(r => expRow(r.src === 'item' ? 'open-item' : 'open-expense', r.id, esc(r.name), [EXP_CATS[r.cat] || '', r.from || '', r.qty && String(r.qty) !== '1' ? `×${r.qty}` : ''].filter(Boolean).map(esc).join(' · '), money(r.cost), r.at ? fmtDateY(parseLocal(r.at)) : '')).join('')}</div>` : `<div class="empty">No purchases in this period. Add a purchase cost when you add livestock or gear, or add an expense here.</div>`}
+    ${rows.length ? `<div class="exp-list">${rows.map(r => expRow(r.src === 'item' ? 'open-item' : r.src === 'refill' ? 'dc-redit' : 'open-expense', r.id, esc(r.name), [EXP_CATS[r.cat] || '', r.from || '', r.qty && String(r.qty) !== '1' ? `×${r.qty}` : ''].filter(Boolean).map(esc).join(' · '), money(r.cost), r.at ? fmtDateY(parseLocal(r.at)) : '')).join('')}</div>` : `<div class="empty">No purchases in this period. Add a purchase cost when you add livestock or gear, or add an expense here.</div>`}
   </section>`;
 }
 
@@ -15101,7 +15522,7 @@ document.addEventListener('scroll', e => { const t = e.target; if (t && t.matche
 window.addEventListener('resize', updateRowFades);
 try { new MutationObserver(updateRowFades).observe(document.body, {childList:true, subtree:true}); } catch (e) {}
 
-Object.assign(ACTIONS, V13_ACTIONS); Object.assign(FORMS, V13_FORMS); Object.assign(ACTIONS, BK_ACTIONS); Object.assign(ACTIONS, CARE_ACTIONS); Object.assign(ACTIONS, B26_ACTIONS); Object.assign(FORMS, B26_FORMS); Object.assign(FORMS, BK_FORMS);
+Object.assign(ACTIONS, V13_ACTIONS); Object.assign(FORMS, V13_FORMS); Object.assign(ACTIONS, BK_ACTIONS); Object.assign(ACTIONS, CARE_ACTIONS); Object.assign(ACTIONS, B26_ACTIONS); Object.assign(FORMS, B26_FORMS); Object.assign(ACTIONS, DC_ACTIONS); Object.assign(FORMS, DC_FORMS); Object.assign(FORMS, BK_FORMS);
 bbrBoot();
 updateRowFades();
 </script>
