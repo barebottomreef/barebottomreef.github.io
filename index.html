@@ -1774,6 +1774,107 @@ html.intro-open,html.intro-open body{overflow:hidden}
 .dc-dose{display:grid;gap:8px}
 @media (min-width:760px){.dc-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.dc-cards{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}.dc-swipe{display:none}.dc-filters{grid-template-columns:1fr auto}}
 @media (prefers-reduced-motion:reduce){.dc-liq{transition:none}.dc-liq.live::before,.dc-bub i{animation:none}.dc-bub{display:none}}
+.ocb{position:absolute;inset:0;overflow:hidden;pointer-events:none;--o1:#eaf8fc;--o2:#cdeef7;--o3:#a8dcec;--cau:rgba(255,255,255,.7);--snow:rgba(20,100,130,.28);--reef:rgba(12,90,115,.16);--bubl:rgba(255,255,255,.95);--bubb:rgba(30,120,160,.4);--ray:rgba(255,255,255,.55)}
+:root[data-theme="dark"] .ocb{--o1:#17608a;--o2:#0b3560;--o3:#061c37;--cau:rgba(140,220,255,.16);--snow:rgba(200,235,255,.4);--reef:#04142a;--bubl:rgba(210,245,255,.6);--bubb:rgba(200,240,255,.4);--ray:rgba(170,230,255,.22)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ocb{--o1:#17608a;--o2:#0b3560;--o3:#061c37;--cau:rgba(140,220,255,.16);--snow:rgba(200,235,255,.4);--reef:#04142a;--bubl:rgba(210,245,255,.6);--bubb:rgba(200,240,255,.4);--ray:rgba(170,230,255,.22)}}
+.ocb-bg{position:absolute;inset:0;background:linear-gradient(180deg,var(--o1),var(--o2) 55%,var(--o3))}
+.ocb-caustic{position:absolute;inset:-60%;background:radial-gradient(circle at 30% 40%,var(--cau) 0 4%,transparent 5%) 0 0/120px 90px,radial-gradient(circle at 70% 70%,var(--cau) 0 3%,transparent 4%) 0 0/90px 70px;opacity:.55;animation:ocbCau 18s linear infinite;animation-delay:var(--dl)}
+@keyframes ocbCau{to{transform:translate(120px,40px)}}
+.ocb-rays span{position:absolute;top:-30%;left:var(--x);width:14%;height:170%;background:linear-gradient(180deg,var(--ray),transparent 75%);transform:rotate(14deg);filter:blur(5px);opacity:.5;animation:ocbRay 10s ease-in-out infinite alternate;animation-delay:var(--dl)}
+@keyframes ocbRay{to{opacity:.15;transform:rotate(8deg) translateX(10px)}}
+.ocb-f{position:absolute;top:var(--t);left:0;width:var(--s);height:calc(var(--s) / 2);opacity:.92;animation:ocbSwim var(--d) linear infinite;animation-delay:var(--dl);will-change:left}
+.ocb-f.back{animation-direction:reverse}
+.ocb-f svg{display:block;width:100%;height:100%;animation:ocbBob 2.6s ease-in-out infinite alternate}
+.ocb-f.back svg{transform:scaleX(-1)}
+@keyframes ocbSwim{from{left:-14%}to{left:108%}}
+@keyframes ocbBob{to{translate:0 -4px}}
+.ocb-tail{transform-box:fill-box;transform-origin:100% 50%;animation:ocbTail .5s ease-in-out infinite alternate}
+@keyframes ocbTail{to{transform:scaleY(.72) skewY(8deg)}}
+.ocb-bub i{position:absolute;bottom:-10px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--bubl),transparent 65%);border:1px solid var(--bubb);animation:ocbBub var(--d) ease-in infinite;animation-delay:var(--dl)}
+@keyframes ocbBub{0%{transform:translateY(0);opacity:0}12%{opacity:1}100%{transform:translateY(-170px) translateX(8px);opacity:0}}
+.ocb-snow i{position:absolute;left:var(--x);top:var(--y);width:2px;height:2px;border-radius:50%;background:var(--snow);animation:ocbSnow var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes ocbSnow{from{transform:translate(0,-24px)}to{transform:translate(16px,44px)}}
+.ocb-reef{position:absolute;left:0;right:0;bottom:0;width:100%;height:14px;fill:var(--reef)}
+.ocb.card .ocb-reef{height:22px}
+html.no-motion .ocb *,html.no-motion .ocb{animation:none!important}
+html.no-motion .ocb-f.f1{left:20%}html.no-motion .ocb-f.f2{left:66%}html.no-motion .ocb-bub,html.no-motion .ocb-snow{display:none}
+.top.has-oc{background:var(--bg)}
+.top-oc{position:absolute;inset:0;z-index:0;overflow:hidden}
+.top.has-oc .top-in{position:relative;z-index:1}
+.brand[data-action]{cursor:pointer;border-radius:8px;padding:4px 6px;margin:-4px -6px}
+.brand[data-action]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.brand .brand-gl{width:13px;height:13px;opacity:.65}
+.top.has-oc .brand{color:var(--ink)}
+.hc{position:relative;overflow:hidden;isolation:isolate}
+.hc>:not(.hc-oc){position:relative;z-index:1}
+.hc-oc{position:absolute;inset:0;z-index:0;opacity:.75;border-radius:inherit}
+.hc-oc:empty{display:none}
+.hc3 .ring{border-radius:50%;animation:hcGlow 4.5s ease-in-out infinite}
+.hc3 .ring.ok{--rg:var(--ok)}.hc3 .ring.warn{--rg:var(--warn)}.hc3 .ring.bad{--rg:var(--bad)}
+@keyframes hcGlow{0%,100%{filter:drop-shadow(0 0 0 transparent)}50%{filter:drop-shadow(0 0 7px color-mix(in srgb,var(--rg,var(--accent)) 60%,transparent))}}
+html.no-motion .hc3 .ring{animation:none}
+#glance{position:fixed;inset:0;z-index:1100;color:#eaf6ff;background:#040c1e;overflow:hidden;font-family:var(--body);--ink:#eaf6ff;--muted:rgba(220,240,255,.74);--line:rgba(255,255,255,.2);--surface:rgba(255,255,255,.06);--surface-2:rgba(255,255,255,.09);--bg:#061428;--ok:#63e6be;--warn:#ffd43b;--bad:#ff8787;--accent:#91a7ff}
+html.gl-on .sheet-wrap{z-index:1200}html.gl-on .toast{z-index:1300}html.gl-on body{overflow:hidden}
+#glance>.ocean{position:absolute;inset:0;transition:filter 1.5s ease}
+#glance[data-anim="still"] .ocean,#glance[data-anim="still"] .ocean *{animation:none!important}
+#glance.dim .gl-wrap{opacity:.5}#glance.dim>.ocean{filter:brightness(.45)}
+.gl-wrap{position:absolute;inset:0;z-index:1;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 26px) 18px calc(env(safe-area-inset-bottom) + 40px);transition:transform 3s ease,opacity 1.5s ease}
+.gl-in{max-width:1000px;margin:0 auto;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.gl-t{min-width:0;padding:14px 16px;border-radius:20px;background:rgba(6,24,48,.45);border:1px solid rgba(170,225,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.gl-t.wide{grid-column:1 / -1}
+.gl-t h2{margin:0 0 10px;font:700 12px/1.2 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.gl-t h2 em{font-style:normal;letter-spacing:.02em;text-transform:none;margin-left:6px;color:var(--ink)}
+.gl-t p{margin:2px 0}
+.gl-clock{display:grid;gap:4px;text-align:center;background:transparent;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:4px 0 10px}
+.gl-time{font:700 clamp(58px,17vw,124px)/1 var(--display);letter-spacing:.02em;text-shadow:0 4px 30px rgba(0,0,0,.4)}
+.gl-date{font-size:18px}
+.gl-tank{font-size:13px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.gl-rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.gl-ring{display:grid;justify-items:center;gap:2px}
+.gl-ring .ring{width:72px;height:72px}
+.gl-ring small{color:var(--muted);font-size:12px}
+#glance .ring text{fill:var(--ink)}
+.gl-params{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+.gl-p{display:grid;gap:1px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.06);border-left:3px solid var(--ok);min-width:0}
+.gl-p span{font-size:12px;font-weight:700;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gl-p b{font-size:22px;line-height:1.15}
+.gl-p small{font-size:11px;color:var(--muted)}
+.gl-p.warn{border-left-color:var(--warn)}.gl-p.warn b{color:var(--warn)}.gl-p.bad{border-left-color:var(--bad)}.gl-p.bad b{color:var(--bad)}
+.gl-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.gl-list li{display:flex;justify-content:space-between;gap:12px}
+.gl-list li b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gl-list li span{color:var(--muted);white-space:nowrap}
+.gl-list li.bad b,.gl-list li.bad span{color:var(--bad)}.gl-list li.warn span{color:var(--warn)}
+.gl-dcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.gl-dc{display:grid;justify-items:center;gap:4px;text-align:center}
+.gl-dc small{color:var(--muted)}.gl-dc small.warn{color:var(--warn)}.gl-dc small.bad{color:var(--bad)}
+.gl-row{display:flex;gap:14px;align-items:center}
+.gl-row>.ring,.gl-row>svg{width:64px;height:64px;flex:none}
+.gl-big{font:700 32px/1.1 var(--display)}
+.gl-big small{font-size:16px;color:var(--muted)}
+.gl-big.ok{color:var(--ok)}.gl-big.warn{color:var(--warn)}.gl-big.bad{color:var(--bad)}
+.gl-mute{color:var(--muted)}
+.gl-ok{color:var(--ok);font-weight:700}
+.gl-n b{font-size:17px}.gl-n.warn b{color:var(--warn)}.gl-n.bad b{color:var(--bad)}
+.gl-ctl{position:absolute;z-index:3;top:calc(env(safe-area-inset-top) + 12px);right:14px;display:flex;gap:8px;align-items:center;opacity:0;pointer-events:none;transition:opacity .3s}
+#glance.ui .gl-ctl{opacity:1;pointer-events:auto}
+.gl-btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:rgba(4,16,34,.65);color:#fff;font:700 15px/1 var(--body);cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gl-lock{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.gl-lock svg{width:16px;height:16px}
+.gl-lock[hidden]{display:none}
+.gl-hint{position:absolute;z-index:2;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 14px);margin:0;text-align:center;font-size:13px;color:var(--muted);transition:opacity 1.2s;pointer-events:none}
+.gl-hint.gone{opacity:0}
+#glance.big .gl-in{font-size:1.15em}#glance.big .gl-p b{font-size:27px}#glance.big .gl-time{font-size:clamp(66px,20vw,146px)}#glance.big .gl-t h2{font-size:14px}
+#glance.dream .gl-ctl,#glance.dream .gl-hint{display:none}
+.gl-clist{display:grid;gap:6px;margin:10px 0 14px}
+.gl-ci{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.gl-ci.off{opacity:.62}
+.gl-sw{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-width:0;font-size:calc(14px*var(--fz))}
+.gl-sw input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--accent)}
+.gl-sw span{display:grid;gap:1px;min-width:0}
+.gl-mv{display:flex;gap:4px;flex:none}
+.gl-opts{display:grid;gap:12px;margin:14px 0}
+@media (prefers-reduced-motion:reduce){.gl-wrap{transition:none}}
 </style>
 </head>
 <body>
@@ -4782,7 +4883,7 @@ function render(){
   document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.tab === tab) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   const m = $('#main');
   const note = APP.note ? `<div class="note">${esc(APP.note)}</div>` : '';
-  if (!S.config) { m.innerHTML = note + (APP.loaded ? viewSetup() : viewLoading()); bkAfter(); b26After(); return; }
+  if (!S.config) { m.innerHTML = note + (APP.loaded ? viewSetup() : viewLoading()); bkAfter(); b26After(); b29After(); return; }
   if (ANIM.list.length) animStop();
   CHARTS = {};
   const views = {devlogs:viewDevlogs, display:viewDisplay, deblue:viewDeblue, pests:viewPests, light:viewLight, report:viewReport, identify:viewIdentify, care:viewCare, containers:viewContainers, cultures:viewCultures, today:viewToday, tasks:viewTasks, reef:viewReef, charts:viewCharts, more:viewMore, timeline:viewTimeline, gallery:viewGallery, notes:viewNotes, wishlist:viewWish, expenses:viewExpenses, tools:viewTools, library:viewLibrary, procedures:viewProcedures, layout:viewLayout, guide:viewGuide, hub:viewHub, emergency:viewEmergency, newtank:viewNewTank, icp:viewIcp, sensors:viewSensors};
@@ -5329,6 +5430,7 @@ document.addEventListener('pointerdown', onChartPointer);
 
 /* ---------- More ---------- */
 const ICONS = {
+  glance:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M8.5 15c1.2-.9 2.4-.9 3.5 0s2.3.9 3.5 0"/><path d="M10 7.5h4"/>',
   containers:'<path d="M9 3h5v3l3 3.5V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V9.5L9 6z"/><path d="M6 14h11"/><path d="M17 10.5h1.5a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5H17"/>',
   care:'<path d="M12 20.5s-7.5-4.6-9-9.6A4.8 4.8 0 0 1 12 7.6a4.8 4.8 0 0 1 9 3.3c-1.5 5-9 9.6-9 9.6z"/><path d="M12 10.5v5.5M9.25 13.25h5.5"/>',
   report:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 12.5h6M9 16.5h4"/>',
@@ -5361,6 +5463,7 @@ function viewMore(){
   ${grp('Your setup', `${tile('light','light','Light & Flow','Schedules, moon, tides')}
     ${tile('hub','hub','Devices hub', hubList().length ? n(hubList().length, 'device', 'devices') : 'Hydros, Apex, Hanna')}
     ${tile('containers','containers','Dosing containers', (() => { const a = dcAlerts(tank); const L = dcAll(tank.id); return a.length ? `${a.length} need${a.length === 1 ? 's' : ''} a refill` : L.length ? n(L.length, 'container', 'containers') : 'Alk, Cal, Mag countdown'; })())}
+    ${tile('glance','glance','Glance screen','Always-on tank view','glance-open')}
     ${tile('devlogs','chart','Equipment logs', dlDevs().length ? n(dlDevs().length, 'device', 'devices') : 'Graphs and estimates', 'dl-home')}
     ${tile('layout','layout','Equipment layout','3D model and plumbing')}
     ${tile('cultures','cultures','Cultures', (() => { const a = cultList().filter(c => c.status !== 'ended'); return a.length ? n(a.length, 'culture', 'cultures') : 'Phyto and pods'; })())}
@@ -5513,6 +5616,7 @@ Object.assign(ICONS, {
   power:'<path d="M13 2.5 4.5 14h7l-1 7.5 8.5-11.5h-7Z"/>',
 });
 const ICOL = {
+  glance:['#1c7ed6','#15aabf'],
   containers:['#15aabf','#9775fa'],
   care:['#0ca678','#2f9e44'],
   light:['#ea7a12','#d9364f'], moon:['#3f3bb0','#7b57d4'], flow:['#0b84d0','#13a596'], fish:['#11956a','#0e86a0'], coral:['#dd4f2a','#c92d6c'],
@@ -7288,7 +7392,7 @@ function healthCompactHtml(tank){
   if (!P.ever.length) return `<section class="section"><div class="sec-head"><h2>System health</h2><button class="btn small" type="button" data-action="log-test">Log a test</button></div><div class="empty"><span>Log a few water tests and the app scores how healthy and how steady ${esc(tank.name)} is.</span></div></section>`;
   const [rc, rl] = scoreLabel(P.reef), [sc, sl] = scoreLabel(P.stability);
   return `<section class="section"><div class="sec-head"><h2>System health</h2><button class="btn small" type="button" data-action="pulse-open">Details</button></div>
-    <button class="card hc hc3" type="button" data-action="pulse-open" aria-label="Tank health details">
+    <button class="card hc hc3" type="button" data-action="pulse-open" aria-label="Tank health details"><span class="hc-oc" aria-hidden="true"></span>
       <span class="hc-s">${ringSvg(P.reef, 'Reef score')}<span><b>Reef</b><span class="pill ${rc}">${rl}</span></span></span>
       <span class="hc-s">${ringSvg(P.stability, 'Stability score')}<span><b>Stability</b><span class="pill ${sc}">${P.stability == null ? 'Needs 3+ tests' : sl}</span></span></span>
       <span class="hc-s">${ringSvg(P.hus.score, 'Husbandry score')}<span><b>Husbandry</b><span class="pill ${scoreLabel(P.hus.score)[0]}">${husLabel(P.hus)}</span></span></span>
@@ -7507,6 +7611,7 @@ function b21After(){
   bkAfter();
   b26After();
   dcAfter();
+  b29After();
   if (MIG.save) { MIG.save = false; setTimeout(() => { if (S.config) saveConfig(); }, 0); }
   if (ROUTE === 'identify' && aiNeedKey() && !APP.aiPrompted) { APP.aiPrompted = true; setTimeout(() => { if (ROUTE === 'identify' && !sheetOpen()) openAiKeyPrompt('Identifying fish, corals and pests from a photo'); }, 60); }
   if (ROUTE === 'layout' && document.querySelector('.eq3d-coach')) setTimeout(eqHintHide, 6500);
@@ -7527,6 +7632,168 @@ if (IN_APP) {
   if (!navigator.share) { try { navigator.share = d => { BBRApp.share((d && d.title) || '', [d && d.text, d && d.url].filter(Boolean).join('\n')); return Promise.resolve(); }; } catch (e) {} }
 }
 window.bbrBack = () => { try { if (sheetOpen()) { closeSheet(); return true; } } catch (e) {} return false; };
+
+/* ---------- Ocean band: the intro's ocean, sized for the top bar and the health card ---------- */
+function ocbScene(o){
+  o = o || {}; const now = Date.now() / 1000; const sync = d => `-${(now % d).toFixed(2)}s`;
+  const rnd = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
+  const fish = (cls, c1, c2, d, top, size, back) => `<span class="ocb-f ${cls}${back ? ' back' : ''}" style="--d:${d}s;--dl:${sync(d)};--t:${top}%;--s:${size}px"><svg viewBox="0 0 64 32" aria-hidden="true"><path class="ocb-tail" d="M12 16 L0 6 L3 16 L0 26 Z" fill="${c2}"/><ellipse cx="34" cy="16" rx="24" ry="11" fill="${c1}"/><path d="M28 6 q8 -6 16 0" fill="${c2}"/><circle cx="48" cy="13" r="2.6" fill="#0b1a2e"/><circle cx="48.8" cy="12.2" r=".9" fill="#fff"/></svg></span>`;
+  const bubbles = Array.from({length:o.bubbles || 9}, () => `<i style="--x:${rnd(3, 97)}%;--s:${rnd(3, 8)}px;--d:${rnd(5, 11)}s;--dl:-${rnd(0, 11)}s"></i>`).join('');
+  const snow = Array.from({length:o.snow || 12}, () => `<i style="--x:${rnd(0, 100)}%;--y:${rnd(0, 100)}%;--d:${rnd(10, 22)}s;--dl:-${rnd(0, 22)}s"></i>`).join('');
+  return `<div class="ocb${o.cls ? ' ' + o.cls : ''}" aria-hidden="true"><div class="ocb-bg"></div><div class="ocb-caustic" style="--dl:${sync(18)}"></div><div class="ocb-rays"><span style="--x:18%;--dl:${sync(9)}"></span><span style="--x:52%;--dl:${sync(12)}"></span><span style="--x:80%;--dl:${sync(10)}"></span></div>
+    <div class="ocb-snow">${snow}</div>${fish('f1', '#ffd43b', '#fab005', o.slow ? 46 : 34, 34, o.fish || 30)}${fish('f2', '#4dabf7', '#1c7ed6', o.slow ? 58 : 44, 62, (o.fish || 30) * .8, true)}${o.three ? fish('f3', '#ff8787', '#f03e3e', 52, 20, (o.fish || 30) * .7) : ''}
+    <div class="ocb-bub">${bubbles}</div>${o.reef ? `<svg class="ocb-reef" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 40 V30 Q40 22 80 28 T170 26 T260 30 T340 24 T400 28 V40 Z"/></svg>` : ''}</div>`;
+}
+function topOceanOn(){ return !(S.config && S.config.prefs && S.config.prefs.topOcean === false); }
+function topOceanSync(){
+  const top = $('header.top'); if (!top) return; const on = topOceanOn(); const have = top.querySelector(':scope > .top-oc');
+  top.classList.toggle('has-oc', on);
+  if (on && !have) top.insertAdjacentHTML('afterbegin', `<div class="top-oc">${ocbScene({bubbles:8, snow:10, fish:26, reef:true})}</div>`);
+  if (!on && have) have.remove();
+  const b = top.querySelector('.brand'); if (b && !b.dataset.action) { b.dataset.action = 'glance-open'; b.setAttribute('role', 'button'); b.tabIndex = 0; b.title = 'Open the Glance screen'; b.setAttribute('aria-label', 'BBR Console. Open the Glance screen'); b.insertAdjacentHTML('beforeend', '<svg class="brand-gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'); }
+}
+let HC_OC = null;
+function hcOceanFill(){
+  const slot = $('.hc .hc-oc'); if (!slot || slot.firstChild) return;
+  if (!HC_OC || !topOceanOn()) { if (!topOceanOn()) return; const d = document.createElement('div'); d.innerHTML = ocbScene({bubbles:7, snow:8, fish:24, slow:true, reef:true, cls:'card'}); HC_OC = d.firstChild; }
+  slot.appendChild(HC_OC);
+}
+
+/* ---------- Glance screen: an always-on, at-a-glance view of the tank ---------- */
+const GL_TILES = [
+  {id:'clock', name:'Clock and date', desc:'Big time, day and your system name', on:1},
+  {id:'health', name:'Tank health', desc:'Reef, Stability and Husbandry rings', on:1},
+  {id:'water', name:'Water readings', desc:'Latest test for each parameter', on:1},
+  {id:'tasks', name:'Tasks due', desc:'Past due and today’s tasks', on:1},
+  {id:'containers', name:'Dosing containers', desc:'Alk, Cal and Mag levels', on:1},
+  {id:'check', name:'Tank check', desc:'Today’s look-over and your streak', on:1},
+  {id:'light', name:'Light and moon', desc:'Lights now, flow mode and moon phase', on:1},
+  {id:'next', name:'What to do next', desc:'The top thing tank health suggests', on:1},
+  {id:'temp', name:'Temperature', desc:'Latest temperature reading', on:0},
+  {id:'sensors', name:'Sensors', desc:'Live sensor values, if you have any', on:0},
+  {id:'recent', name:'Last test and water change', desc:'How long since each', on:0},
+];
+const GL = {open:false, dream:false, clock:0, data:0, drift:0, ui:0, lock:null};
+function glCfg(){
+  const p = S.config && S.config.prefs ? S.config.prefs : {}; const g = p.glance || {};
+  const known = GL_TILES.map(t => t.id); const saved = Array.isArray(g.tiles) ? g.tiles.filter(x => known.includes(x.id)) : [];
+  const tiles = saved.concat(GL_TILES.filter(t => !saved.some(x => x.id === t.id)).map(t => ({id:t.id, on:t.on})));
+  return {tiles, anim:g.anim || (reduceMotion() ? 'still' : 'full'), dim:g.dim !== false, drift:g.drift !== false, big:!!g.big};
+}
+function glSave(c){ if (!S.config) return; S.config.prefs.glance = {tiles:c.tiles.map(t => ({id:t.id, on:t.on ? 1 : 0})), anim:c.anim, dim:c.dim, drift:c.drift, big:c.big}; saveConfig(); }
+function glNight(){ const h = new Date().getHours(); return h >= 22 || h < 6; }
+function glTile(id, tank){
+  const T = (cls, title, body) => body ? `<section class="gl-t ${cls}"><h2>${title}</h2>${body}</section>` : '';
+  const now = new Date(); const sod = startOfDay(now), eod = addDays(sod, 1);
+  if (id === 'clock') return `<section class="gl-t gl-clock wide"><b class="gl-time" id="glTime">${fmtTime(now)}</b><span class="gl-date">${now.toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric'})}</span><span class="gl-tank">${esc(tank.name)}${tankGal(tank) ? ` · ${fmtAmt(tankGal(tank))} gal` : ''}</span></section>`;
+  if (id === 'health') { const P = tankPulse(tank.id); const ring = (v, l, sub) => `<div class="gl-ring">${ringSvg(v, l)}<b>${l}</b><small>${sub}</small></div>`;
+    return T('gl-health', 'Tank health', `<div class="gl-rings">${ring(P.reef, 'Reef', P.reef == null ? 'Log tests' : scoreLabel(P.reef)[1])}${ring(P.stability, 'Stability', P.stability == null ? 'Needs 3+ tests' : scoreLabel(P.stability)[1])}${ring(P.hus.score, 'Husbandry', husLabel(P.hus))}</div>`); }
+  if (id === 'water') { const rows = getParams(tank.id).map(p => ({p, r:latestReading(tank.id, p.key)})).filter(x => x.r.v != null);
+    return T('gl-water', 'Water', rows.length ? `<div class="gl-params">${rows.map(({p, r}) => { const st = status(p, r.v); return `<div class="gl-p ${st.cls}" style="--pc:var(--c-${p.color || 'x2'})"><span>${esc(p.short)}</span><b>${fmtNum(r.v, p.dec)}</b><small>${esc(p.unit || '')}</small></div>`; }).join('')}</div>` : '<p class="gl-mute">No tests logged yet.</p>'); }
+  if (id === 'tasks') { const live = liveTasks().filter(t => t.tank === tank.id || !t.tank); const past = live.filter(t => parseLocal(t.nextDue) < sod); const today = live.filter(t => { const d = parseLocal(t.nextDue); return d >= sod && d < eod; }).sort(byDue);
+    const L = past.map(t => `<li class="bad"><b>${esc(t.title)}</b><span>past due</span></li>`).concat(today.map(t => `<li${parseLocal(t.nextDue) < now ? ' class="warn"' : ''}><b>${esc(t.title)}</b><span>${fmtTime(parseLocal(t.nextDue))}</span></li>`));
+    return T('gl-tasks', `Tasks <em>${past.length ? `${past.length} past due · ` : ''}${today.length} today</em>`, L.length ? `<ul class="gl-list">${L.slice(0, 5).join('')}</ul>${L.length > 5 ? `<p class="gl-mute">+${L.length - 5} more</p>` : ''}` : '<p class="gl-ok">All caught up</p>'); }
+  if (id === 'containers') { const L = dcAll(tank.id); if (!L.length) return '';
+    return T('gl-dcbox', 'Dosing containers', `<div class="gl-dcs">${L.map(c => { const st = dcState(c); return `<div class="gl-dc" style="--dc:${esc(c.color)}">${dcGauge(c, st)}<b>${esc(dcShort(c))}</b><small class="${st.status === 'empty' ? 'bad' : st.status === 'low' ? 'warn' : ''}">${st.status === 'nodose' ? 'Set dose' : st.status === 'paused' ? 'Paused' : st.status === 'empty' ? 'Empty' : dcDaysTxt(st) + ' left'}</small></div>`; }).join('')}</div>`); }
+  if (id === 'check') { const st = tcState(tank); if (!st.items.length) return ''; const f = st.n / st.items.length;
+    return T('gl-check', 'Tank check', `<div class="gl-row">${ringSvg(Math.round(f * 100), 'Tank check')}<div><b class="gl-big">${st.n}/${st.items.length}</b><p class="gl-mute">${st.n >= st.items.length ? 'All looked over today' : `${st.items.length - st.n} left to look over`}${st.streak ? ` · ${st.streak}-day streak` : ''}</p></div></div>`); }
+  if (id === 'light') { const m = minOf(now); const L = lfLights(tank.id)[0]; const ls = L ? lsOf(L) : null; const on = ls ? lsOn(ls) : null; const P = lfPumps(tank.id).find(p => p.type === 'wavemaker') || lfPumps(tank.id)[0]; const cur = P ? fpAt(fpOf(P), m) : null; const sk = lfSky();
+    return T('gl-light', 'Light and moon', `<div class="gl-row">${moonSvg(sk.moon.frac, sk.moon.phase, 64)}<div>${ls ? `<p><b>${on ? `Lights ${fmtHM(on.from)} – ${fmtHM(on.to)}` : 'Lights off today'}</b></p><p class="gl-mute">Now ${Math.round(lsLevel(ls, m) * (ls.int == null ? 100 : ls.int) / 100)}%</p>` : '<p class="gl-mute">No light added</p>'}${cur ? `<p class="gl-mute">${esc(P.name)}: ${esc(FLOW_MODES[cur.m].n)} · ${cur.sp}%</p>` : ''}<p class="gl-mute">${esc(sk.moon.name)} · ${Math.round(sk.moon.frac * 100)}%</p></div></div>`); }
+  if (id === 'next') { const P = tankPulse(tank.id); const n = (P.next || []).slice().sort((a, b) => (b.w || 0) - (a.w || 0))[0];
+    return T('gl-next', 'What to do next', n ? `<p class="gl-n ${n.lvl === 'bad' ? 'bad' : n.lvl === 'warn' ? 'warn' : ''}"><b>${esc(n.t)}</b></p>${n.a ? `<p class="gl-mute">${esc(n.a)}</p>` : ''}` : '<p class="gl-ok">Nothing needs you right now</p>'); }
+  if (id === 'temp') { const p = getParams(tank.id).find(x => x.key === 'temp'); const r = p ? latestReading(tank.id, 'temp') : null; const sn = sensFor(tank.id).filter(s => !sensIsDemo(s)).map(s => ({s, st:sensState(s)})).find(x => /temp/i.test(x.s.name + ' ' + (x.s.kind || '')) && x.st.v != null);
+    const v = sn ? sn.st.v : r && r.v; if (v == null) return ''; const cls = p && r && r.v != null && !sn ? status(p, r.v).cls : sn ? (sn.st.cls === 'bad' ? 'bad' : sn.st.cls === 'warn' ? 'warn' : 'ok') : '';
+    return T('gl-temp', 'Temperature', `<b class="gl-big ${cls}">${fmtNum(v, 1)}${p && p.unit ? ` <small>${esc(p.unit)}</small>` : '°'}</b><p class="gl-mute">${sn ? 'Live sensor' : 'Last test ' + fmtDate(r.at instanceof Date ? r.at : parseLocal(r.at))}</p>`); }
+  if (id === 'sensors') { const L = sensFor(tank.id).filter(s => !sensIsDemo(s)).map(s => ({s, st:sensState(s)})).filter(x => x.st.v != null); if (!L.length) return '';
+    return T('gl-sens', 'Sensors', `<div class="gl-params">${L.slice(0, 8).map(({s, st}) => `<div class="gl-p ${st.cls === 'bad' ? 'bad' : st.cls === 'warn' ? 'warn' : 'ok'}"><span>${esc(s.name)}</span><b>${sensKind(s).sw ? esc(st.label) : fmtNum(st.v, 1)}</b></div>`).join('')}</div>`); }
+  if (id === 'recent') { const t = entriesFor(tank.id, null, null, 'test').pop(), w = entriesFor(tank.id, null, null, 'water').pop(); const ago = e => { if (!e) return 'never'; const d = Math.floor((sod - startOfDay(parseLocal(e.at))) / DAY); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`; };
+    return T('gl-recent', 'Last done', `<p><b>Water test</b> <span class="gl-mute">${ago(t)}</span></p><p><b>Water change</b> <span class="gl-mute">${ago(w)}</span></p>`); }
+  return '';
+}
+function glBody(){
+  if (!S.config) return `<section class="gl-t wide"><h2>BBR Console</h2><p>Open the app once to set up your tank, then the Glance screen shows it here.</p></section>`;
+  const tank = activeTank(); const c = glCfg(); const html = c.tiles.filter(t => t.on).map(t => { try { return glTile(t.id, tank); } catch (e) { return ''; } }).join('');
+  return html || `<section class="gl-t wide"><h2>Nothing to show</h2><p class="gl-mute">Tap the screen, then Customize to pick what to see.</p></section>`;
+}
+function glLocked(){ try { return !!(IN_APP && typeof BBRApp.keyguardLocked === 'function' && BBRApp.keyguardLocked()); } catch (e) { return false; } }
+function glPaint(){
+  const g = $('#glance'); if (!g) return; const c = glCfg();
+  g.classList.toggle('dim', c.dim && glNight()); g.classList.toggle('big', c.big); g.dataset.anim = c.anim;
+  const b = g.querySelector('.gl-in'); if (b) b.innerHTML = glBody();
+  const lk = g.querySelector('.gl-lock'); if (lk) lk.hidden = !glLocked();
+}
+function glWake(on){
+  if (IN_APP && typeof BBRApp.setGlance === 'function') { try { BBRApp.setGlance(!!on); } catch (e) {} return; }
+  if (on && !GL.lock && navigator.wakeLock && document.visibilityState === 'visible') navigator.wakeLock.request('screen').then(l => { GL.lock = l; l.addEventListener && l.addEventListener('release', () => { GL.lock = null; }); }).catch(() => {});
+  if (!on && GL.lock) { try { GL.lock.release(); } catch (e) {} GL.lock = null; }
+}
+function glUi(show){ const g = $('#glance'); if (!g || GL.dream) return; clearTimeout(GL.ui); g.classList.toggle('ui', !!show); if (show) GL.ui = setTimeout(() => glUi(false), 6000); }
+function openGlance(o){
+  o = o || {}; if ($('#glance')) return; GL.dream = !!o.dream; GL.open = true;
+  try { closeSheet(); } catch (e) {} try { if ($('#wb')) closeWelcomeBack(); } catch (e) {} try { if ($('#intro')) closeIntro(); } catch (e) {}
+  const c = glCfg();
+  document.body.insertAdjacentHTML('beforeend', `<div id="glance" class="${GL.dream ? 'dream' : ''}" role="dialog" aria-modal="true" aria-label="Glance screen" data-anim="${c.anim}">
+    ${oceanHtml(c.anim === 'calm')}
+    <div class="gl-wrap"><div class="gl-in">${glBody()}</div></div>
+    <div class="gl-ctl"><span class="gl-lock" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Locked</span><button class="gl-btn" type="button" data-action="glance-custom">Customize</button><button class="gl-btn" type="button" data-action="glance-close">Exit</button></div>
+    ${GL.dream ? '' : '<p class="gl-hint">Tap for options</p>'}
+  </div>`);
+  document.documentElement.classList.add('gl-on');
+  glPaint(); glWake(true);
+  GL.clock = setInterval(() => { const t = $('#glTime'); if (t) t.textContent = fmtTime(new Date()); const g = $('#glance'); if (g) { const cf = glCfg(); g.classList.toggle('dim', cf.dim && glNight()); } }, 10000);
+  GL.data = setInterval(() => { if (!sheetOpen()) glPaint(); }, 60000);
+  GL.drift = setInterval(() => { const w = $('#glance .gl-wrap'); if (!w) return; if (!glCfg().drift) { w.style.transform = ''; return; } const r = () => Math.round(Math.random() * 20 - 10); w.style.transform = `translate(${r()}px, ${r()}px)`; }, 90000);
+  const g = $('#glance');
+  g.addEventListener('click', e => { if (e.target.closest('[data-action]')) return; glUi(!g.classList.contains('ui')); });
+  if (!GL.dream) { setTimeout(() => { const h = g.querySelector('.gl-hint'); if (h) h.classList.add('gone'); }, 3500); }
+}
+function closeGlance(){
+  const g = $('#glance'); if (!g) return; clearInterval(GL.clock); clearInterval(GL.data); clearInterval(GL.drift); clearTimeout(GL.ui); GL.open = false;
+  glWake(false); g.remove(); document.documentElement.classList.remove('gl-on');
+  if (sheetOpen()) closeSheet();
+}
+function openGlCustom(){
+  const c = glCfg(); const name = id => GL_TILES.find(t => t.id === id);
+  openSheet('Customize the Glance screen', `<div class="gl-cust"><p class="small muted">Turn tiles on or off and put them in your order. The screen stays on while it’s open.</p>
+    <div class="gl-clist">${c.tiles.map((t, i) => { const d = name(t.id); return `<div class="gl-ci${t.on ? '' : ' off'}"><label class="gl-sw"><input type="checkbox" data-action="glc-tog" data-id="${t.id}"${t.on ? ' checked' : ''}><span><b>${esc(d.name)}</b><small class="muted">${esc(d.desc)}</small></span></label>
+      <span class="gl-mv"><button class="btn small ghost" type="button" data-action="glc-mv" data-id="${t.id}" data-d="-1" aria-label="Move ${esc(d.name)} up"${i === 0 ? ' disabled' : ''}>↑</button><button class="btn small ghost" type="button" data-action="glc-mv" data-id="${t.id}" data-d="1" aria-label="Move ${esc(d.name)} down"${i === c.tiles.length - 1 ? ' disabled' : ''}>↓</button></span></div>`; }).join('')}</div>
+    <fieldset><legend>Animation</legend><div class="seg" role="group" aria-label="Animation">${[['full', 'Full ocean'], ['calm', 'Calm'], ['still', 'Still']].map(([k, l]) => `<button type="button" data-action="glc-anim" data-v="${k}" aria-pressed="${c.anim === k}">${l}</button>`).join('')}</div></fieldset>
+    <div class="gl-opts">
+      <label class="gl-sw"><input type="checkbox" data-action="glc-opt" data-k="dim"${c.dim ? ' checked' : ''}><span><b>Dim at night</b><small class="muted">10 PM to 6 AM, easier on the eyes</small></span></label>
+      <label class="gl-sw"><input type="checkbox" data-action="glc-opt" data-k="drift"${c.drift ? ' checked' : ''}><span><b>Shift slowly to protect the screen</b><small class="muted">Moves everything a few pixels now and then so nothing burns in</small></span></label>
+      <label class="gl-sw"><input type="checkbox" data-action="glc-opt" data-k="big"${c.big ? ' checked' : ''}><span><b>Larger text</b><small class="muted">Easier to read from across the room</small></span></label>
+    </div>
+    <div class="row"><button class="btn small ghost" type="button" data-action="glc-reset">Back to the usual tiles</button></div></div>`);
+}
+function glcRefresh(){ if ($('#sheet .gl-cust')) { const y = $('#sheet') ? $('#sheet').scrollTop : 0; openGlCustom(); if ($('#sheet')) $('#sheet').scrollTop = y; } glPaint(); }
+function glanceBlock(){
+  return `<fieldset><legend>Glance screen</legend>
+    <p class="small muted">An always-on view of your tank with the ocean moving behind it. Open it by tapping BBR Console at the top.${IN_APP ? ' In the app it stays on, and shows over the lock screen until you unlock. It can also be your screen saver while charging: Settings › Display › Screen saver › BBR Console.' : ' It keeps the screen awake while it’s open.'}</p>
+    <div class="row"><button class="btn small primary" type="button" data-action="glance-open">Open Glance screen</button><button class="btn small" type="button" data-action="glance-custom">Customize</button></div>
+    <label class="gl-sw" style="margin-top:10px"><input type="checkbox" data-action="top-ocean"${topOceanOn() ? ' checked' : ''}><span><b>Ocean on the top bar and health card</b><small class="muted">The moving water and fish behind BBR Console and System health</small></span></label>
+  </fieldset>`;
+}
+function b29After(){
+  topOceanSync(); hcOceanFill();
+  if (/^#glance/.test(location.hash) && !$('#glance')) { const dream = /dream/.test(location.hash); history.replaceState(null, '', '#today'); openGlance({dream}); }
+  else if ($('#glance')) glPaint();
+}
+if (/^#glance/.test(location.hash)) { try { sessionStorage.setItem('bbr-wb', '1'); localStorage.setItem('bbr-intro-seen', '1'); } catch (e) {} }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && $('#glance')) { GL.lock = null; glWake(true); glPaint(); } });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.brand[data-action="glance-open"]')) { e.preventDefault(); openGlance(); } if (e.key === 'Escape' && $('#glance') && !sheetOpen() && !GL.dream) closeGlance(); });
+const B29_ACTIONS = {
+  'glance-open': () => openGlance(),
+  'glance-close': () => closeGlance(),
+  'glance-custom': () => { if (!S.config) return; openGlCustom(); },
+  'glc-tog': el => { const c = glCfg(); const t = c.tiles.find(x => x.id === el.dataset.id); if (t) t.on = !t.on; glSave(c); glcRefresh(); },
+  'glc-mv': el => { const c = glCfg(); const i = c.tiles.findIndex(x => x.id === el.dataset.id), j = i + (+el.dataset.d); if (i < 0 || j < 0 || j >= c.tiles.length) return; [c.tiles[i], c.tiles[j]] = [c.tiles[j], c.tiles[i]]; glSave(c); glcRefresh(); },
+  'glc-anim': el => { const c = glCfg(); c.anim = el.dataset.v; glSave(c); const g = $('#glance'); if (g) { const old = g.querySelector('.ocean'); if (old) { old.insertAdjacentHTML('afterend', oceanHtml(c.anim === 'calm')); old.remove(); } } glcRefresh(); },
+  'glc-opt': el => { const c = glCfg(); const k = el.dataset.k; c[k] = !c[k]; glSave(c); glcRefresh(); },
+  'glc-reset': () => { const c = glCfg(); c.tiles = GL_TILES.map(t => ({id:t.id, on:t.on})); glSave(c); glcRefresh(); toast('Back to the usual tiles'); },
+  'top-ocean': () => { if (!S.config) return; S.config.prefs.topOcean = !topOceanOn(); saveConfig(); HC_OC = null; topOceanSync(); render(); toast(topOceanOn() ? 'Ocean on' : 'Ocean off'); },
+};
+const B29_BACK = window.bbrBack;
+window.bbrBack = () => { if ($('#glance')) { if (sheetOpen()) { closeSheet(); return true; } if (GL.dream) return false; closeGlance(); return true; } return B29_BACK ? B29_BACK() : false; };
 
 /* ---------- Dosing containers: Alk, Cal and Mag jugs that count down with the doser ---------- */
 const DC_GAL = 3785, DC_FLOZ = 29.5735, DC_MONTH = 30.44;
@@ -11209,6 +11476,7 @@ function openSettings(){
       <div class="seg" role="group" aria-label="Theme">${[['auto','Match device'],['light','Light'],['dark','Dark']].map(([k, l]) => `<button type="button" data-action="theme-set" data-v="${k}" aria-pressed="${THEME.pref === k}">${l}</button>`).join('')}</div>
       <small class="muted">You can also switch with the moon/sun button at the top.</small></div>
     ${welcomeBlock()}
+    ${glanceBlock()}
     <div class="settings-block"><h3>Wall display</h3><p class="muted small" style="margin:0 0 8px">A big, glanceable view of your readings for a tablet or a wall panel.</p><button class="btn small" type="button" data-action="go-display">Open wall display</button></div>
     <div class="settings-block" id="expBlock"><h3>Experimental</h3><p class="muted small" style="margin:0 0 8px"><b>Live sensors</b> reads DIY Wi-Fi sensor boards (ESP32) that report to a Google Sheet. Hydros, Apex, ReefBeat and Hanna readings come in through Devices hub and Equipment logs instead.</p>
       <div class="seg" role="group" aria-label="Live sensors">${[['on', 'On'], ['off', 'Off']].map(([k, l]) => `<button type="button" data-action="exp-sensors" data-v="${k}" aria-pressed="${(k === 'on') === expSensors()}">${l}</button>`).join('')}</div>
@@ -11950,7 +12218,7 @@ const SEARCH_PAGES = [
   ['today', 'Today', 'due tasks summary home'], ['tasks', 'Tasks', 'schedule reminders calendar'], ['reef', 'My Reef / My Tank', 'livestock equipment foods supplements media'], ['charts', 'Charts', 'graphs parameters trends dosing analytics console animation'],
   ['timeline', 'Timeline', 'log history entries journal'], ['gallery', 'Photo gallery', 'pictures albums'], ['notes', 'Notes', ''], ['wishlist', 'Wish list', 'want buy'], ['expenses', 'Expenses', 'money spent cost receipts'],
   ['tools', 'Calculators', 'dosing water change salinity converter turnover'], ['library', 'Species library', 'fish corals invertebrates plants care guides'], ['guide', 'Food & supplement guide', 'feeding'],
-  ['display', 'Wall display', 'wall display tablet kiosk panel crestron dashboard tv screen full screen'], ['deblue', 'Blue-light photo fix', 'photo blue light fix color correct white balance deblue picture camera'], ['pests', 'Pests', 'pests pest aiptasia majano flatworm aefw red bugs nudibranch vermetid sundial sea spider bubble algae valonia cyano cyanobacteria dinos dinoflagellates hair algae bryopsis diatoms bristle worm fireworm crab mantis asterina'], ['light', 'Light & Flow', 'light lighting schedule led ati straton radion hydra kessil moon moonlight sunrise sunset spawning flow pump wavemaker reefwave gyre pulse tide'], ['report', 'Report for your AI', 'report export ai chatgpt gemini claude copilot grok download share summary week month year data analysis advice'], ['today', 'Tank check', 'tank check daily look over checklist routine inspect widget'], ['containers', 'Dosing containers', 'dosing container containers jug gallon refill alk alkalinity calcium magnesium hydros doser countdown runs out empty low supplement cost month'], ['care', 'Care guide', 'care guide how to keep look after maintain maintenance clean tips last longer forum manufacturer recommendations coral fish invert equipment gear'], ['identify', 'Identify with camera', 'camera photo picture identify identification what is this fish coral pest equipment device scan'], ['cultures', 'Cultures', 'phytoplankton phyto copepods pods cocoa pods culture golden fats tisochrysis t-iso tetraselmis ocean pastures rhodomonas pigment power chaetoceros living glass tisbe tigriopus tigger apocyclops split water change'], ['layout', 'Equipment layout', 'plumbing sump drawing stocking'], ['hub', 'Devices hub', 'hydros apex hanna reefbeat camera kasa wyze eufy lights cameras live view power watts electricity'], ['procedures', 'Test kit procedures', 'timer steps'], ['emergency', 'Emergency & vacation', 'contacts sitter power outage generator vacation phone numbers'], ['newtank', 'New tank guide', 'cycle cycling setup ammonia nitrite beginner'], ['icp', 'ICP tests', 'icp lab triton ati fauna marin trace elements metals'],
+  ['display', 'Wall display', 'wall display tablet kiosk panel crestron dashboard tv screen full screen'], ['deblue', 'Blue-light photo fix', 'photo blue light fix color correct white balance deblue picture camera'], ['pests', 'Pests', 'pests pest aiptasia majano flatworm aefw red bugs nudibranch vermetid sundial sea spider bubble algae valonia cyano cyanobacteria dinos dinoflagellates hair algae bryopsis diatoms bristle worm fireworm crab mantis asterina'], ['light', 'Light & Flow', 'light lighting schedule led ati straton radion hydra kessil moon moonlight sunrise sunset spawning flow pump wavemaker reefwave gyre pulse tide'], ['report', 'Report for your AI', 'report export ai chatgpt gemini claude copilot grok download share summary week month year data analysis advice'], ['today', 'Tank check', 'tank check daily look over checklist routine inspect widget'], ['containers', 'Dosing containers', 'dosing container containers jug gallon refill alk alkalinity calcium magnesium hydros doser countdown runs out empty low supplement cost month'], ['glance', 'Glance screen', 'glance always on lock screen screen saver screensaver standby ambient clock night stand dashboard animation ocean'], ['care', 'Care guide', 'care guide how to keep look after maintain maintenance clean tips last longer forum manufacturer recommendations coral fish invert equipment gear'], ['identify', 'Identify with camera', 'camera photo picture identify identification what is this fish coral pest equipment device scan'], ['cultures', 'Cultures', 'phytoplankton phyto copepods pods cocoa pods culture golden fats tisochrysis t-iso tetraselmis ocean pastures rhodomonas pigment power chaetoceros living glass tisbe tigriopus tigger apocyclops split water change'], ['layout', 'Equipment layout', 'plumbing sump drawing stocking'], ['hub', 'Devices hub', 'hydros apex hanna reefbeat camera kasa wyze eufy lights cameras live view power watts electricity'], ['procedures', 'Test kit procedures', 'timer steps'], ['emergency', 'Emergency & vacation', 'contacts sitter power outage generator vacation phone numbers'], ['newtank', 'New tank guide', 'cycle cycling setup ammonia nitrite beginner'], ['icp', 'ICP tests', 'icp lab triton ati fauna marin trace elements metals'],
 ];
 function openSearch(){
   openSheet('Search', `<div class="form">${field('Search the app', `<input type="search" id="gSearch" data-autofocus placeholder="Gear, livestock, tasks, notes, species…" autocomplete="off" enterkeyhint="search">`, 'gSearch')}<div class="ord-hint"><span>Not sure what something is?</span><a class="btn small" href="#identify" data-action="go-identify">Identify with camera</a></div><div id="gResults" class="search-res" role="region" aria-live="polite"><small class="muted">Searches everything you’ve added, your notes and contacts, ${fmtAmt(speciesPool().length)} species, ${fmtAmt(GEAR.length)} gear models and every page.</small></div></div>`);
@@ -15522,7 +15790,7 @@ document.addEventListener('scroll', e => { const t = e.target; if (t && t.matche
 window.addEventListener('resize', updateRowFades);
 try { new MutationObserver(updateRowFades).observe(document.body, {childList:true, subtree:true}); } catch (e) {}
 
-Object.assign(ACTIONS, V13_ACTIONS); Object.assign(FORMS, V13_FORMS); Object.assign(ACTIONS, BK_ACTIONS); Object.assign(ACTIONS, CARE_ACTIONS); Object.assign(ACTIONS, B26_ACTIONS); Object.assign(FORMS, B26_FORMS); Object.assign(ACTIONS, DC_ACTIONS); Object.assign(FORMS, DC_FORMS); Object.assign(FORMS, BK_FORMS);
+Object.assign(ACTIONS, V13_ACTIONS); Object.assign(FORMS, V13_FORMS); Object.assign(ACTIONS, BK_ACTIONS); Object.assign(ACTIONS, CARE_ACTIONS); Object.assign(ACTIONS, B26_ACTIONS); Object.assign(FORMS, B26_FORMS); Object.assign(ACTIONS, DC_ACTIONS); Object.assign(FORMS, DC_FORMS); Object.assign(ACTIONS, B29_ACTIONS); Object.assign(FORMS, BK_FORMS);
 bbrBoot();
 updateRowFades();
 </script>
