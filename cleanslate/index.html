@@ -155,6 +155,81 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
   .modal{align-items:flex-end;padding:0}
   .sheet{max-height:calc(env(viewport-segment-height 0 1) - 12px)}
 }
+/* ---------- left navigation rail (replaces the row of tabs under the header) ---------- */
+:root{--rail-w:72px;--top-h:64px}
+@media (max-width:389px){:root{--rail-w:64px}}
+@media (min-width:600px){:root{--rail-w:92px}}
+.rail{position:fixed;left:0;top:var(--top-h);bottom:0;z-index:25;width:calc(var(--rail-w) + env(safe-area-inset-left));display:flex;flex-direction:column;gap:4px;padding:10px 6px calc(14px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left));overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-right:1px solid var(--border);scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.rail .tab{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;min-height:62px;padding:8px 2px;border:0;border-radius:16px;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:.66rem;line-height:1.1;text-align:center;white-space:normal;cursor:pointer;transition:background-color .15s,color .15s}
+.rail .tab .ri{display:grid;place-items:center}
+.rail .tab svg{width:23px;height:23px}
+.rail .tab:hover{background:var(--surface-2);color:var(--text)}
+.rail .tab.on{background:var(--accent);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 35%,transparent)}
+.rail .tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (min-width:600px){.rail .tab{min-height:70px;font-size:.74rem}.rail .tab svg{width:25px;height:25px}}
+.wrap{max-width:none;margin:0 0 0 calc(var(--rail-w) + env(safe-area-inset-left));padding-left:max(12px,calc((100vw - var(--rail-w) - 1232px)/2));padding-right:max(12px,calc((100vw - var(--rail-w) - 1232px)/2))}
+@media (min-width:600px){.wrap{padding-left:max(18px,calc((100vw - var(--rail-w) - 1232px)/2));padding-right:max(18px,calc((100vw - var(--rail-w) - 1232px)/2))}}
+@media (horizontal-viewport-segments:2){.wrap{padding-left:16px;padding-right:16px}}
+/* ---------- iPhone and iPad: keep text fields at 16px or more so iOS doesn't zoom the page when one is tapped ---------- */
+@supports (-webkit-touch-callout:none){input,select,textarea{font-size:max(16px,1em)}}
+/* ---------- Interest-Free Shield ---------- */
+.shrow{padding:12px 12px 12px 14px;border-radius:14px;background:var(--surface-2);margin-bottom:10px;border-left:4px solid var(--shc,var(--border))}
+.shrow.good,.shmini.good{--shc:#08805a}.shrow.warn,.shmini.warn{--shc:#f29f05}.shrow.bad,.shmini.bad{--shc:#d13438}
+.shb{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;background:var(--surface);color:var(--muted);border:1px solid var(--border)}
+.shb.good{background:#08805a;color:#fff;border-color:transparent}.shb.warn{background:#f29f05;color:#151a2d;border-color:transparent}.shb.bad{background:#d13438;color:#fff;border-color:transparent}
+.shbig{font-size:1.12rem;font-weight:800;margin:6px 0 2px;line-height:1.25}
+.shwin{margin:10px 0 6px}.shbar{position:relative;height:8px;border-radius:99px;background:var(--border);margin:0 7px 6px}.shbar span{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--shc,var(--accent))}
+.shbar i{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--surface);border:3px solid var(--shc,var(--accent));box-sizing:border-box}
+.shmini{margin-top:10px;padding:8px 10px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--shc,var(--border));display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.shst-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.shst{background:var(--surface-2);border-radius:12px;padding:8px 10px;min-width:0}
+.shst .lbl{font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.03em}.shst .v{font-weight:800;font-size:1.05rem}.shst .sub{font-size:.74rem;color:var(--muted)}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+/* ---------- Sidekick: right-edge pull-tab and quick panel (always dark, like a game overlay) ---------- */
+.sk-tab{position:fixed;right:env(safe-area-inset-right,0px);top:46%;transform:translateY(-50%);z-index:39;width:14px;height:68px;padding:0;border:1px solid rgba(13,186,134,.55);border-right:0;border-radius:12px 0 0 12px;background:linear-gradient(180deg,#1b2138 0%,#121526 100%);box-shadow:-3px 4px 16px rgba(10,12,24,.32),0 0 10px rgba(13,186,134,.18);cursor:pointer;touch-action:none;display:flex;align-items:center;justify-content:center;transition:width .16s ease,opacity .2s ease;-webkit-tap-highlight-color:transparent}
+.sk-tab::before{content:"";position:absolute;top:-8px;bottom:-8px;right:0;width:34px}
+.sk-tab::after{content:"";width:3px;height:24px;border-radius:99px;background:#0dba86;opacity:.9}
+.sk-tab:hover,.sk-tab:active,.sk-tab.drag{width:18px}
+.sk-tab:focus-visible{outline:2px solid #0dba86;outline-offset:2px}
+.sk-tab.hide{opacity:0;pointer-events:none}
+.sk-tab[hidden]{display:none}
+.sk-scrim{position:fixed;inset:0;z-index:47;background:rgba(8,10,20,.52);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .24s ease}
+.sk-scrim.open{opacity:1;pointer-events:auto}
+.sk-panel{position:fixed;top:0;right:0;bottom:0;z-index:48;width:min(86vw,350px);background:#121526;color:#eef0fb;border-left:1px solid #262f4f;border-radius:22px 0 0 22px;box-shadow:-16px 0 44px rgba(0,0,0,.55);padding:calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) 16px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;overscroll-behavior:contain;transform:translateX(104%);transition:transform .26s cubic-bezier(.22,1,.36,1);pointer-events:none;touch-action:pan-y;visibility:hidden}
+.sk-panel.open{transform:translateX(0);pointer-events:auto;visibility:visible}
+.sk-panel.dragging{transition:none}
+.sk-panel button{font:inherit}
+.sk-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sk-brand{display:flex;align-items:center;gap:8px;min-width:0}
+.sk-brand img{width:34px;height:34px;border-radius:10px;background:#fff;padding:4px;object-fit:contain;flex:none}
+.sk-xp{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 7px;border-radius:999px;background:#1e243d;border:1px solid #2f3961;font-weight:800;font-size:.84rem;color:#36d688;white-space:nowrap}
+.sk-xp-dot{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#08805a,#0dba86);color:#fff;display:grid;place-items:center;font-size:.75rem;font-weight:900}
+.sk-ib{width:40px;height:40px;border-radius:50%;border:1px solid #283152;background:#1b2036;color:#eef0fb;display:grid;place-items:center;cursor:pointer;flex:none}
+.sk-ib:hover{border-color:#0dba86}
+.sk-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sk-act{border:1px solid #283152;background:#1b2036;color:#eef0fb;border-radius:16px;min-height:72px;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:.74rem;font-weight:700}
+.sk-act:hover,.sk-act:focus-visible{border-color:#0dba86;background:#222946;outline:none}
+.sk-ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#262d4b;color:#36d688}
+.sk-act.go .sk-ic{background:linear-gradient(135deg,#08805a,#0dba86);color:#fff}
+.sk-card{background:#1b2036;border:1px solid #283152;border-radius:18px;padding:14px}
+.sk-card p{margin:0}
+.sk-sec-lbl{font-size:.76rem;font-weight:800;color:#a3acc9;letter-spacing:.03em;margin:2px 2px -6px;text-transform:uppercase}
+.sk-tip{background:linear-gradient(135deg,#0b5a44 0%,#16284a 100%);border:1px solid #1f6b55;border-radius:18px;padding:13px 14px;display:flex;gap:11px;align-items:flex-start;font-size:.9rem;line-height:1.4}
+.sk-tip .t{font-weight:800;margin-bottom:2px}
+.sk-tip .e{font-size:1.3rem;line-height:1}
+.sk-rank{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.sk-rank b{font-size:1.02rem}
+.sk-mut{color:#a3acc9;font-size:.82rem}
+.sk-bar{height:9px;border-radius:99px;background:#262d4b;overflow:hidden}
+.sk-bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),#0dba86);transition:width .5s ease}
+.sk-next{margin-top:10px;font-size:.86rem;display:flex;gap:8px;align-items:flex-start}
+.sk-dots{display:flex;gap:6px;margin:10px 0 2px}
+.sk-dots i{flex:1;height:8px;border-radius:99px;background:#262d4b}
+.sk-dots i.on{background:#f29f05}
+.sk-btn{margin-top:10px;width:100%;min-height:44px;border-radius:12px;border:1px solid #f29f05;background:rgba(242,159,5,.12);color:#ffc35c;font-weight:800;cursor:pointer}
+.sk-skel{height:78px;border-radius:18px;background:linear-gradient(90deg,#1b2036 25%,#252c4a 50%,#1b2036 75%);background-size:200% 100%;animation:skPulse .9s infinite}
+.sk-skel.s{height:72px}
+@keyframes skPulse{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.sk-panel,.sk-scrim,.sk-tab,.sk-bar>i{transition:none}.sk-skel{animation:none}}
 /* animated welcome screen (welcome.mp4 sits next to this file) */
 .intro{position:fixed;inset:0;z-index:100;background:linear-gradient(100deg,#f3f4f5 0%,#e9eced 55%,#dfe4e5 100%);display:flex;align-items:center;justify-content:center;transition:opacity .45s ease;animation:introSafety .3s 60s forwards}
 .intro.out{opacity:0;pointer-events:none}
@@ -168,63 +243,6 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
 .intro-actions .btn{width:min(100%,340px);padding:14px;font-size:1rem;border-radius:14px}
 .intro-actions .go{background:#151a2d;color:#fff}
 .intro-actions .ghost{background:rgba(255,255,255,.75);color:#151a2d;border-color:rgba(21,26,45,.15)}
-
-/* ---------- Sidekick right-edge pull-tab and drawer ---------- */
-.sk-tab{position:fixed;right:0;top:46%;transform:translateY(-50%);z-index:39;width:14px;height:68px;padding:0;border:1px solid rgba(13,186,134,.55);border-right:0;border-radius:12px 0 0 12px;background:linear-gradient(180deg,#1b2138 0%,#121526 100%);box-shadow:-3px 4px 16px rgba(10,12,24,.32),0 0 10px rgba(13,186,134,.22);cursor:pointer;touch-action:none;display:flex;align-items:center;justify-content:center;transition:width .16s ease,opacity .2s ease;-webkit-tap-highlight-color:transparent}
-.sk-tab[hidden]{display:none}
-.sk-tab::before{content:"";position:absolute;top:-8px;bottom:-8px;right:0;width:32px}
-.sk-tab::after{content:"";width:3px;height:24px;border-radius:99px;background:#0dba86;opacity:.9}
-.sk-tab:hover,.sk-tab:active,.sk-tab.dragging{width:18px}
-.sk-tab:focus-visible{outline:2px solid #0dba86;outline-offset:2px}
-.sk-scrim{position:fixed;inset:0;z-index:47;background:rgba(8,10,20,.52);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .24s ease}
-.sk-scrim.open{opacity:1;pointer-events:auto}
-.sk-scrim[hidden]{display:none}
-.sk-panel{position:fixed;top:0;right:0;bottom:0;z-index:48;width:min(86vw,350px);background:#121526;color:#eef0fb;border-left:1px solid #262f4f;border-radius:22px 0 0 22px;box-shadow:-16px 0 44px rgba(0,0,0,.55);padding:calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) 16px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;transform:translateX(104%);transition:transform .26s cubic-bezier(.22,1,.36,1);pointer-events:none;visibility:hidden}
-.sk-panel.open{transform:translateX(0);pointer-events:auto;visibility:visible}
-.sk-panel:not(.open){transition:transform .26s cubic-bezier(.22,1,.36,1),visibility 0s linear .26s}
-.sk-tab.left{right:auto;left:0;border-right:1px solid rgba(13,186,134,.55);border-left:0;border-radius:0 12px 12px 0;box-shadow:3px 4px 16px rgba(10,12,24,.32),0 0 10px rgba(13,186,134,.22)}
-.sk-tab.left::before{right:auto;left:0}
-.sk-tab.dragging{right:auto;width:22px;border:1px solid rgba(13,186,134,.9);border-radius:12px;transition:none;cursor:grabbing;box-shadow:0 8px 24px rgba(10,12,24,.45),0 0 16px rgba(13,186,134,.45)}
-.sk-panel.left{right:auto;left:0;border-left:0;border-right:1px solid #262f4f;border-radius:0 22px 22px 0;box-shadow:16px 0 44px rgba(0,0,0,.55);transform:translateX(-104%);padding:calc(14px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
-.sk-panel.left.open{transform:translateX(0)}
-.sk-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.sk-brand{display:flex;align-items:center;gap:8px;min-width:0}
-.sk-logo{width:30px;height:30px;object-fit:contain;border-radius:8px;background:#1e243d;padding:3px}
-.sk-xp{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 7px;border-radius:999px;background:#1e243d;border:1px solid #2f3961;font-weight:800;font-size:.84rem;color:#36d688;white-space:nowrap}
-.sk-xp-dot{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#08805a,#0dba86);color:#fff;display:grid;place-items:center;font-size:.75rem;font-weight:900;flex:none}
-.sk-hbtns{display:flex;gap:6px;flex:none}
-.sk-ib{width:40px;height:40px;border-radius:12px;border:1px solid #262f4f;background:#1b2036;color:#eef0fb;display:grid;place-items:center;cursor:pointer;font-size:1rem}
-.sk-ib:hover{border-color:#0dba86}
-.sk-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.sk-act{border:1px solid #283152;background:#1b2036;color:#eef0fb;border-radius:16px;min-height:68px;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:.72rem;font-weight:700;font-family:inherit}
-.sk-aic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(13,186,134,.14);color:#36d688;border:1px solid rgba(13,186,134,.35)}
-.sk-act:hover,.sk-act:focus-visible{border-color:#0dba86;background:#222946;outline:none}
-.sk-card{background:#1b2036;border:1px solid #283152;border-radius:18px;padding:14px}
-.sk-sec-lbl{font-size:.76rem;font-weight:800;color:#a3acc9;letter-spacing:.03em;margin:2px 2px -6px;text-transform:uppercase}
-.sk-banner{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:linear-gradient(135deg,#0b3b30 0%,#16213d 60%,#1a1a3a 100%);border:1px solid #23405a}
-.sk-bi{font-size:1.5rem;line-height:1}
-.sk-banner b{display:block;font-size:.95rem}
-.sk-banner p{margin:3px 0 0;font-size:.8rem;color:#b9c2e0;line-height:1.35}
-.sk-link{border:0;background:none;color:#36d688;font:inherit;font-weight:800;padding:6px 0 0;cursor:pointer;text-align:left}
-.sk-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.sk-row small{display:block;color:#a3acc9;font-size:.76rem}
-.sk-rank{font-size:1.1rem}
-.sk-pts{font-weight:800;color:#36d688}
-.sk-bar{height:10px;border-radius:99px;background:#262f4f;overflow:hidden;margin:12px 0 8px}
-.sk-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent,#08805a),#0dba86);transition:width .6s ease}
-.sk-next{margin:0;font-size:.8rem;color:#b9c2e0;line-height:1.4}
-.sk-next .sk-link{padding:0;font-size:.8rem}
-.sk-big{font-size:1.5rem}
-.sk-days{display:flex;gap:4px}
-.sk-days span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.66rem;font-weight:800;color:#7d87ab;background:#151a2e;border:1px solid #262f4f}
-.sk-days span.on{background:#0dba86;color:#07261d;border-color:#0dba86}
-.sk-restore{margin-top:12px;width:100%;min-height:44px;border-radius:12px;border:1px solid #0dba86;background:rgba(13,186,134,.16);color:#eef0fb;font:inherit;font-weight:800;cursor:pointer}
-.sk-fine{display:block;margin-top:8px;color:#a3acc9;font-size:.76rem;line-height:1.35}
-.sk-skel{height:78px;border-radius:18px;background:linear-gradient(90deg,#1b2036 25%,#252c4a 50%,#1b2036 75%);background-size:200% 100%;animation:skPulse .9s infinite}
-.sk-skel.short{height:24px;width:40%}
-#skBody{display:flex;flex-direction:column;gap:14px}
-@keyframes skPulse{to{background-position:-200% 0}}
-@media (prefers-reduced-motion:reduce){.sk-panel,.sk-scrim,.sk-tab,.sk-bar i{transition:none}.sk-skel{animation:none}}
 </style>
 </head>
 <body>
@@ -235,10 +253,13 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
   <button class="pill askpill" id="askBtn">✨ Ask</button>
   <button class="iconbtn" id="setBtn" aria-label="Settings">⚙️</button>
 </header>
-<nav class="tabs" id="tabs" aria-label="Sections"></nav>
+<nav class="rail" id="tabs" aria-label="Sections"></nav>
 <main id="view" class="wrap"></main>
 <button class="fab" id="fab" aria-label="Snap or import">📷 <span>Snap / Import</span></button>
 <div class="modal" id="modal" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<button class="sk-tab" id="csSideTab" type="button" aria-label="Open the quick panel" aria-controls="csSidekick" aria-expanded="false" hidden></button>
+<div class="sk-scrim" id="csSideScrim"></div>
+<aside class="sk-panel" id="csSidekick" role="dialog" aria-modal="true" aria-label="Clean Slate quick panel" aria-hidden="true" inert></aside>
 <div class="toast" id="toast" role="status"></div>
 <script>/* Chart.js v4.4.1 (MIT License) is bundled here so the charts work offline. */
 /*!
@@ -260,7 +281,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
 <script>
 (function(){
 'use strict';
-const APP_VERSION='1.4.1';
+const APP_VERSION='1.6.0';
 const CATS={'Loan payments':'#7c3aed','Pets':'#06b6d4','Gas':'#f59e0b','Tolls':'#b45309','Food & dining':'#f43f5e','Shopping':'#a855f7','Subscriptions':'#6366f1','Insurance':'#0ea5e9','Utilities & phone':'#14b8a6','Fitness & care':'#22c55e','Car care':'#84cc16','Home':'#d946ef','Bank fees':'#64748b','Family & gifts':'#ec4899','Other':'#94a3b8'};
 const INCOME_CATS=['Paycheck','Overtime','Side income','Dividends','Other income'];
 const TYPE_LBL={checking:'Checking',savings:'Savings',credit:'Credit card',loan:'Loan',investment:'Investment'};
@@ -331,7 +352,8 @@ const MERCHANTS=[
   {id:'mc-hd',name:'The Home Depot',k:'home depot',cat:'Home',web:'https://www.homedepot.com',phone:'(800) 466-3337',loc:'',note:'1-800-HOME-DEPOT.'},
   {id:'mc-google',name:'Google (One, Workspace, Play)',k:'google, workspace_, play pass',cat:'Subscriptions',web:'https://support.google.com',phone:'',loc:'',note:'No general phone line. Ask for refunds in Google’s help center for the product you paid for.'}
 ];
-const PATCHES=[{id:'brand-green-2026-12',apply(s){ if(s.settings&&(!s.settings.accent||s.settings.accent==='violet')) s.settings.accent='green'; }}];
+const PATCHES=[{id:'brand-green-2026-12',apply(s){ if(s.settings&&(!s.settings.accent||s.settings.accent==='violet')) s.settings.accent='green'; }},
+  {id:'shield-card-2026-12',apply(s){ const w=s.settings&&s.settings.widgets; if(Array.isArray(w)&&!w.includes('shield')){ const i=w.indexOf('kpis'); w.splice(i<0?0:i+1,0,'shield'); } }}];
 const RES=[
   ['https://www.letsmakeaplan.org','Find a CFP® professional (CFP Board)'],
   ['https://www.nyc.gov/site/dca/consumers/get-free-financial-counseling.page','Free 1-on-1 financial counseling (NYC Financial Empowerment Centers)'],
@@ -342,7 +364,7 @@ const RES=[
 ];
 const SUGG=['When will I be debt-free?','Can I afford a $500 purchase?','What tax bracket am I in?','Where did my money go?','What bills are due soon?','How much will I make in 2027?','Where could my savings be in 10 years?'];
 const PRESETS=[['New car (financed)',35000,3500,7,60],['Used car (financed)',20000,2000,8,48],['Holiday gifts',800,800,0,0],['Weekend getaway',1500,1500,0,0]];
-const WNAMES={kpis:'Key numbers',ie:'Income vs expenses',cat:'Spending by category',budget:'Money budget',recent:'Recent transactions',upcoming:'Upcoming bills & paydays',debt:'Debt-free tracker',goals:'Goals & wish list'};
+const WNAMES={kpis:'Key numbers',shield:'Interest-Free Shield',ie:'Income vs expenses',cat:'Spending by category',budget:'Money budget',recent:'Recent transactions',upcoming:'Upcoming bills & paydays',debt:'Debt-free tracker',goals:'Goals & wish list'};
 const TABS=[['dash','🏠 Dashboard'],['accounts','🏦 Accounts'],['txns','🧾 Transactions'],['merchants','🏪 Merchants'],['budget','📊 Budget'],['debt','🎯 Debt payoff'],['project','📈 Projections'],['pay','💵 Paycheck'],['tax','🧮 Taxes'],['goals','⭐ Goals'],['calendar','📅 Calendar'],['contacts','📇 Accountant'],['help','💬 Help']];
 
 /* ---------- helpers ---------- */
@@ -385,8 +407,8 @@ function buildSeed(){
   const mk=(a,kind)=>({id:uid(),date:a[0],desc:a[1],amt:a[2],cat:a[3],acct:a[4],kind:kind,pending:!!a[5]});
   return {
     v:1,
-    settings:{theme:'auto',accent:'green',font:'Inter',fontSize:16,appName:'Clean Slate',includeBiz:true,autoFile:true,widgets:['kpis','ie','cat','budget','recent','upcoming','debt','goals'],hidden:[],lastBackup:null,bkSnooze:null,welcomeDone:false,introAnim:true,introSeen:false,sound:true,volume:70,sidekick:true},
-    ui:{tab:'dash',month:null,calM:null,tf:{m:'all',c:'all'},mq:'',sideTabY:46,sideTabSide:'right',streak:{count:0,lastDate:null,graceUsed:null}},
+    settings:{theme:'auto',accent:'green',font:'Inter',fontSize:16,appName:'Clean Slate',includeBiz:true,autoFile:true,widgets:['kpis','shield','ie','cat','budget','recent','upcoming','debt','goals'],hidden:[],lastBackup:null,bkSnooze:null,welcomeDone:false,introAnim:true,introSeen:false,sound:true,volume:70,sidekick:true,shRemind:true,shTime:'09:00'},
+    ui:{tab:'dash',month:null,calM:null,sideTabY:46,streak:null,tf:{m:'all',c:'all'},mq:''},
     accounts:ACCOUNTS.map(a=>Object.assign({},a)),
     txns:[],
     history:[],
@@ -417,18 +439,19 @@ function blankState(){
   return s;
 }
 const KEY='cleanslate.v1';
+const HAD_LOCAL=(()=>{ try{ return !!localStorage.getItem(KEY); }catch(e){ return false; } })();
 let storageOK=true;
 function migrate(s){ const d=buildSeed(); Object.keys(d).forEach(k=>{ if(s[k]===undefined) s[k]=d[k]; }); ['settings','ui','proj','tax','debt','income','afford'].forEach(k=>{ Object.keys(d[k]).forEach(j=>{ if(s[k][j]===undefined) s[k][j]=d[k][j]; }); }); return s; }
 function applyPatches(s){ if(!Array.isArray(s.patches)) s.patches=[]; PATCHES.forEach(p=>{ if(!s.patches.includes(p.id)){ try{ p.apply(s); }catch(e){} s.patches.push(p.id); } }); return s; }
 function load(){ try{ const raw=localStorage.getItem(KEY); if(raw){ const s=JSON.parse(raw); if(s&&s.v===1) return applyPatches(migrate(s)); } }catch(e){ storageOK=false; } return applyPatches(buildSeed()); }
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); storageOK=true; }catch(e){ storageOK=false; } mirrorNative(); }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); storageOK=true; }catch(e){ storageOK=false; } mirrorNative(); try{ shSchedule(); }catch(e){} }
 /* In the Android app (Capacitor), keep a second copy in native storage, in case the WebView's storage is ever cleared. */
 function isNative(){ const C=window.Capacitor; return !!(C&&C.isNativePlatform&&C.isNativePlatform()); }
 function capPlugin(n){ if(!isNative()) return null; const P=window.CSPlugins&&window.CSPlugins[n]; if(P) return P; const C=window.Capacitor; return C.Plugins&&C.Plugins[n]?C.Plugins[n]:null; }
 let mirrorT=null;
 function mirrorNative(){ const P=capPlugin('Preferences'); if(!P) return; clearTimeout(mirrorT); mirrorT=setTimeout(()=>{ try{ P.set({key:KEY,value:JSON.stringify(S)}).catch(()=>{}); }catch(e){} },1200); }
-async function recoverNative(){ const P=capPlugin('Preferences'); if(!P) return; let has=false; try{ has=!!localStorage.getItem(KEY); }catch(e){} if(has) return;
-  try{ const r=await P.get({key:KEY}); if(r&&r.value){ const s=JSON.parse(r.value); if(s&&s.v===1){ S=applyPatches(migrate(s)); save(); applySettings(); render(); toast('Your data was recovered'); } } }catch(e){} }
+async function recoverNative(){ const P=capPlugin('Preferences'); if(!P) return; if(HAD_LOCAL) return;
+  try{ const r=await P.get({key:KEY}); if(r&&r.value){ const s=JSON.parse(r.value); if(s&&s.v===1){ S=applyPatches(migrate(s)); skStreakTouch(); save(); applySettings(); render(); toast('Your data was recovered'); } } }catch(e){} }
 let S=load();
 
 /* ---------- calculations ---------- */
@@ -537,7 +560,7 @@ function applySettings(){ const r=document.documentElement; const st=S.settings;
   const name=st.appName||'Clean Slate'; $('#appName').textContent=name; document.title=name;
   if(window.Chart){ window.Chart.defaults.font.family=cssv('--font'); window.Chart.defaults.color=cssv('--muted'); }
   if(window.CSNative&&window.CSNative.theme) window.CSNative.theme(st.theme==='auto'?null:st.theme==='dark');
-  skSync();
+  skSyncTab(); syncTopH();
 }
 
 /* ---------- sound effects (coin and cha-ching), made on the fly so they work offline ---------- */
@@ -556,6 +579,228 @@ function sfxRender(ac,dest,name,vol,t){ const out=ac.createGain(); out.gain.valu
 function sfx(name){ try{ const st=S.settings; if(st.sound===false) return; const vol=Math.max(0,Math.min(1,(st.volume==null?70:num(st.volume))/100)); if(!vol) return; const ac=audioCtx(); if(!ac) return; sfxRender(ac,ac.destination,name,vol,ac.currentTime+0.03); }catch(e){} }
 window.__csSfx={render:sfxRender};   /* used by the automated sound test */
 document.addEventListener('pointerdown',()=>{ if(S.settings.sound!==false) audioCtx(); },{once:true,capture:true});
+/* ---------- Sidekick: right-edge pull-tab and quick panel ---------- */
+const SK={open:false,shownOnce:false,timer:null};
+const SK_RANKS=[{name:'Starter',min:0,icon:'🌱'},{name:'Planner',min:300,icon:'🗺️'},{name:'Builder',min:600,icon:'🧱'},{name:'Debt Crusher',min:900,icon:'🔨'},{name:'Clean Slate Pro',min:1200,icon:'🏆'}];
+function skDaysBetween(a,b){ return Math.round((pd(b)-pd(a))/864e5); }
+function skBackupFresh(){ const l=S.settings.lastBackup; return !!l&&skDaysBetween(l,iso(new Date()))<=30; }
+/* Blueprint XP, worked out from real progress each time (never stored) */
+function skXP(){ const logged=S.txns.length+S.paychecks.length; const debts=debtList();
+  const items=[
+    {key:'acct',label:'Add your first account',pts:S.accounts.length?150:0,max:150,act:'add-acct'},
+    {key:'log',label:'Log transactions and paychecks (+25 each)',pts:Math.min(500,25*logged),max:500,act:'add-txn'},
+    {key:'budget',label:'Set an amount on a budget line',pts:S.budget.lines.some(l=>(num(l.amt)||0)>0)?200:0,max:200,tab:'budget'},
+    {key:'debt',label:debts.length?'Set an extra debt payment on Debt payoff':'Add your accounts so Clean Slate can confirm you’re debt-free',pts:((debts.length&&(num(S.debt.extra)||0)>0)||(!debts.length&&S.accounts.length))?250:0,max:250,tab:'debt'},
+    {key:'backup',label:'Back up your data',pts:skBackupFresh()?200:0,max:200,act:'backup'}];
+  return {pts:items.reduce((s,i)=>s+i.pts,0),items}; }
+function skRank(pts){ let r=0; SK_RANKS.forEach((k,i)=>{ if(pts>=k.min) r=i; }); return {i:r,cur:SK_RANKS[r],next:SK_RANKS[r+1]||null}; }
+/* Money check-in streak: counts the days in a row Clean Slate was opened. Kept in S.ui.streak. */
+function skStreakTouch(){ const today=iso(new Date()); let s=S.ui.streak; if(!s||typeof s!=='object') s={count:0,lastDate:null,graceUsed:null,best:0};
+  if(s.lastDate===today){ S.ui.streak=s; return; }
+  const gap=s.lastDate?skDaysBetween(s.lastDate,today):null;
+  if(gap===1) s.count=(s.count||0)+1;
+  else { s.broken=(gap===2&&(s.count||0)>0)?{prev:s.count,missed:iso(addDays(pd(s.lastDate),1)),on:today}:null; s.count=1; }
+  s.lastDate=today; s.best=Math.max(s.best||0,s.count); S.ui.streak=s; save(); }
+function skGraceReady(){ const s=S.ui.streak; if(!s||!s.broken||s.broken.on!==iso(new Date())) return false; return !s.graceUsed||skDaysBetween(s.graceUsed,iso(new Date()))>=14; }
+function skRestoreDay(){ if(!skGraceReady()) return; const s=S.ui.streak; s.count=s.broken.prev+2; s.best=Math.max(s.best||0,s.count); s.graceUsed=iso(new Date()); s.broken=null; save(); sfx('coin'); toast('Missed day restored 🔥'); skFill(); }
+
+/* ---------- Interest-Free Shield: what to pay on each credit card, and by when, to pay $0 interest ----------
+   Pay the statement balance in full by the due date and the card's grace period stays on: new purchases
+   collect no interest. Inputs per card (all typed in, nothing leaves the device):
+   closeDay and due (days of the month), sh.hist[closeDate] = {bal: statement balance, int: interest charged},
+   sh.pays = payments logged after a statement closed, bal = current balance. */
+const SH_STATE={A:{badge:'Action needed',cls:'warn',ico:'⚠️'},B:{badge:'Protected',cls:'good',ico:'🛡️'},C:{badge:'Resetting',cls:'bad',ico:'🔁'},setup:{badge:'Set up',cls:'',ico:'⚙️'}};
+var shT=null, SH_PERM=null;
+function shToday(){ const t=new Date(); return new Date(t.getFullYear(),t.getMonth(),t.getDate()); }
+function shDay(y,m,day){ const d=new Date(y,m,1); return new Date(d.getFullYear(),d.getMonth(),Math.min(day,daysInMonth(d.getFullYear(),d.getMonth()))); }
+function shCloseOnOrBefore(a,T){ const cd=num(a.closeDay); let c=shDay(T.getFullYear(),T.getMonth(),cd); if(c>T) c=shDay(T.getFullYear(),T.getMonth()-1,cd); return c; }
+function shNextClose(a,c){ return shDay(c.getFullYear(),c.getMonth()+1,num(a.closeDay)); }
+function shPrevClose(a,c){ return shDay(c.getFullYear(),c.getMonth()-1,num(a.closeDay)); }
+function shDue(a,c){ const dd=num(a.due); let d=shDay(c.getFullYear(),c.getMonth(),dd); if(d<=c) d=shDay(c.getFullYear(),c.getMonth()+1,dd); return d; }
+function shPaid(a,from,to){ const f=iso(from), t=to?iso(to):'9999-12-31'; return round2(((a.sh&&a.sh.pays)||[]).filter(p=>p.d>f&&p.d<=t).reduce((s,p)=>s+(num(p.a)||0),0)); }
+function shDays(a,b){ return Math.round((b-a)/864e5); }
+function shName(a){ return (a.name||'Card')+(a.mask?' ••'+a.mask:''); }
+function shInit(a){ a.sh=a.sh||{}; a.sh.hist=a.sh.hist||{}; a.sh.pays=a.sh.pays||[]; return a.sh; }
+function shPrune(a){ const cut=iso(addDays(shToday(),-400)); const s=shInit(a); s.pays=s.pays.filter(p=>p.d>=cut); Object.keys(s.hist).forEach(k=>{ if(k<cut) delete s.hist[k]; }); }
+function shield(a,T){ T=T||shToday(); if(!a||a.type!=='credit') return null;
+  const cd=num(a.closeDay), dd=num(a.due); if(!cd||!dd||cd<1||cd>31||dd<1||dd>31) return {a,state:'setup',T};
+  const hist=(a.sh&&a.sh.hist)||{};
+  const close=shCloseOnOrBefore(a,T), due=shDue(a,close), next=shNextClose(a,close), prev=shPrevClose(a,close);
+  const paid=shPaid(a,close,null), cur=Math.max(0,round2(num(a.bal)||0)), h=hist[iso(close)];
+  let stmt,int;
+  if(h){ stmt=Math.max(0,round2(num(h.bal)||0)); int=!!h.int; }
+  else { /* new statement not confirmed yet: today's balance plus what was paid since it closed is the best estimate */
+    stmt=round2(cur+paid); const ph=hist[iso(prev)]; const missed=!!ph&&(num(ph.bal)||0)-shPaid(a,prev,shDue(a,prev))>0.005; int=!!ph&&(!!ph.int||missed); }
+  const remaining=Math.max(0,round2(stmt-paid)), late=T>due&&remaining>0;
+  const state=(int||late)?'C':(remaining>0?'A':'B');
+  return {a,state,close,due,next,start:addDays(close,1),stmt,paid,cur,remaining,int,late,est:!h,daysLeft:shDays(T,due),T}; }
+function shAll(){ const o={C:0,A:1,setup:2,B:3}; return S.accounts.filter(a=>a.type==='credit').map(a=>shield(a)).sort((x,y)=>(o[x.state]-o[y.state])||((x.daysLeft||0)-(y.daysLeft||0))); }
+function shBadge(st){ const s=SH_STATE[st]; return `<span class="shb ${s.cls}">${s.ico} ${s.badge}</span>`; }
+function shLeft(r){ if(r.T<r.start) return 'starts tomorrow'; if(r.T>r.due) return 'due date passed'; return r.daysLeft===0?'due today':r.daysLeft+' day'+(r.daysLeft===1?'':'s')+' left'; }
+function shWin(r){ const span=Math.max(1,shDays(r.start,r.due)), p=Math.max(0,Math.min(1,shDays(r.start,r.T)/span))*100;
+  return `<div class="shwin"><div class="shbar"><span style="width:${p.toFixed(1)}%"></span><i style="left:${p.toFixed(1)}%"></i></div><div class="row small muted" style="justify-content:space-between;gap:8px"><span>${shortDate(iso(r.start))}</span><span>${shLeft(r)}</span><span>${shortDate(iso(r.due))}</span></div></div>`; }
+function shMain(r){ if(r.state==='setup') return {big:'Set up your statement dates',sub:'Add the day your statement closes and your due day to see exactly what to pay to keep interest at $0.'};
+  const dueS=shortDate(iso(r.due)), ab=r.est?'about ':'';
+  if(r.state==='A') return {big:`Pay ${ab}${fmt(r.remaining)} to pay $0 interest`,when:`Pay between ${shortDate(iso(r.start))} – ${dueS}`,
+    sub:r.cur>r.remaining+0.005?`Current balance is ${fmt(r.cur)}, but you only need to pay the statement balance (${fmt(r.stmt)})${r.paid>0?`, or the ${fmt(r.remaining)} left of it,`:''} by ${dueS} to avoid interest.`:`Pay it by ${dueS} and this statement costs $0 in interest.`};
+  if(r.state==='B') return {big:'Interest Shield active — $0 due until next statement',when:`Next statement closes ${shortDate(iso(r.next))}`,
+    sub:r.stmt>0?'This statement is paid. New purchases won’t collect interest while your shield is on.':'Nothing was billed on this statement.'};
+  if(r.late&&!r.int) return {big:`Due date passed — pay ${fmt(r.remaining)} now`,when:`It was due ${dueS}`,
+    sub:'Expect an interest charge on the next statement. Pay it as soon as you can.',
+    more:'This statement wasn’t paid in full by the due date, so expect an interest charge on the next one and the interest-free window to pause. Paying the full current balance as soon as you can limits it.'};
+  return {big:'Interest is being charged daily',when:`Payment due ${dueS}`,
+    sub:`Pay the full balance (${fmt(r.cur)}) as soon as you can to stop it and bring back your interest-free window.`,
+    more:`Pay the full current balance (${fmt(r.cur)}) as soon as you can, then pay each statement in full. Most cards bring back the interest-free window after one or two statements paid in full in a row (check your card’s terms). A small “trailing interest” charge can show up once even after you pay in full.`}; }
+function shNotifPrompt(){ if(!isNative()||S.settings.shRemind===false) return '';
+  if(SH_PERM==='prompt'||SH_PERM==='prompt-with-rationale') return `<div class="verdict small row gap wrapf" style="margin-bottom:10px;justify-content:space-between"><span class="grow" style="min-width:180px">🔔 Get a reminder when a statement closes and before it’s due.</span><button class="btn sm" data-act="sh-notify">Turn on reminders</button></div>`;
+  if(SH_PERM==='denied') return `<p class="muted small" style="margin:0 0 10px">🔕 Reminders are off for Clean Slate in your phone’s settings.</p>`;
+  return ''; }
+function shRow(r){ const m=shMain(r), a=r.a;
+  return `<div class="shrow ${SH_STATE[r.state].cls}"><div class="row gap" style="justify-content:space-between;align-items:center"><b class="ell">${esc(shName(a))}</b>${shBadge(r.state)}</div>
+<div class="shbig">${m.big}</div>${m.when?`<div class="small" style="font-weight:600">${m.when}</div>`:''}${r.state!=='setup'?shWin(r):''}<div class="muted small">${m.sub}</div>${r.est&&r.state!=='setup'?`<div class="verdict warn small" style="margin-top:8px">New statement: the amount is estimated from your balance. <button class="linkbtn" data-act="sh-stmt" data-id="${a.id}">Confirm it</button></div>`:''}
+<div class="row gap wrapf" style="margin-top:10px;justify-content:flex-end">${r.state==='setup'?`<button class="btn sm" data-act="sh-setup" data-id="${a.id}">Set up</button>`:`<button class="btn ghost sm" data-act="sh-open" data-id="${a.id}">Details</button>${r.state!=='B'?`<button class="btn sm" data-act="sh-pay" data-id="${a.id}">Log a payment</button>`:''}`}</div></div>`; }
+function shMini(a){ const r=shield(a); if(!r) return ''; const m=shMain(r);
+  return `<div class="shmini ${SH_STATE[r.state].cls}">${shBadge(r.state)}<span class="grow small" style="min-width:150px;font-weight:600">${r.state==='setup'?'Set up the Interest-Free Shield':m.big}</span><button class="btn ghost sm" data-act="${r.state==='setup'?'sh-setup':'sh-open'}" data-id="${a.id}">Shield</button></div>`; }
+function shStat(l,v,s){ return `<div class="shst"><div class="lbl">${l}</div><div class="v">${fmt(v)}</div><div class="sub">${s}</div></div>`; }
+function shOpen(id){ const a=acctById(id); if(!a) return; const r=shield(a); if(r.state==='setup'){ shSetup(id); return; } const m=shMain(r);
+  const pays=((a.sh&&a.sh.pays)||[]).filter(p=>p.d>iso(r.close)).sort((x,y)=>x.d<y.d?1:-1);
+  openModal(`<div class="card-h"><h3>🛡️ ${esc(shName(a))}</h3><button class="iconbtn" data-act="close" aria-label="Close">✕</button></div>
+<div class="row gap" style="margin-bottom:6px">${shBadge(r.state)}${num(a.apr)?`<span class="muted small">${esc(String(num(a.apr)))}% APR</span>`:''}</div>
+<div class="shrow ${SH_STATE[r.state].cls}" style="margin:8px 0"><div class="shbig" style="margin-top:0">${m.big}</div>${m.when?`<div class="small" style="font-weight:600">${m.when}</div>`:''}${shWin(r)}<div class="small">${m.more||m.sub}</div></div>
+<div class="shst-g">${shStat('Statement balance',r.stmt,(r.est?'estimated · ':'')+'closed '+shortDate(iso(r.close)))}${shStat('Paid since',r.paid,'after '+shortDate(iso(r.close)))}${shStat('Left to pay',r.remaining,'by '+shortDate(iso(r.due)))}${shStat('Current balance',r.cur,'includes newer charges')}</div>
+${pays.length?`<div class="small" style="font-weight:700;margin:6px 0 2px">Payments this cycle</div><div class="list">${pays.map(p=>`<div class="row gap small" style="padding:6px 0;border-bottom:1px solid var(--border)"><span class="grow">${fmtDate(p.d)}</span><b>${fmt(num(p.a))}</b><button class="btn ghost sm" data-act="sh-delpay" data-id="${a.id}" data-p="${esc(p.id)}" aria-label="Remove this payment">Remove</button></div>`).join('')}</div>`:''}
+<p class="muted small" style="margin-top:10px">How it works: pay the statement balance in full by the due date and new purchases don’t collect interest. You don’t need to pay the current balance to keep the shield; newer charges go on the next statement, which closes ${fmtDate(iso(r.next))}.</p>
+<div class="row gap wrapf" style="justify-content:flex-end;margin-top:6px"><button class="btn ghost sm" data-act="sh-setup" data-id="${a.id}">Dates & balances</button><button class="btn ghost sm" data-act="sh-stmt" data-id="${a.id}">Statement</button><button class="btn sm" data-act="sh-pay" data-id="${a.id}">Log a payment</button></div>`); }
+function shSetup(id){ const a=acctById(id); if(!a) return; const r=shield(a); const c=r.state==='setup'?null:r.close; const h=c&&a.sh&&a.sh.hist?a.sh.hist[iso(c)]:null;
+  openForm({title:'Interest-Free Shield: '+shName(a),sound:'coin',fields:[
+    {k:'closeDay',label:'Statement closes on day',type:'number',help:'The closing date on your statement, 1 to 31.'},
+    {k:'due',label:'Payment due day',type:'number',help:'The payment due date, 1 to 31.'},
+    {k:'stmtBal',label:'Last statement balance',type:'number',help:'The “new balance” on your most recent statement.'},
+    {k:'paidSince',label:'Paid since it closed',type:'number',help:'Payments made after that statement closed.'},
+    {k:'bal',label:'Current balance',type:'number',help:'Everything you owe right now, including newer charges.'},
+    {k:'int',label:'Interest on that statement',type:'checkbox',cb:'It showed an interest charge'}],
+    values:{closeDay:a.closeDay,due:a.due,stmtBal:h?h.bal:(r.state==='setup'?null:r.stmt),paidSince:r.state==='setup'?null:r.paid,bal:a.bal,int:h?!!h.int:(r.state==='setup'?false:r.int)},
+    onSave(x){ const cd=num(x.closeDay),dd=num(x.due); if(!cd||cd<1||cd>31||!dd||dd<1||dd>31){ toast('Enter the closing day and due day (1 to 31)'); return false; }
+      a.closeDay=Math.round(cd); a.due=Math.round(dd); if(x.bal!=null) a.bal=round2(x.bal);
+      const T=shToday(), cl=shCloseOnOrBefore(a,T), s=shInit(a);
+      if(x.stmtBal!=null) s.hist[iso(cl)]={bal:round2(Math.max(0,x.stmtBal)),int:!!x.int};
+      const ps=num(x.paidSince); if(ps!=null&&Math.abs(shPaid(a,cl,null)-ps)>0.004){ s.pays=s.pays.filter(p=>p.d<=iso(cl)); if(ps>0) s.pays.push({id:uid(),d:iso(T>cl?T:addDays(cl,1)),a:round2(ps)}); }
+      shPrune(a); }}); }
+function shStmt(id){ const a=acctById(id); if(!a) return; const r=shield(a); if(r.state==='setup'){ shSetup(id); return; }
+  openForm({title:'Statement that closed '+shortDate(iso(r.close)),sound:'coin',fields:[{k:'stmtBal',label:'Statement balance',type:'number',help:'The “new balance” on this statement.'},{k:'int',label:'Interest',type:'checkbox',cb:'This statement had an interest charge'}],values:{stmtBal:r.stmt,int:r.int},
+    onSave(x){ if(x.stmtBal==null){ toast('Enter the statement balance'); return false; } shInit(a).hist[iso(r.close)]={bal:round2(Math.max(0,x.stmtBal)),int:!!x.int}; shPrune(a); }}); }
+function shPay(id){ const a=acctById(id); if(!a) return; const r=shield(a);
+  openForm({title:'Log a payment: '+shName(a),sound:()=>{ const n=shield(a); return n&&n.state==='B'?'chaching':'coin'; },fields:[{k:'amt',label:'Amount paid',type:'number'},{k:'date',label:'Date',type:'date'}],
+    values:{amt:r.state==='setup'?null:(r.remaining>0?r.remaining:(r.cur||null)),date:iso(new Date())},
+    onSave(x){ const v=num(x.amt); if(!v||v<=0||!x.date){ toast('Add the amount and the date'); return false; } shInit(a).pays.push({id:uid(),d:x.date,a:round2(v)}); if(num(a.bal)!=null) a.bal=Math.max(0,round2(num(a.bal)-v)); shPrune(a); }}); }
+function shDelPay(id,pid){ const a=acctById(id); if(!a||!a.sh) return; const p=(a.sh.pays||[]).find(x=>x.id===pid); if(!p) return; a.sh.pays=a.sh.pays.filter(x=>x.id!==pid); if(num(a.bal)!=null) a.bal=round2(num(a.bal)+(num(p.a)||0)); save(); render(); shOpen(id); toast('Payment removed'); }
+
+/* Phone reminders (Android and iPhone apps) and the Android home-screen widget */
+const SH_NBASE=7100000;
+function shNid(a,k){ let h=0; for(const ch of String(a.id)) h=(h*31+ch.charCodeAt(0))>>>0; return SH_NBASE+(h%90000)*10+k; }
+function shAt(d,hm){ const p=String(hm||'09:00').split(':').map(Number); return new Date(d.getFullYear(),d.getMonth(),d.getDate(),isNaN(p[0])?9:p[0],isNaN(p[1])?0:p[1]); }
+function shPlan(){ const T=shToday(), now=new Date(), hm=S.settings.shTime||'09:00', out=[];
+  const late=String(hm)>'18:00'?hm:'18:00';
+  S.accounts.filter(a=>a.type==='credit').forEach(a=>{ const r=shield(a,T); if(!r||r.state==='setup') return; const nm=shName(a); const apr=num(a.apr)?` at ${num(a.apr)}% APR`:'';
+    const add=(k,at,title,body)=>{ if(at>now) out.push({id:shNid(a,k),title,body,schedule:{at,allowWhileIdle:true},extra:{cs:'shield',card:a.id}}); };
+    const ab=r.est?'about ':'';
+    if(r.state==='A'){
+      add(2,shAt(addDays(r.due,-5),hm),'5 days left to pay $0 interest',`5 days left in your interest-free window! Pay ${ab}${fmt(r.remaining)} on ${nm} by ${shortDate(iso(r.due))} to keep your Clean Slate.`);
+      add(3,shAt(addDays(r.due,-2),hm),'Pay within 48 hours',`Urgent: pay ${ab}${fmt(r.remaining)} on ${nm} within 48 hours to avoid interest charges${apr}.`); }
+    if(r.state==='C'&&r.int&&r.cur>0) add(3,shAt(addDays(r.due,-2),hm),`${nm}: payment due ${shortDate(iso(r.due))}`,`Interest is being charged daily. Paying the full balance (${fmt(r.cur)}) stops it from growing.`);
+    /* the next statement: today's balance is the best guess until it closes and you confirm it */
+    const n=r.next, nd=shDue(a,n), est=r.cur;
+    add(1,shAt(n,late),`${nm}: new statement`,est>0?`New statement ready. Pay about ${fmt(est)} anytime between tomorrow and ${shortDate(iso(nd))} to pay $0 interest. Open Clean Slate to confirm the amount.`:'Your statement closes today. Open Clean Slate to confirm the amount.');
+    if(est>0&&r.state!=='C'){
+      add(4,shAt(addDays(nd,-5),hm),'5 days left to pay $0 interest',`5 days left in your interest-free window! Pay about ${fmt(est)} on ${nm} by ${shortDate(iso(nd))} to keep your Clean Slate.`);
+      add(5,shAt(addDays(nd,-2),hm),'Pay within 48 hours',`Urgent: pay about ${fmt(est)} on ${nm} within 48 hours to avoid interest charges${apr}.`); } });
+  return out; }
+function shSchedule(){ clearTimeout(shT); shT=setTimeout(shSync,1200); }
+function shWidget(){ const W=capPlugin('CSWidget'); if(!W) return;
+  const cards=shAll().map(r=>{ const a=r.a, b={id:a.id,name:a.name||'Card',mask:a.mask||'',state:r.state}; if(r.state==='setup') return b;
+    return Object.assign(b,{remaining:r.remaining,stmt:r.stmt,cur:r.cur,paid:r.paid,start:iso(r.start),due:iso(r.due),next:iso(r.next),est:r.est,int:r.int,late:r.late,apr:num(a.apr)}); });
+  try{ W.update({data:JSON.stringify({v:1,made:iso(shToday()),cards})}).catch(()=>{}); }catch(e){} }
+async function shSync(){ shWidget(); const LN=capPlugin('LocalNotifications'); if(!LN) return;
+  try{ const p=await LN.checkPermissions(); const was=SH_PERM; SH_PERM=p&&p.display;
+    const pend=await LN.getPending(); const mine=((pend&&pend.notifications)||[]).filter(n=>n.id>=SH_NBASE&&n.id<SH_NBASE+1000000);
+    if(mine.length) await LN.cancel({notifications:mine.map(n=>({id:n.id}))});
+    if(S.settings.shRemind!==false&&SH_PERM==='granted'){ const list=shPlan(); if(list.length) await LN.schedule({notifications:list}); }
+    const vis=v=>v==='prompt'||v==='prompt-with-rationale'||v==='denied'; if(vis(was)!==vis(SH_PERM)&&(S.ui.tab==='dash'||S.ui.tab==='accounts')&&$('#modal').hidden) render();
+  }catch(e){} }
+async function shAskPerm(){ const LN=capPlugin('LocalNotifications'); if(!LN) return; try{ const p=await LN.requestPermissions(); SH_PERM=p&&p.display; if(SH_PERM==='granted') toast('Reminders are on'); }catch(e){} shSync(); render(); }
+function shOpenFrom(d){ window.CSPendingOpen=null; const go=()=>{ if(d&&d.card&&acctById(d.card)) shOpen(d.card); else { if(S.ui.tab!=='dash'){ S.ui.tab='dash'; save(); render(); } const el=document.querySelector('.shrow'); if(el&&el.scrollIntoView) el.scrollIntoView({block:'center'}); } };
+  const intro=$('#intro'); if(intro&&S.settings.introSeen){ const sk=$('#introSkip'); if(sk&&!sk.hidden) sk.click(); else intro.remove(); setTimeout(go,600); } else go(); }
+window.addEventListener('cs-open',e=>shOpenFrom(e.detail||{}));
+function skTip(){ const today=iso(new Date()), y=new Date().getFullYear();
+  { const r=shAll().find(x=>x.state==='C'||(x.state==='A'&&x.daysLeft<=7)); if(r) return r.state==='A'?{e:'🛡️',t:`Pay ${fmt(r.remaining)} on ${r.a.name} by ${shortDate(iso(r.due))}`,b:'That keeps this card’s interest at $0. '+(r.daysLeft<=0?'It’s due today.':r.daysLeft+' day'+(r.daysLeft===1?'':'s')+' left.')}:{e:'🔁',t:`${r.a.name}: interest is being charged`,b:r.late&&!r.int?'The due date passed. Pay it as soon as you can.':'Pay the full balance as soon as you can to stop it from growing.'}; }
+  if(hasData()&&!skBackupFresh()) return {e:'💾',t:S.settings.lastBackup?'Time for a fresh backup':'Back up your data',b:'Nothing is stored online, so a backup file keeps your money plan safe if you lose or change phones.'};
+  if((num(S.income.perCheck)||0)>0){ const next=paydaysIn(y).concat(paydaysIn(y+1)).find(d=>d>=today);
+    if(next){ const n=skDaysBetween(today,next); return {e:'💵',t:n===0?'Payday is today':('Next payday in '+n+' day'+(n===1?'':'s')),b:fmtDate(next)+' · about '+fmt0(num(S.income.perCheck))+' coming in. Give every dollar a job before it lands.'}; } }
+  const left=budgetTotals().left; if(S.budget.lines.some(l=>(num(l.amt)||0)>0)&&left>1) return {e:'🧭',t:fmt0(left)+'/mo isn’t assigned yet',b:'Point it at debt, savings or a goal on the Budget page.'};
+  return {e:'✨',t:'Tip',b:'Snap a receipt or a bank screenshot and Clean Slate files it for you.'}; }
+const SK_IC={snap:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+  add:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  ask:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>',
+  backup:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5"/><path d="M12 12v8M9 15l3-3 3 3"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  close:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+function skHead(pts){ const logo=($('#logo')&&$('#logo').src)||''; return `<div class="sk-head"><div class="sk-brand">${logo?`<img src="${logo}" alt="">`:''}<span class="sk-xp" title="Blueprint XP, earned from your real progress"><span class="sk-xp-dot">$</span>${pts.toLocaleString('en-US')} Blueprint XP</span></div><div class="row gap"><button class="sk-ib" type="button" data-sk="settings" aria-label="Settings">${SK_IC.gear}</button><button class="sk-ib" type="button" data-sk="close" aria-label="Close the quick panel">${SK_IC.close}</button></div></div>`; }
+function skFill(){ const P=$('#csSidekick'); if(!P) return; const X=skXP(), R=skRank(X.pts), tip=skTip(), s=S.ui.streak||{count:0,best:0};
+  const lo=R.cur.min, hi=R.next?R.next.min:1300, pct=R.next?Math.round((X.pts-lo)/(hi-lo)*100):100;
+  const step=X.items.find(i=>i.pts<i.max);
+  const nextHtml=R.next?`<div class="sk-next"><span>➡️</span><span><b>${R.next.icon} ${esc(R.next.name)}</b> at ${R.next.min.toLocaleString('en-US')} XP · ${(R.next.min-X.pts).toLocaleString('en-US')} to go.${step?`<br><span class="sk-mut">Next step: ${esc(step.label)}</span>`:''}</span></div>`:`<div class="sk-next"><span>🎉</span><span>You’ve reached the top rank. Keep your streak and backups going.</span></div>`;
+  const days=Math.min(7,s.count||0); const dots=Array.from({length:7},(_,i)=>`<i class="${i<days?'on':''}"></i>`).join('');
+  const grace=skGraceReady()?`<button class="sk-btn" type="button" data-sk="grace">🔥 Restore missed day (${fmtDate(s.broken.missed)})</button>`:'';
+  const graceNote=!grace&&s.graceUsed&&skDaysBetween(s.graceUsed,iso(new Date()))<14?`<p class="sk-mut" style="margin-top:8px">Next free restore in ${14-skDaysBetween(s.graceUsed,iso(new Date()))} days.</p>`:'';
+  P.innerHTML=skHead(X.pts)+`
+  <div class="sk-actions">
+    <button class="sk-act go" type="button" data-sk="snap"><span class="sk-ic">${SK_IC.snap}</span>Snap</button>
+    <button class="sk-act" type="button" data-sk="expense"><span class="sk-ic">${SK_IC.add}</span>Expense</button>
+    <button class="sk-act" type="button" data-sk="ask"><span class="sk-ic">${SK_IC.ask}</span>Ask</button>
+    <button class="sk-act" type="button" data-sk="backup"><span class="sk-ic">${SK_IC.backup}</span>Back up</button>
+  </div>
+  <div class="sk-tip"><span class="e" aria-hidden="true">${tip.e}</span><div><div class="t">${esc(tip.t)}</div><div>${esc(tip.b)}</div></div></div>
+  <div class="sk-sec-lbl">Milestones</div>
+  <div class="sk-card"><div class="sk-rank"><b>${R.cur.icon} ${esc(R.cur.name)}</b><span class="sk-mut">${X.pts.toLocaleString('en-US')} / ${hi.toLocaleString('en-US')} XP</span></div>
+    <div class="sk-bar" role="progressbar" aria-label="Progress to the next rank" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>${nextHtml}</div>
+  <div class="sk-sec-lbl">Money check-in streak</div>
+  <div class="sk-card"><div class="sk-rank"><b>🔥 ${s.count||0} day${(s.count||0)===1?'':'s'} in a row</b><span class="sk-mut">Best ${s.best||s.count||0}</span></div>
+    <div class="sk-dots" aria-hidden="true">${dots}</div><p class="sk-mut" style="margin-top:6px">Open Clean Slate each day to keep it going.</p>${grace}${graceNote}</div>`; }
+function skSkeleton(){ $('#csSidekick').innerHTML=skHead(skXP().pts)+'<div class="sk-skel s"></div><div class="sk-skel"></div><div class="sk-skel" style="height:120px"></div><div class="sk-skel" style="height:110px"></div>'; }
+function skSyncTab(){ const t=$('#csSideTab'); if(!t) return; const intro=document.querySelector('#intro:not(.out)');
+  t.hidden=S.settings.sidekick===false; t.classList.toggle('hide',SK.open||!!intro); t.style.top=Math.max(12,Math.min(88,num(S.ui.sideTabY)||46))+'%'; }
+function skOpen(){ if(SK.open) return; const P=$('#csSidekick'); if(!P) return; SK.open=true; hideResults();
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  clearTimeout(SK.timer); if(!SK.shownOnce&&!reduce){ skSkeleton(); SK.timer=setTimeout(skFill,220); } else skFill(); SK.shownOnce=true;
+  P.inert=false; P.setAttribute('aria-hidden','false'); P.classList.add('open'); $('#csSideScrim').classList.add('open'); $('#csSideTab').setAttribute('aria-expanded','true');
+  document.body.style.overflow='hidden'; skSyncTab(); setTimeout(()=>{ const c=P.querySelector('[data-sk="close"]'); if(c) c.focus({preventScroll:true}); },60); }
+function skClose(){ if(!SK.open) return; const P=$('#csSidekick'); SK.open=false; clearTimeout(SK.timer);
+  P.classList.remove('open','dragging'); P.style.transform=''; P.inert=true; P.setAttribute('aria-hidden','true'); $('#csSideScrim').classList.remove('open'); $('#csSideTab').setAttribute('aria-expanded','false');
+  if($('#modal').hidden) document.body.style.overflow=''; skSyncTab(); }
+function skInit(){ const t=$('#csSideTab'),P=$('#csSidekick'); if(!t||!P) return;
+  /* the pull-tab: tap or swipe left opens the panel; drag up or down moves it (the spot is saved) */
+  let pid=null,sx=0,sy=0,st=46,mode=null;
+  t.addEventListener('pointerdown',e=>{ pid=e.pointerId; try{ t.setPointerCapture(pid); }catch(_){} sx=e.clientX; sy=e.clientY; st=num(S.ui.sideTabY)||46; mode=null; });
+  t.addEventListener('pointermove',e=>{ if(pid!==e.pointerId) return; const dx=e.clientX-sx,dy=e.clientY-sy;
+    if(!mode){ if(dx<-18&&Math.abs(dx)>Math.abs(dy)){ mode='swipe'; pid=null; skOpen(); return; } if(Math.abs(dy)>8&&Math.abs(dy)>=Math.abs(dx)){ mode='drag'; t.classList.add('drag'); } }
+    if(mode==='drag'){ S.ui.sideTabY=Math.round(Math.max(12,Math.min(88,st+dy/window.innerHeight*100))*10)/10; t.style.top=S.ui.sideTabY+'%'; } });
+  const end=e=>{ if(pid!==e.pointerId) return; pid=null; t.classList.remove('drag'); if(mode==='drag') save(); else if(e.type==='pointerup'&&!mode) skOpen(); mode=null; };
+  t.addEventListener('pointerup',end); t.addEventListener('pointercancel',end);
+  t.addEventListener('click',e=>{ if(e.detail===0) skOpen(); });   /* keyboard: Enter or Space */
+  $('#csSideScrim').addEventListener('click',skClose);
+  /* the panel: buttons, and swipe right to close */
+  P.addEventListener('click',e=>{ const b=e.target.closest('[data-sk]'); if(!b) return; const k=b.dataset.sk;
+    if(k==='grace'){ skRestoreDay(); return; }
+    skClose();
+    if(k==='snap') openImport(); else if(k==='expense') editTxn(null); else if(k==='ask') openAsk(); else if(k==='backup') openBackup(); else if(k==='settings') openSettings(); });
+  let px=null,py=0,pdx=0,pdrag=false;
+  P.addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse'&&e.button!==0) return; px=e.clientX; py=e.clientY; pdx=0; pdrag=false; });
+  P.addEventListener('pointermove',e=>{ if(px==null) return; const dx=e.clientX-px,dy=e.clientY-py;
+    if(!pdrag){ if(dx>10&&Math.abs(dx)>Math.abs(dy)*1.3) pdrag=true; else if(Math.abs(dy)>10){ px=null; return; } }
+    if(pdrag){ pdx=Math.max(0,dx); P.classList.add('dragging'); P.style.transform='translateX('+pdx+'px)'; } });
+  const pend=()=>{ if(px==null) return; px=null; if(!pdrag) return; P.classList.remove('dragging'); P.style.transform=''; if(pdx>70) skClose(); };
+  P.addEventListener('pointerup',pend); P.addEventListener('pointercancel',pend);
+  skSyncTab(); }
 /* ---------- forms ---------- */
 function fieldHtml(f,val){ const id='f_'+f.k; const v=val==null?'':val; const full=f.full?' style="grid-column:1/-1"':''; let input;
   if(f.type==='select') input=`<select id="${id}" class="sel">${f.options.map(o=>{ const ov=Array.isArray(o)?o[0]:o, ol=Array.isArray(o)?o[1]:o; return `<option value="${esc(ov)}" ${String(ov)===String(v)?'selected':''}>${esc(ol)}</option>`; }).join('')}</select>`;
@@ -579,7 +824,7 @@ const ACCT_FIELDS=[
   {k:'limit',label:'Credit limit',type:'number'},{k:'minPay',label:'Monthly payment',type:'number'},{k:'due',label:'Due day of month',type:'number'},
   {k:'note',label:'Notes',type:'textarea',full:true}];
 const LOAN_FIELDS=[{k:'orig',label:'Original loan amount',type:'number'},{k:'maturity',label:'Maturity date',type:'date'},{k:'remaining',label:'Payments remaining',type:'number'},{k:'lateFee',label:'Late fee',type:'number'},{k:'grace',label:'Grace period (days)',type:'number'},{k:'intYTD',label:'Interest paid this year',type:'number'},{k:'payTo',label:'Mail payments to',type:'textarea',full:true}];
-function editAcct(id,preset){ const a=id?acctById(id):null; const ty=a?a.type:(preset||'checking'); const flds=ty==='loan'?ACCT_FIELDS.slice(0,-1).concat(LOAN_FIELDS,[{k:'extraPay',label:'Extra you add each month',type:'number'},{k:'payFrom',label:'Paid from',type:'select',options:[['','—']].concat(S.accounts.filter(isCash).map(x=>[x.id,x.name+(x.mask?' ••'+x.mask:'')]))},ACCT_FIELDS[ACCT_FIELDS.length-1]]):ACCT_FIELDS; openForm({title:a?'Edit account':(ty==='loan'?'Add loan':'Add account'),fields:flds,values:a||{type:ty,owner:'personal'},
+function editAcct(id,preset){ const a=id?acctById(id):null; const ty=a?a.type:(preset||'checking'); const flds=ty==='loan'?ACCT_FIELDS.slice(0,-1).concat(LOAN_FIELDS,[{k:'extraPay',label:'Extra you add each month',type:'number'},{k:'payFrom',label:'Paid from',type:'select',options:[['','—']].concat(S.accounts.filter(isCash).map(x=>[x.id,x.name+(x.mask?' ••'+x.mask:'')]))},ACCT_FIELDS[ACCT_FIELDS.length-1]]):(ty==='credit'?ACCT_FIELDS.slice(0,-1).concat([{k:'closeDay',label:'Statement closes on day',type:'number',help:'The closing date on your statement (1 to 31). Used by the Interest-Free Shield.'}],ACCT_FIELDS.slice(-1)):ACCT_FIELDS); openForm({title:a?'Edit account':(ty==='loan'?'Add loan':'Add account'),fields:flds,values:a||{type:ty,owner:'personal'},
   onSave(x){ x.mask=String(x.mask||'').replace(/\D/g,'').slice(-4); if(!x.name){ toast('Give the account a name'); return false; } if(a) Object.assign(a,x); else S.accounts.push(Object.assign({id:uid()},x)); },
   onDelete:a?()=>{ S.accounts=S.accounts.filter(y=>y.id!==a.id); }:null}); }
 function editTxn(id){ const t=id?S.txns.find(x=>x.id===id):null; if(id&&!t) return; let touched=!!t;
@@ -620,6 +865,7 @@ function txnRow(t){ const inc=t.kind==='income'; const a=num(t.amt)||0; const c=
 function calRow(it){ const a=num(it.amount); return `<div class="li" data-act="edit-cal" data-id="${esc(it.id)}" data-date="${esc(it.date)}"><div class="ico" style="--c:${CAL_COL[it.type]||'#64748b'}">${CAL_ICO[it.type]||'•'}</div><div class="grow"><div class="ell" style="font-weight:600">${esc(it.title)}</div><div class="muted small">${fmtDate(it.date)}${it.note?' · '+esc(it.note):''}</div></div><div class="amt ${it.type==='income'?'pos':''}">${a!=null?(it.type==='income'?'+':'')+fmt(a):''}</div></div>`; }
 function acctRow(a){ const b=num(a.bal); const debt=isDebt(a); let extra='';
   if(a.type==='credit'&&num(a.limit)){ const u=(b||0)/num(a.limit)*100; extra+=`<div style="margin-top:8px">${bar(u,u>30?'var(--warn)':'var(--good)')}</div><div class="muted small">${Math.round(u)}% of ${fmt0(num(a.limit))} limit used</div>`; }
+  if(a.type==='credit') extra+=shMini(a);
   if(a.type==='loan'&&(num(a.orig)||a.maturity||num(a.remaining)||num(a.intYTD))){ const o=num(a.orig); const paid=o&&b!=null?(1-b/o)*100:null;
     extra+=`${paid!=null?`<div style="margin-top:8px">${bar(paid,'var(--good)')}</div><div class="muted small">${Math.max(0,Math.round(paid))}% of the original ${fmt0(o)} paid off</div>`:''}<div class="muted small" style="margin-top:4px">${[num(a.remaining)?num(a.remaining)+' payments left':'',a.maturity?'matures '+fmtDate(a.maturity):'',num(a.lateFee)?fmt(num(a.lateFee))+' late fee'+(num(a.grace)?' after '+num(a.grace)+' days':''):'',num(a.intYTD)?fmt(num(a.intYTD))+' interest paid this year':''].filter(Boolean).map(esc).join(' · ')}</div>${a.payFrom&&acctById(a.payFrom)?`<div class="muted small">🏦 Paid from: ${esc(acctById(a.payFrom).name)}${acctById(a.payFrom).mask?' ••'+esc(acctById(a.payFrom).mask):''}${num(a.extraPay)?' · you add '+fmt(num(a.extraPay))+' extra':''}</div>`:''}${a.payTo?`<div class="muted small">📮 Pay to: ${esc(a.payTo)}</div>`:''}`; }
   const meta=[a.inst,a.mask?'••'+a.mask:'',TYPE_LBL[a.type],num(a.apr)!=null?num(a.apr)+'% APR':'',num(a.minPay)?fmt(num(a.minPay))+'/mo':'',num(a.due)?'due on the '+ordinal(num(a.due)):''].filter(Boolean).map(esc).join(' · ');
@@ -627,6 +873,8 @@ function acctRow(a){ const b=num(a.bal); const debt=isDebt(a); let extra='';
 
 /* ---------- dashboard widgets ---------- */
 const WIDGETS={
+  shield:{html(){ const rs=shAll(); if(!rs.length) return card('🛡️ Interest-Free Shield','<p class="muted small">See exactly what to pay on each credit card, and by when, to pay $0 interest.</p><button class="btn sm" data-act="add-card">+ Add a credit card</button>');
+    return card('🛡️ Interest-Free Shield',shNotifPrompt()+rs.slice(0,4).map(shRow).join('')+(rs.length>4?`<p class="muted small">${rs.length-4} more on the Accounts page.</p>`:''),'<button class="btn ghost sm" data-act="tab" data-tab="accounts">Cards</button>'); }},
   kpis:{html(ym){ const t=totals(),mt=monthTotals(ym),b=budgetTotals(); const left=b.spend-mt.expense; const net=mt.income-mt.expense;
     return `<section class="card full"><div class="kpis">${kpi('Income',mt.income,ymLabel(ym),'#16a34a')}${kpi('Expenses',mt.expense,ymLabel(ym),'#f43f5e')}${kpi('Net',net,'income − expenses','#6366f1',net<0?'neg':'pos')}${kpi('Cash balance',t.cashAll,S.settings.includeBiz?'personal + business':'personal only','#0ea5e9')}${kpi('Budget left',left,'vs. your '+S.budget.year+' plan','#d97706',left<0?'neg':'')}${kpi('Total debt',t.debt,t.unknownDebt?t.unknownDebt+' loan'+(t.unknownDebt>1?'s need':' needs')+' a balance':'cards & loans','#e5484d')}${kpi('Net worth',t.net,'cash + investments − debt','#8b5cf6')}</div></section>`; }},
   ie:{html(){ return card('📊 Income vs expenses','<div class="chartbox"><canvas id="c_ie"></canvas></div><p class="muted small">Built from your transactions. The newest month may be partial.</p>'); },
@@ -893,8 +1141,9 @@ function openSettings(){ const st=S.settings;
   <div class="field"><label>Font</label><div class="list" id="sFont">${FONTS.map(f=>`<label class="row gap" style="padding:6px 0;font-family:'${f}',sans-serif;cursor:pointer"><input type="radio" name="font" value="${f}" ${st.font===f?'checked':''}> ${f}: The quick brown fox · $1,234.56</label>`).join('')}</div></div>
   <div class="field"><label for="sFs">Text size: <b id="sFsL">${st.fontSize}px</b></label><input type="range" id="sFs" min="13" max="21" step="1" value="${st.fontSize}"></div>
   <div class="field"><label>Sounds</label><label class="row gap small"><input type="checkbox" id="sSnd" ${st.sound!==false?'checked':''}> Play sound effects (coin and cha-ching)</label><label for="sVol" class="small muted" style="margin-top:6px">Volume: <b id="sVolL">${st.volume==null?70:st.volume}%</b></label><input type="range" id="sVol" min="0" max="100" step="5" value="${st.volume==null?70:st.volume}" aria-label="Sound volume"><div class="row gap wrapf" style="margin-top:6px"><button class="btn ghost sm" type="button" id="sTryCoin">🪙 Try coin</button><button class="btn ghost sm" type="button" id="sTryCash">💵 Try cha-ching</button></div></div>
+  <div class="field"><label>Interest-Free Shield reminders</label><label class="row gap small"><input type="checkbox" id="sShR" ${st.shRemind!==false?'checked':''}> Remind me when a card statement closes and before it’s due</label><label for="sShT" class="small muted" style="margin-top:6px">Reminder time</label><input type="time" class="inp" id="sShT" value="${esc(st.shTime||'09:00')}" style="max-width:170px">${isNative()?'':'<p class="muted small">Reminders work in the Clean Slate phone app.</p>'}</div>
+  <div class="field"><label>Quick panel</label><label class="row gap small"><input type="checkbox" id="sSide" ${st.sidekick!==false?'checked':''}> Show right-edge Sidekick quick panel</label><p class="muted small">Tap the green tab on the right edge for quick actions, Blueprint XP, milestones and your check-in streak. Drag it up or down to move it.</p></div>
   <div class="field"><label>Welcome animation</label><label class="row gap small"><input type="checkbox" id="sIntro" ${st.introAnim!==false?'checked':''}> Play it when the app opens</label></div>
-  <div class="field"><label>Sidekick</label><label class="row gap small"><input type="checkbox" id="sSide" ${st.sidekick!==false?'checked':''}> Show the edge Sidekick quick panel</label><label for="sSideEdge" class="small muted" style="margin-top:6px">Which edge (you can also drag the tab across the screen)</label><select id="sSideEdge"><option value="right" ${S.ui.sideTabSide!=='left'?'selected':''}>Right edge</option><option value="left" ${S.ui.sideTabSide==='left'?'selected':''}>Left edge</option></select></div>
   <div class="field"><label>Snap / Import</label><label class="row gap small"><input type="checkbox" id="sAuto" ${st.autoFile?'checked':''}> File uploads automatically when everything is read (you can always undo)</label></div>
   <div class="field"><label>Dashboard</label><div><button class="btn ghost" data-act="customize">Customize dashboard cards</button></div></div>
   <div class="field"><label>Your data</label><p class="small" style="margin:0 0 8px">💾 Last backup: <b>${S.settings.lastBackup?fmtDate(S.settings.lastBackup):'never'}</b></p><div class="row gap wrapf"><button class="btn" id="sExp">💾 Back up now</button><button class="btn ghost" id="sImp">⬆️ Restore</button><button class="btn ghost" id="sCopy">📋 Copy backup text</button></div><div class="row gap wrapf" style="margin-top:8px"><button class="btn ghost" id="sFresh">✨ Start fresh (erase everything)</button></div><p class="muted small">${storageOK?'Changes save automatically on this device.':'⚠️ This device isn’t saving changes. Back up before you close the app.'}</p></div>
@@ -907,8 +1156,9 @@ function openSettings(){ const st=S.settings;
     $('#sFs').addEventListener('change',()=>render());
     $('#sAuto').addEventListener('change',e=>{ st.autoFile=e.target.checked; save(); });
     $('#sIntro').addEventListener('change',e=>{ st.introAnim=e.target.checked; save(); });
-    $('#sSide').addEventListener('change',e=>{ st.sidekick=e.target.checked; save(); skSync(); });
-    $('#sSideEdge').addEventListener('change',e=>{ S.ui.sideTabSide=e.target.value==='left'?'left':'right'; save(); skSync(); });
+    $('#sSide').addEventListener('change',e=>{ st.sidekick=e.target.checked; save(); skSyncTab(); });
+    $('#sShR').addEventListener('change',e=>{ st.shRemind=e.target.checked; save(); if(st.shRemind&&SH_PERM!=='granted') shAskPerm(); });
+    $('#sShT').addEventListener('change',e=>{ st.shTime=e.target.value||'09:00'; save(); });
     $('#sSnd').addEventListener('change',e=>{ st.sound=e.target.checked; save(); if(st.sound) sfx('coin'); });
     $('#sVol').addEventListener('input',e=>{ st.volume=+e.target.value; $('#sVolL').textContent=st.volume+'%'; save(); });
     $('#sVol').addEventListener('change',()=>sfx('coin'));
@@ -1174,6 +1424,13 @@ document.addEventListener('click',e=>{ const el=e.target.closest('[data-act]'); 
     case 'close': closeModal(); break;
     case 'tab': S.ui.tab=el.dataset.tab; save(); closeModal(); hideResults(); render(); window.scrollTo(0,0); { const on=$('.tab.on'); if(on&&on.scrollIntoView) on.scrollIntoView({block:'nearest',inline:'center'}); } break;
     case 'customize': openCustomize(); break;
+    case 'add-card': editAcct(null,'credit'); break;
+    case 'sh-open': closeModal(); shOpen(id); break;
+    case 'sh-pay': shPay(id); break;
+    case 'sh-setup': shSetup(id); break;
+    case 'sh-stmt': shStmt(id); break;
+    case 'sh-notify': shAskPerm(); break;
+    case 'sh-delpay': shDelPay(id,el.dataset.p); break;
     case 'backup': openBackup(); break;
     case 'restore': openRestore(); break;
     case 'welcome-hide': S.settings.welcomeDone=true; save(); render(); break;
@@ -1211,7 +1468,7 @@ document.addEventListener('click',e=>{ const el=e.target.closest('[data-act]'); 
     case 'mv': { const k=el.dataset.kind; const arr=coll(k); if(!arr) return; const i=arr.findIndex(x=>x.id===id); if(i<0) return; const dir=+el.dataset.dir; const g=GKEY[k]; let j=i+dir; while(g&&j>=0&&j<arr.length&&g(arr[j])!==g(arr[i])) j+=dir; if(j<0||j>=arr.length) return; const tmp=arr[i]; arr[i]=arr[j]; arr[j]=tmp; save(); render(); break; }
   }
 });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&SK.open){ e.preventDefault(); skClose(); return; } if(e.key==='Escape'&&!$('#modal').hidden) closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key!=='Escape') return; if(SK.open){ skClose(); return; } if(!$('#modal').hidden) closeModal(); });
 /* Android back button (sent by the app's device.js): close a sheet, then go back to the dashboard, then leave the app */
 window.addEventListener('cs-back',e=>{ if(SK.open){ skClose(); e.preventDefault(); return; } if(!$('#modal').hidden){ closeModal(); e.preventDefault(); return; } const r=$('#results'); if(r&&!r.hidden){ hideResults(); e.preventDefault(); return; } if(S.ui.tab!=='dash'){ S.ui.tab='dash'; save(); render(); window.scrollTo(0,0); e.preventDefault(); } });
 $('#modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeModal(); });
@@ -1219,159 +1476,39 @@ $('#askBtn').addEventListener('click',openAsk);
 $('#setBtn').addEventListener('click',openSettings);
 $('#fab').addEventListener('click',openImport);
 
-
-/* ---------- Sidekick: right-edge pull-tab and quick panel ---------- */
-const SK={open:false,shown:false,skelT:null,drag:null,ignoreClick:false};
-const SK_RANKS=[['Starter',0],['Planner',250],['Builder',550],['Debt Crusher',850],['Clean Slate Pro',1150]];
-const skOn=()=>S.settings.sidekick!==false;
-const skReduce=()=>!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-const SK_IC={
-  snap:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
-  exp:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
-  ask:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
-  bk:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>',
-  gear:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
-};
-/* points come from real progress, so they can't be farmed */
-function skDaysSince(ds){ if(!ds) return null; const d=pd(String(ds).slice(0,10)); if(isNaN(d)) return null; return Math.round((pd(iso(new Date()))-d)/86400000); }
-function skXp(){
-  const t=totals(); const logged=S.txns.length+S.paychecks.length;
-  const debts=debtList().filter(d=>(d.bal||0)>0.005); const zeroDebt=S.accounts.length>0&&debts.length===0&&!t.unknownDebt;
-  const budgetSet=S.budget.lines.some(l=>(num(l.amt)||0)>0);
-  const plan=debts.length>0&&(num(S.debt.extra)||0)>0; const bk=skDaysSince(S.settings.lastBackup);
-  const steps=[
-    {id:'acct',done:S.accounts.length>0,pts:150,earned:S.accounts.length>0?150:0,todo:'Add your first account',act:'tab',tab:'accounts'},
-    {id:'log',done:logged>=20,pts:500,earned:Math.min(logged*25,500),todo:logged?`Log ${20-logged} more transaction${20-logged===1?'':'s'} or paychecks`:'Log your first transaction',act:'expense'},
-    {id:'budget',done:budgetSet,pts:200,earned:budgetSet?200:0,todo:'Set amounts in your budget',act:'tab',tab:'budget'},
-    {id:'debt',done:plan||zeroDebt,pts:250,earned:(plan||zeroDebt)?250:0,todo:debts.length?'Add an extra debt payment to your plan':'Add your accounts to show you’re debt-free',act:'tab',tab:debts.length?'debt':'accounts'},
-    {id:'backup',done:bk!=null&&bk<=30,pts:200,earned:(bk!=null&&bk<=30)?200:0,todo:bk==null?'Back up your data':'Back up again (last one was '+bk+' days ago)',act:'backup'}
-  ];
-  const xp=steps.reduce((s,x)=>s+x.earned,0);
-  let r=0; SK_RANKS.forEach((k,i)=>{ if(xp>=k[1]) r=i; });
-  const next=SK_RANKS[r+1]||null; const todo=steps.filter(s=>!s.done);
-  /* the one step that gets you to the next rank soonest: the biggest one left, unless a smaller one is enough on its own */
-  let step=null; if(next){ const need=next[1]-xp; const left=todo.map(s=>({...s,gain:s.pts-s.earned})).sort((a,b)=>b.gain-a.gain); step=left.filter(s=>s.gain>=need).sort((a,b)=>a.gain-b.gain)[0]||left[0]||null; }
-  const lo=SK_RANKS[r][1], hi=next?next[1]:Math.max(xp,SK_RANKS[r][1]);
-  return {xp,rank:SK_RANKS[r][0],rankN:r+1,next,step,pct:next?Math.max(0,Math.min(100,(xp-lo)/(hi-lo)*100)):100,max:steps.reduce((s,x)=>s+x.pts,0)};
-}
-/* check-in streak: one tick per day the app is opened; stored in S.ui.streak, which older versions simply carry along */
-function skStreak(){
-  if(!S.ui.streak||typeof S.ui.streak!=='object') S.ui.streak={count:0,lastDate:null,graceUsed:null};
-  const k=S.ui.streak; const today=iso(new Date());
-  if(k.lastDate===today) return k;
-  const gap=skDaysSince(k.lastDate);
-  if(gap===1) k.count=(k.count||0)+1;
-  else { if(gap===2&&(k.count||0)>0){ k.broken=k.count; k.brokenOn=today; } else { k.broken=null; k.brokenOn=null; } k.count=1; }
-  k.lastDate=today; save(); return k;
-}
-function skGrace(){ const k=S.ui.streak||{}; const g=skDaysSince(k.graceUsed); const ready=g==null||g>=14; const can=!!(k.broken&&k.brokenOn===iso(new Date())); return {can,ready,wait:ready?0:14-g}; }
-function skTip(){
-  const bk=skDaysSince(S.settings.lastBackup);
-  if(hasData()&&(bk==null||bk>30)) return {ic:'💾',t:bk==null?'You haven’t backed up yet':'Last backup was '+bk+' days ago',s:'A backup file keeps your numbers safe if this phone is lost or reset.',b:['Back up','backup']};
-  if((num(S.income.perCheck)||0)>0){ const today=iso(new Date()); const y=new Date().getFullYear(); const nx=paydaysIn(y).concat(paydaysIn(y+1)).find(d=>d>=today);
-    if(nx){ const n=skDaysSince(today)-skDaysSince(nx); return {ic:'💵',t:n===0?'Payday is today':`Payday in ${n} day${n===1?'':'s'}`,s:`${fmtDate(nx)} · about ${fmt0(num(S.income.perCheck))} coming in.`}; } }
-  const bt=budgetTotals(); if(bt.plan.monthly>0){ if(bt.left>1) return {ic:'🧭',t:`${fmt0(bt.left)} a month isn’t assigned`,s:'Give every dollar a job in your budget, even if it’s savings.',b:['Open budget','tab:budget']}; if(bt.left<-1) return {ic:'⚠️',t:`Budget is ${fmt0(-bt.left)} over your income`,s:'Trim a line or two so the plan fits your paychecks.',b:['Open budget','tab:budget']}; }
-  return {ic:'📷',t:'Snap a receipt',s:'Take a photo and Clean Slate reads the amount and the store for you.',b:['Snap','snap']};
-}
-function skCards(){
-  const X=skXp(), k=S.ui.streak||{count:0}, G=skGrace(), tip=skTip();
-  const today=pd(iso(new Date())); const days=[]; for(let i=6;i>=0;i--){ const d=addDays(today,-i); days.push({l:'SMTWTFS'[d.getDay()],on:i<(k.lastDate===iso(today)?k.count:0)}); }
-  return `<div class="sk-banner"><span class="sk-bi" aria-hidden="true">${tip.ic}</span><div><b>${esc(tip.t)}</b><p>${esc(tip.s)}</p>${tip.b?`<button class="sk-link" type="button" data-sk="${tip.b[1]}">${esc(tip.b[0])} ›</button>`:''}</div></div>
-  <p class="sk-sec-lbl">Milestones</p>
-  <div class="sk-card sk-ms"><div class="sk-row"><div><b class="sk-rank">${esc(X.rank)}</b><small>Rank ${X.rankN} of ${SK_RANKS.length}</small></div><span class="sk-pts">${X.xp.toLocaleString()} XP</span></div>
-    <div class="sk-bar" role="progressbar" aria-label="Progress to ${X.next?esc(X.next[0]):'the top rank'}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(X.pct)}"><i style="width:${X.pct.toFixed(1)}%"></i></div>
-    ${X.next?`<p class="sk-next">${X.next[1]-X.xp} XP to <b>${esc(X.next[0])}</b>${X.step?` · Next: <button class="sk-link" type="button" data-sk="${X.step.act==='tab'?'tab:'+X.step.tab:X.step.act}">${esc(X.step.todo)} (+${X.step.pts-X.step.earned})</button>`:''}</p>`:'<p class="sk-next">You’ve reached the top rank. Keep logging and backing up to stay there.</p>'}</div>
-  <p class="sk-sec-lbl">Money check-in streak</p>
-  <div class="sk-card sk-st"><div class="sk-row"><div><b class="sk-big">🔥 ${k.count||0}</b><small>day${k.count===1?'':'s'} in a row</small></div><div class="sk-days" aria-label="Last 7 days">${days.map(d=>`<span class="${d.on?'on':''}">${d.l}</span>`).join('')}</div></div>
-    ${G.can?(G.ready?`<button class="sk-restore" type="button" data-sk="restore">Restore missed day</button><small class="sk-fine">You missed yesterday. Bring back your ${k.broken}-day streak (free once every 14 days).</small>`:`<small class="sk-fine">You missed yesterday. Your next free restore is in ${G.wait} day${G.wait===1?'':'s'}.</small>`):`<small class="sk-fine">Open Clean Slate each day to keep it going.</small>`}</div>`;
-}
-function skHtml(){
-  const X=skXp(); const logo=($('#logo')&&$('#logo').src)||'';
-  return `<div class="sk-head"><div class="sk-brand">${logo?`<img src="${logo}" alt="" class="sk-logo">`:'<span class="sk-xp-dot">$</span>'}<span class="sk-xp" title="Earned from your real progress"><span class="sk-xp-dot">★</span>${X.xp.toLocaleString()} Blueprint XP</span></div>
-    <div class="sk-hbtns"><button class="sk-ib" type="button" data-sk="settings" aria-label="Settings">${SK_IC.gear}</button><button class="sk-ib" type="button" data-sk="close" aria-label="Close quick panel">✕</button></div></div>
-  <div class="sk-actions">${[['snap','Snap',SK_IC.snap],['expense','+ Expense',SK_IC.exp],['ask','Ask',SK_IC.ask],['backup','Back up',SK_IC.bk]].map(a=>`<button class="sk-act" type="button" data-sk="${a[0]}"><span class="sk-aic">${a[2]}</span>${a[1]}</button>`).join('')}</div>
-  <div id="skBody">${!SK.shown&&!skReduce()?'<div class="sk-skel"></div><div class="sk-skel short"></div><div class="sk-skel"></div><div class="sk-skel"></div>':skCards()}</div>`;
-}
-function skFill(){ const p=$('#csSidekick'); if(p) p.innerHTML=skHtml(); }
-function skOpen(){
-  if(SK.open||!skOn()||$('#intro')) return; skStreak();
-  if(!$('#modal').hidden) closeModal();
-  const p=$('#csSidekick'),sc=$('#csSideScrim'); skFill();
-  SK.open=true; p.classList.add('open'); sc.classList.add('open'); p.setAttribute('aria-hidden','false'); sc.hidden=false; skSync();
-  if(!SK.shown){ SK.shown=true; if(!skReduce()){ clearTimeout(SK.skelT); SK.skelT=setTimeout(()=>{ const b=$('#skBody'); if(b) b.innerHTML=skCards(); },220); } }
-  setTimeout(()=>{ const c=p.querySelector('[data-sk="close"]'); if(c&&SK.open) c.focus({preventScroll:true}); },60);
-}
-function skClose(back){
-  if(!SK.open) return; const p=$('#csSidekick'),sc=$('#csSideScrim');
-  SK.open=false; p.classList.remove('open'); sc.classList.remove('open'); p.setAttribute('aria-hidden','true'); skSync();
-  setTimeout(()=>{ if(!SK.open) sc.hidden=true; },260);
-  if(back!==false){ const t=$('#csSideTab'); if(t&&!t.hidden) t.focus({preventScroll:true}); }
-}
-function skSync(){
-  const t=$('#csSideTab'); if(!t) return;
-  const y=Math.max(12,Math.min(88,num(S.ui.sideTabY)==null?46:num(S.ui.sideTabY)));
-  const side=S.ui.sideTabSide==='left'?'left':'right';
-  if(!SK.drag){ t.style.top=y+'%'; t.style.left=''; } t.classList.toggle('left',side==='left'); const pn=$('#csSidekick'); if(pn) pn.classList.toggle('left',side==='left');
-  t.hidden=!skOn()||SK.open||!!$('#intro'); t.setAttribute('aria-expanded',SK.open?'true':'false');
-  if(!skOn()&&SK.open) skClose(false);
-}
-function skDo(a){
-  const go=fn=>{ skClose(false); setTimeout(fn,10); };
-  if(a==='close') return skClose();
-  if(a==='settings') return go(openSettings);
-  if(a==='snap') return go(openImport);
-  if(a==='expense') return go(()=>editTxn(null));
-  if(a==='ask') return go(openAsk);
-  if(a==='backup') return go(openBackup);
-  if(a&&a.indexOf('tab:')===0) return go(()=>{ S.ui.tab=a.slice(4); save(); render(); window.scrollTo(0,0); });
-  if(a==='restore'){ const k=S.ui.streak, G=skGrace(); if(!G.can||!G.ready) return; k.count=(k.broken||0)+2; k.graceUsed=iso(new Date()); k.broken=null; k.brokenOn=null; save(); sfx('coin'); toast('Streak restored: '+k.count+' days'); const b=$('#skBody'); if(b) b.innerHTML=skCards(); }
-}
-function skInit(){
-  if($('#csSideTab')) return;
-  document.body.insertAdjacentHTML('beforeend',`<button id="csSideTab" class="sk-tab" type="button" aria-label="Open the Sidekick quick panel" aria-controls="csSidekick" aria-expanded="false"></button><div id="csSideScrim" class="sk-scrim" hidden></div><aside id="csSidekick" class="sk-panel" role="dialog" aria-modal="true" aria-label="Sidekick quick panel" aria-hidden="true"></aside>`);
-  const t=$('#csSideTab'),p=$('#csSidekick'),sc=$('#csSideScrim');
-  /* drag the tab anywhere: it follows your finger and docks to the nearer edge (left or right) at that height;
-     a tap, or a quick flick toward the middle of the screen, opens the panel */
-  t.addEventListener('pointerdown',e=>{ if(e.button>0) return; SK.drag={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId,moved:false}; try{ t.setPointerCapture(e.pointerId); }catch(_){} });
-  t.addEventListener('pointermove',e=>{ const d=SK.drag; if(!d||d.id!==e.pointerId) return; const dx=e.clientX-d.x,dy=e.clientY-d.y;
-    if(!d.moved&&Math.hypot(dx,dy)>8) d.moved=true;
-    if(d.moved){ const w=window.innerWidth; t.classList.add('dragging'); t.style.top=Math.max(8,Math.min(92,e.clientY/window.innerHeight*100))+'%'; t.style.left=Math.max(0,Math.min(w-t.offsetWidth,e.clientX-t.offsetWidth/2))+'px'; } });
-  const end=e=>{ const d=SK.drag; if(!d||d.id!==e.pointerId) return; SK.drag=null; t.classList.remove('dragging'); try{ t.releasePointerCapture(e.pointerId); }catch(_){}
-    if(e.type!=='pointerup'){ skSync(); return; }
-    SK.ignoreClick=true; if(!d.moved){ skOpen(); return; }
-    const cur=S.ui.sideTabSide==='left'?'left':'right', w=window.innerWidth, dx=e.clientX-d.x, dy=e.clientY-d.y, side=e.clientX<w/2?'left':'right';
-    const inward=cur==='right'?dx<-18:dx>18;
-    if(side===cur&&inward&&Date.now()-d.t<350&&Math.abs(dx)>Math.abs(dy)*1.2){ t.style.left=''; skSync(); skOpen(); return; }
-    S.ui.sideTabY=Math.round(Math.max(12,Math.min(88,e.clientY/window.innerHeight*100))*10)/10; S.ui.sideTabSide=side; save(); t.style.left=''; skSync();
-    if(side!==cur) toast('Sidekick moved to the '+side+' edge'); };
-  t.addEventListener('keydown',e=>{ if(e.key==='ArrowUp'||e.key==='ArrowDown'){ e.preventDefault(); const y=num(S.ui.sideTabY)==null?46:num(S.ui.sideTabY); S.ui.sideTabY=Math.max(12,Math.min(88,y+(e.key==='ArrowUp'?-4:4))); save(); skSync(); }
-    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ e.preventDefault(); S.ui.sideTabSide=e.key==='ArrowLeft'?'left':'right'; save(); skSync(); t.focus(); } });
-  t.addEventListener('pointerup',end); t.addEventListener('pointercancel',end);
-  t.addEventListener('click',e=>{ if(SK.ignoreClick){ SK.ignoreClick=false; return; } skOpen(); });
-  sc.addEventListener('click',()=>skClose());
-  p.addEventListener('click',e=>{ const b=e.target.closest('[data-sk]'); if(b) skDo(b.dataset.sk); });
-  /* swipe right on the panel to close it */
-  let sw=null;
-  p.addEventListener('pointerdown',e=>{ if(e.target.closest('input,textarea,select')) return; sw={x:e.clientX,y:e.clientY,id:e.pointerId}; });
-  p.addEventListener('pointermove',e=>{ if(!sw||sw.id!==e.pointerId) return; const dir=p.classList.contains('left')?-1:1, dx=(e.clientX-sw.x)*dir,dy=Math.abs(e.clientY-sw.y); if(dx>0&&dx>dy){ p.style.transition='none'; p.style.transform=`translateX(${dx*dir}px)`; } });
-  const swEnd=e=>{ if(!sw||sw.id!==e.pointerId) return; const dx=(e.clientX-sw.x)*(p.classList.contains('left')?-1:1),dy=Math.abs(e.clientY-sw.y); sw=null; p.style.transition=''; p.style.transform=''; if(dx>70&&dx>dy) skClose(); };
-  p.addEventListener('pointerup',swEnd); p.addEventListener('pointercancel',swEnd);
-  /* the tab shows once the welcome animation has gone */
-  if($('#intro')&&window.MutationObserver){ const mo=new MutationObserver(()=>{ if(!$('#intro')){ mo.disconnect(); skSync(); } }); mo.observe(document.body,{childList:true,subtree:true}); }
-  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ skStreak(); if(SK.open) skFill(); } });
-  skStreak(); skSync();
-}
-
 /* ---------- render ---------- */
-function renderTabs(){ $('#tabs').innerHTML=TABS.map(t=>`<button class="tab ${S.ui.tab===t[0]?'on':''}" data-act="tab" data-tab="${t[0]}">${t[1]}</button>`).join(''); }
-function render(){ destroyAll(); renderTabs(); try{ (VIEWS[S.ui.tab]||VIEWS.dash)(); }catch(err){ console.error(err); $('#view').innerHTML=`<section class="card"><h3>Something went wrong on this page</h3><p class="muted small">${esc(err&&err.message)}</p><button class="btn" data-act="tab" data-tab="dash">Back to dashboard</button></section>`; } countUp(); animateBars(); if(SK.open) skFill(); }
+/* rail order, short labels and line icons (same sections as TABS) */
+const NAV=[['dash','Home','home'],['accounts','Accounts','bank'],['txns','Activity','receipt'],['budget','Budget','pie'],['pay','Paycheck','cash'],['calendar','Calendar','cal'],['debt','Debt','target'],['project','Project','trend'],['goals','Goals','star'],['tax','Taxes','calc'],['merchants','Merchants','store'],['contacts','Accountant','person'],['help','Help','help']];
+const NAV_IC={home:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
+  bank:'<path d="M3 10h18L12 4z"/><path d="M5.5 10v7.5M10 10v7.5M14 10v7.5M18.5 10v7.5M3 20.5h18"/>',
+  receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+  pie:'<path d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5v10z"/><path d="M14 3.2a8.5 8.5 0 0 1 6.8 6.8H14z"/>',
+  cash:'<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/>',
+  cal:'<rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.2"/>',
+  trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  star:'<path d="M12 3.2l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.2l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  calc:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 6.5h8v3.5H8z"/><path d="M8.5 14h.01M12 14h.01M15.5 14h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01"/>',
+  store:'<path d="M3.5 9l2-5h13l2 5"/><path d="M3.5 9h17"/><path d="M5 9v11.5h14V9"/><path d="M9.5 20.5v-6h5v6"/>',
+  person:'<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+  help:'<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.5"/><path d="M12 17h.01"/>'};
+function navIcon(k){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(NAV_IC[k]||NAV_IC.home)+'</svg>'; }
+function renderTabs(){ const nav=$('#tabs'); if(!nav) return; const known=new Set(NAV.map(n=>n[0]));
+  const items=NAV.filter(n=>TABS.some(t=>t[0]===n[0])).concat(TABS.filter(t=>!known.has(t[0])).map(t=>[t[0],t[1].replace(/^\S+\s/,''),'home']));
+  nav.innerHTML=items.map(([id,label,ic])=>{ const full=(TABS.find(t=>t[0]===id)||[0,label])[1].replace(/^\S+\s/,''); const on=S.ui.tab===id;
+    return `<button class="tab ${on?'on':''}" data-act="tab" data-tab="${id}" title="${esc(full)}"${on?' aria-current="page"':''}><span class="ri">${navIcon(ic)}</span><span class="rl">${esc(label)}</span></button>`; }).join('');
+  const on=nav.querySelector('.tab.on'); if(on&&(on.offsetTop<nav.scrollTop||on.offsetTop+on.offsetHeight>nav.scrollTop+nav.clientHeight)) nav.scrollTop=Math.max(0,on.offsetTop-nav.clientHeight/2+on.offsetHeight/2); }
+/* the rail starts right under the header, whose height changes with screen width and text size */
+function syncTopH(){ const t=document.querySelector('.top'); if(t) document.documentElement.style.setProperty('--top-h',Math.round(t.getBoundingClientRect().height)+'px'); }
+
+function render(){ destroyAll(); renderTabs(); skSyncTab(); try{ (VIEWS[S.ui.tab]||VIEWS.dash)(); }catch(err){ console.error(err); $('#view').innerHTML=`<section class="card"><h3>Something went wrong on this page</h3><p class="muted small">${esc(err&&err.message)}</p><button class="btn" data-act="tab" data-tab="dash">Back to dashboard</button></section>`; } countUp(); animateBars(); }
 function loadChartJs(){ return new Promise(res=>{ const urls=['https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js','https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js']; let i=0; const next=()=>{ if(window.Chart){ res(true); return; } if(i>=urls.length){ res(false); return; } const s=document.createElement('script'); s.src=urls[i++]; s.onload=()=>{ if(window.Chart) res(true); else next(); }; s.onerror=next; document.head.appendChild(s); }; next(); }); }
 function startIntro(){ const el=$('#intro'),v=$('#introV'); if(!el||!v) return; el.style.animation='none';
   const first=!S.settings.introSeen&&!hasData();
   if(!first&&!S.settings.introSeen){ S.settings.introSeen=true; save(); }
   if(!first&&S.settings.introAnim===false){ el.remove(); return; }
   let closed=false,shown=false,fail=null;
-  const done=then=>{ if(closed) return; closed=true; clearTimeout(fail); el.classList.add('out'); try{ v.pause(); }catch(e){} setTimeout(()=>el.remove(),500); if(!S.settings.introSeen){ S.settings.introSeen=true; save(); } applySettings(); if(then) then(); };
+  const done=then=>{ if(closed) return; closed=true; clearTimeout(fail); el.classList.add('out'); try{ v.pause(); }catch(e){} setTimeout(()=>{ el.remove(); skSyncTab(); },500); if(!S.settings.introSeen){ S.settings.introSeen=true; save(); } applySettings(); if(then) then(); };
   const showEnd=()=>{ if(shown||closed) return; shown=true; if(first){ $('#introAct').classList.add('show'); $('#introSkip').hidden=true; } else done(); };
   fail=setTimeout(()=>{ if(v.readyState<2) done(); },4000);   /* video missing or too slow: go straight into the app */
   if(window.CSNative&&window.CSNative.theme) window.CSNative.theme(false);  /* dark status-bar icons on the light welcome screen */
@@ -1385,7 +1522,9 @@ function startIntro(){ const el=$('#intro'),v=$('#introV'); if(!el||!v) return; 
   $('#introGo').onclick=()=>done();
   $('#introRestore').onclick=()=>done(()=>openRestore());
   if(!first) el.addEventListener('click',e=>{ if(!e.target.closest('button')) done(); }); }
-applySettings(); render(); try{ startIntro(); }catch(e){ const el=document.getElementById('intro'); if(el) el.remove(); } try{ skInit(); }catch(e){ console.error(e); } recoverNative();
+skStreakTouch(); applySettings(); render(); syncTopH(); try{ new ResizeObserver(syncTopH).observe(document.querySelector('.top')); }catch(e){ window.addEventListener('resize',syncTopH); } try{ startIntro(); }catch(e){ const el=document.getElementById('intro'); if(el) el.remove(); } try{ skInit(); }catch(e){} recoverNative(); shSchedule();
+if(window.CSPendingOpen){ const d=window.CSPendingOpen; setTimeout(()=>shOpenFrom(d),0); }
+{ let day=iso(new Date()); document.addEventListener('visibilitychange',()=>{ if(document.hidden) return; const k=iso(new Date()); if(k!==day){ day=k; if($('#modal').hidden) render(); } shSchedule(); }); }
 try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(e){}
 if(!window.Chart) loadChartJs().then(ok=>{ if(ok){ window.Chart.defaults.font.family=cssv('--font'); window.Chart.defaults.color=cssv('--muted'); render(); } else document.body.classList.add('nocharts'); });
 if(window.matchMedia){ const mq=window.matchMedia('(prefers-color-scheme: dark)'); const fn=()=>{ if(S.settings.theme==='auto') render(); }; if(mq.addEventListener) mq.addEventListener('change',fn); }

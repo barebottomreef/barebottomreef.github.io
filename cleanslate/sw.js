@@ -1,7 +1,7 @@
 /* Clean Slate service worker (scope: /cleanslate/). Keeps the app opening offline.
    Change VERSION whenever you upload a new index.html so browsers pick up the update. */
-const VERSION = 'clean-slate-1.4.1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './privacy.html'];
+const VERSION = 'clean-slate-1.6.0';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './privacy.html', './support.html'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
