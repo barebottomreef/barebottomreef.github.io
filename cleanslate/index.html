@@ -168,6 +168,58 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
 .intro-actions .btn{width:min(100%,340px);padding:14px;font-size:1rem;border-radius:14px}
 .intro-actions .go{background:#151a2d;color:#fff}
 .intro-actions .ghost{background:rgba(255,255,255,.75);color:#151a2d;border-color:rgba(21,26,45,.15)}
+
+/* ---------- Sidekick right-edge pull-tab and drawer ---------- */
+.sk-tab{position:fixed;right:0;top:46%;transform:translateY(-50%);z-index:39;width:14px;height:68px;padding:0;border:1px solid rgba(13,186,134,.55);border-right:0;border-radius:12px 0 0 12px;background:linear-gradient(180deg,#1b2138 0%,#121526 100%);box-shadow:-3px 4px 16px rgba(10,12,24,.32),0 0 10px rgba(13,186,134,.22);cursor:pointer;touch-action:none;display:flex;align-items:center;justify-content:center;transition:width .16s ease,opacity .2s ease;-webkit-tap-highlight-color:transparent}
+.sk-tab[hidden]{display:none}
+.sk-tab::before{content:"";position:absolute;top:-8px;bottom:-8px;right:0;width:32px}
+.sk-tab::after{content:"";width:3px;height:24px;border-radius:99px;background:#0dba86;opacity:.9}
+.sk-tab:hover,.sk-tab:active,.sk-tab.dragging{width:18px}
+.sk-tab:focus-visible{outline:2px solid #0dba86;outline-offset:2px}
+.sk-scrim{position:fixed;inset:0;z-index:47;background:rgba(8,10,20,.52);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .24s ease}
+.sk-scrim.open{opacity:1;pointer-events:auto}
+.sk-scrim[hidden]{display:none}
+.sk-panel{position:fixed;top:0;right:0;bottom:0;z-index:48;width:min(86vw,350px);background:#121526;color:#eef0fb;border-left:1px solid #262f4f;border-radius:22px 0 0 22px;box-shadow:-16px 0 44px rgba(0,0,0,.55);padding:calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) 16px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;transform:translateX(104%);transition:transform .26s cubic-bezier(.22,1,.36,1);pointer-events:none;visibility:hidden}
+.sk-panel.open{transform:translateX(0);pointer-events:auto;visibility:visible}
+.sk-panel:not(.open){transition:transform .26s cubic-bezier(.22,1,.36,1),visibility 0s linear .26s}
+.sk-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sk-brand{display:flex;align-items:center;gap:8px;min-width:0}
+.sk-logo{width:30px;height:30px;object-fit:contain;border-radius:8px;background:#1e243d;padding:3px}
+.sk-xp{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 7px;border-radius:999px;background:#1e243d;border:1px solid #2f3961;font-weight:800;font-size:.84rem;color:#36d688;white-space:nowrap}
+.sk-xp-dot{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#08805a,#0dba86);color:#fff;display:grid;place-items:center;font-size:.75rem;font-weight:900;flex:none}
+.sk-hbtns{display:flex;gap:6px;flex:none}
+.sk-ib{width:40px;height:40px;border-radius:12px;border:1px solid #262f4f;background:#1b2036;color:#eef0fb;display:grid;place-items:center;cursor:pointer;font-size:1rem}
+.sk-ib:hover{border-color:#0dba86}
+.sk-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sk-act{border:1px solid #283152;background:#1b2036;color:#eef0fb;border-radius:16px;min-height:68px;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:.72rem;font-weight:700;font-family:inherit}
+.sk-aic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(13,186,134,.14);color:#36d688;border:1px solid rgba(13,186,134,.35)}
+.sk-act:hover,.sk-act:focus-visible{border-color:#0dba86;background:#222946;outline:none}
+.sk-card{background:#1b2036;border:1px solid #283152;border-radius:18px;padding:14px}
+.sk-sec-lbl{font-size:.76rem;font-weight:800;color:#a3acc9;letter-spacing:.03em;margin:2px 2px -6px;text-transform:uppercase}
+.sk-banner{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:linear-gradient(135deg,#0b3b30 0%,#16213d 60%,#1a1a3a 100%);border:1px solid #23405a}
+.sk-bi{font-size:1.5rem;line-height:1}
+.sk-banner b{display:block;font-size:.95rem}
+.sk-banner p{margin:3px 0 0;font-size:.8rem;color:#b9c2e0;line-height:1.35}
+.sk-link{border:0;background:none;color:#36d688;font:inherit;font-weight:800;padding:6px 0 0;cursor:pointer;text-align:left}
+.sk-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sk-row small{display:block;color:#a3acc9;font-size:.76rem}
+.sk-rank{font-size:1.1rem}
+.sk-pts{font-weight:800;color:#36d688}
+.sk-bar{height:10px;border-radius:99px;background:#262f4f;overflow:hidden;margin:12px 0 8px}
+.sk-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent,#08805a),#0dba86);transition:width .6s ease}
+.sk-next{margin:0;font-size:.8rem;color:#b9c2e0;line-height:1.4}
+.sk-next .sk-link{padding:0;font-size:.8rem}
+.sk-big{font-size:1.5rem}
+.sk-days{display:flex;gap:4px}
+.sk-days span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.66rem;font-weight:800;color:#7d87ab;background:#151a2e;border:1px solid #262f4f}
+.sk-days span.on{background:#0dba86;color:#07261d;border-color:#0dba86}
+.sk-restore{margin-top:12px;width:100%;min-height:44px;border-radius:12px;border:1px solid #0dba86;background:rgba(13,186,134,.16);color:#eef0fb;font:inherit;font-weight:800;cursor:pointer}
+.sk-fine{display:block;margin-top:8px;color:#a3acc9;font-size:.76rem;line-height:1.35}
+.sk-skel{height:78px;border-radius:18px;background:linear-gradient(90deg,#1b2036 25%,#252c4a 50%,#1b2036 75%);background-size:200% 100%;animation:skPulse .9s infinite}
+.sk-skel.short{height:24px;width:40%}
+#skBody{display:flex;flex-direction:column;gap:14px}
+@keyframes skPulse{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.sk-panel,.sk-scrim,.sk-tab,.sk-bar i{transition:none}.sk-skel{animation:none}}
 </style>
 </head>
 <body>
@@ -203,7 +255,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
 <script>
 (function(){
 'use strict';
-const APP_VERSION='1.3.0';
+const APP_VERSION='1.4.0';
 const CATS={'Loan payments':'#7c3aed','Pets':'#06b6d4','Gas':'#f59e0b','Tolls':'#b45309','Food & dining':'#f43f5e','Shopping':'#a855f7','Subscriptions':'#6366f1','Insurance':'#0ea5e9','Utilities & phone':'#14b8a6','Fitness & care':'#22c55e','Car care':'#84cc16','Home':'#d946ef','Bank fees':'#64748b','Family & gifts':'#ec4899','Other':'#94a3b8'};
 const INCOME_CATS=['Paycheck','Overtime','Side income','Dividends','Other income'];
 const TYPE_LBL={checking:'Checking',savings:'Savings',credit:'Credit card',loan:'Loan',investment:'Investment'};
@@ -328,8 +380,8 @@ function buildSeed(){
   const mk=(a,kind)=>({id:uid(),date:a[0],desc:a[1],amt:a[2],cat:a[3],acct:a[4],kind:kind,pending:!!a[5]});
   return {
     v:1,
-    settings:{theme:'auto',accent:'green',font:'Inter',fontSize:16,appName:'Clean Slate',includeBiz:true,autoFile:true,widgets:['kpis','ie','cat','budget','recent','upcoming','debt','goals'],hidden:[],lastBackup:null,bkSnooze:null,welcomeDone:false,introAnim:true,introSeen:false,sound:true,volume:70},
-    ui:{tab:'dash',month:null,calM:null,tf:{m:'all',c:'all'},mq:''},
+    settings:{theme:'auto',accent:'green',font:'Inter',fontSize:16,appName:'Clean Slate',includeBiz:true,autoFile:true,widgets:['kpis','ie','cat','budget','recent','upcoming','debt','goals'],hidden:[],lastBackup:null,bkSnooze:null,welcomeDone:false,introAnim:true,introSeen:false,sound:true,volume:70,sidekick:true},
+    ui:{tab:'dash',month:null,calM:null,tf:{m:'all',c:'all'},mq:'',sideTabY:46,streak:{count:0,lastDate:null,graceUsed:null}},
     accounts:ACCOUNTS.map(a=>Object.assign({},a)),
     txns:[],
     history:[],
@@ -480,6 +532,7 @@ function applySettings(){ const r=document.documentElement; const st=S.settings;
   const name=st.appName||'Clean Slate'; $('#appName').textContent=name; document.title=name;
   if(window.Chart){ window.Chart.defaults.font.family=cssv('--font'); window.Chart.defaults.color=cssv('--muted'); }
   if(window.CSNative&&window.CSNative.theme) window.CSNative.theme(st.theme==='auto'?null:st.theme==='dark');
+  skSync();
 }
 
 /* ---------- sound effects (coin and cha-ching), made on the fly so they work offline ---------- */
@@ -836,6 +889,7 @@ function openSettings(){ const st=S.settings;
   <div class="field"><label for="sFs">Text size: <b id="sFsL">${st.fontSize}px</b></label><input type="range" id="sFs" min="13" max="21" step="1" value="${st.fontSize}"></div>
   <div class="field"><label>Sounds</label><label class="row gap small"><input type="checkbox" id="sSnd" ${st.sound!==false?'checked':''}> Play sound effects (coin and cha-ching)</label><label for="sVol" class="small muted" style="margin-top:6px">Volume: <b id="sVolL">${st.volume==null?70:st.volume}%</b></label><input type="range" id="sVol" min="0" max="100" step="5" value="${st.volume==null?70:st.volume}" aria-label="Sound volume"><div class="row gap wrapf" style="margin-top:6px"><button class="btn ghost sm" type="button" id="sTryCoin">🪙 Try coin</button><button class="btn ghost sm" type="button" id="sTryCash">💵 Try cha-ching</button></div></div>
   <div class="field"><label>Welcome animation</label><label class="row gap small"><input type="checkbox" id="sIntro" ${st.introAnim!==false?'checked':''}> Play it when the app opens</label></div>
+  <div class="field"><label>Sidekick</label><label class="row gap small"><input type="checkbox" id="sSide" ${st.sidekick!==false?'checked':''}> Show right-edge Sidekick quick panel</label></div>
   <div class="field"><label>Snap / Import</label><label class="row gap small"><input type="checkbox" id="sAuto" ${st.autoFile?'checked':''}> File uploads automatically when everything is read (you can always undo)</label></div>
   <div class="field"><label>Dashboard</label><div><button class="btn ghost" data-act="customize">Customize dashboard cards</button></div></div>
   <div class="field"><label>Your data</label><p class="small" style="margin:0 0 8px">💾 Last backup: <b>${S.settings.lastBackup?fmtDate(S.settings.lastBackup):'never'}</b></p><div class="row gap wrapf"><button class="btn" id="sExp">💾 Back up now</button><button class="btn ghost" id="sImp">⬆️ Restore</button><button class="btn ghost" id="sCopy">📋 Copy backup text</button></div><div class="row gap wrapf" style="margin-top:8px"><button class="btn ghost" id="sFresh">✨ Start fresh (erase everything)</button></div><p class="muted small">${storageOK?'Changes save automatically on this device.':'⚠️ This device isn’t saving changes. Back up before you close the app.'}</p></div>
@@ -848,6 +902,7 @@ function openSettings(){ const st=S.settings;
     $('#sFs').addEventListener('change',()=>render());
     $('#sAuto').addEventListener('change',e=>{ st.autoFile=e.target.checked; save(); });
     $('#sIntro').addEventListener('change',e=>{ st.introAnim=e.target.checked; save(); });
+    $('#sSide').addEventListener('change',e=>{ st.sidekick=e.target.checked; save(); skSync(); });
     $('#sSnd').addEventListener('change',e=>{ st.sound=e.target.checked; save(); if(st.sound) sfx('coin'); });
     $('#sVol').addEventListener('input',e=>{ st.volume=+e.target.value; $('#sVolL').textContent=st.volume+'%'; save(); });
     $('#sVol').addEventListener('change',()=>sfx('coin'));
@@ -1150,17 +1205,150 @@ document.addEventListener('click',e=>{ const el=e.target.closest('[data-act]'); 
     case 'mv': { const k=el.dataset.kind; const arr=coll(k); if(!arr) return; const i=arr.findIndex(x=>x.id===id); if(i<0) return; const dir=+el.dataset.dir; const g=GKEY[k]; let j=i+dir; while(g&&j>=0&&j<arr.length&&g(arr[j])!==g(arr[i])) j+=dir; if(j<0||j>=arr.length) return; const tmp=arr[i]; arr[i]=arr[j]; arr[j]=tmp; save(); render(); break; }
   }
 });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('#modal').hidden) closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&SK.open){ e.preventDefault(); skClose(); return; } if(e.key==='Escape'&&!$('#modal').hidden) closeModal(); });
 /* Android back button (sent by the app's device.js): close a sheet, then go back to the dashboard, then leave the app */
-window.addEventListener('cs-back',e=>{ if(!$('#modal').hidden){ closeModal(); e.preventDefault(); return; } const r=$('#results'); if(r&&!r.hidden){ hideResults(); e.preventDefault(); return; } if(S.ui.tab!=='dash'){ S.ui.tab='dash'; save(); render(); window.scrollTo(0,0); e.preventDefault(); } });
+window.addEventListener('cs-back',e=>{ if(SK.open){ skClose(); e.preventDefault(); return; } if(!$('#modal').hidden){ closeModal(); e.preventDefault(); return; } const r=$('#results'); if(r&&!r.hidden){ hideResults(); e.preventDefault(); return; } if(S.ui.tab!=='dash'){ S.ui.tab='dash'; save(); render(); window.scrollTo(0,0); e.preventDefault(); } });
 $('#modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeModal(); });
 $('#askBtn').addEventListener('click',openAsk);
 $('#setBtn').addEventListener('click',openSettings);
 $('#fab').addEventListener('click',openImport);
 
+
+/* ---------- Sidekick: right-edge pull-tab and quick panel ---------- */
+const SK={open:false,shown:false,skelT:null,drag:null,ignoreClick:false};
+const SK_RANKS=[['Starter',0],['Planner',250],['Builder',550],['Debt Crusher',850],['Clean Slate Pro',1150]];
+const skOn=()=>S.settings.sidekick!==false;
+const skReduce=()=>!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const SK_IC={
+  snap:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+  exp:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  ask:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
+  bk:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
+};
+/* points come from real progress, so they can't be farmed */
+function skDaysSince(ds){ if(!ds) return null; const d=pd(String(ds).slice(0,10)); if(isNaN(d)) return null; return Math.round((pd(iso(new Date()))-d)/86400000); }
+function skXp(){
+  const t=totals(); const logged=S.txns.length+S.paychecks.length;
+  const debts=debtList().filter(d=>(d.bal||0)>0.005); const zeroDebt=S.accounts.length>0&&debts.length===0&&!t.unknownDebt;
+  const budgetSet=S.budget.lines.some(l=>(num(l.amt)||0)>0);
+  const plan=debts.length>0&&(num(S.debt.extra)||0)>0; const bk=skDaysSince(S.settings.lastBackup);
+  const steps=[
+    {id:'acct',done:S.accounts.length>0,pts:150,earned:S.accounts.length>0?150:0,todo:'Add your first account',act:'tab',tab:'accounts'},
+    {id:'log',done:logged>=20,pts:500,earned:Math.min(logged*25,500),todo:logged?`Log ${20-logged} more transaction${20-logged===1?'':'s'} or paychecks`:'Log your first transaction',act:'expense'},
+    {id:'budget',done:budgetSet,pts:200,earned:budgetSet?200:0,todo:'Set amounts in your budget',act:'tab',tab:'budget'},
+    {id:'debt',done:plan||zeroDebt,pts:250,earned:(plan||zeroDebt)?250:0,todo:debts.length?'Add an extra debt payment to your plan':'Add your accounts to show you’re debt-free',act:'tab',tab:debts.length?'debt':'accounts'},
+    {id:'backup',done:bk!=null&&bk<=30,pts:200,earned:(bk!=null&&bk<=30)?200:0,todo:bk==null?'Back up your data':'Back up again (last one was '+bk+' days ago)',act:'backup'}
+  ];
+  const xp=steps.reduce((s,x)=>s+x.earned,0);
+  let r=0; SK_RANKS.forEach((k,i)=>{ if(xp>=k[1]) r=i; });
+  const next=SK_RANKS[r+1]||null; const todo=steps.filter(s=>!s.done);
+  /* the one step that gets you to the next rank soonest: the biggest one left, unless a smaller one is enough on its own */
+  let step=null; if(next){ const need=next[1]-xp; const left=todo.map(s=>({...s,gain:s.pts-s.earned})).sort((a,b)=>b.gain-a.gain); step=left.filter(s=>s.gain>=need).sort((a,b)=>a.gain-b.gain)[0]||left[0]||null; }
+  const lo=SK_RANKS[r][1], hi=next?next[1]:Math.max(xp,SK_RANKS[r][1]);
+  return {xp,rank:SK_RANKS[r][0],rankN:r+1,next,step,pct:next?Math.max(0,Math.min(100,(xp-lo)/(hi-lo)*100)):100,max:steps.reduce((s,x)=>s+x.pts,0)};
+}
+/* check-in streak: one tick per day the app is opened; stored in S.ui.streak, which older versions simply carry along */
+function skStreak(){
+  if(!S.ui.streak||typeof S.ui.streak!=='object') S.ui.streak={count:0,lastDate:null,graceUsed:null};
+  const k=S.ui.streak; const today=iso(new Date());
+  if(k.lastDate===today) return k;
+  const gap=skDaysSince(k.lastDate);
+  if(gap===1) k.count=(k.count||0)+1;
+  else { if(gap===2&&(k.count||0)>0){ k.broken=k.count; k.brokenOn=today; } else { k.broken=null; k.brokenOn=null; } k.count=1; }
+  k.lastDate=today; save(); return k;
+}
+function skGrace(){ const k=S.ui.streak||{}; const g=skDaysSince(k.graceUsed); const ready=g==null||g>=14; const can=!!(k.broken&&k.brokenOn===iso(new Date())); return {can,ready,wait:ready?0:14-g}; }
+function skTip(){
+  const bk=skDaysSince(S.settings.lastBackup);
+  if(hasData()&&(bk==null||bk>30)) return {ic:'💾',t:bk==null?'You haven’t backed up yet':'Last backup was '+bk+' days ago',s:'A backup file keeps your numbers safe if this phone is lost or reset.',b:['Back up','backup']};
+  if((num(S.income.perCheck)||0)>0){ const today=iso(new Date()); const y=new Date().getFullYear(); const nx=paydaysIn(y).concat(paydaysIn(y+1)).find(d=>d>=today);
+    if(nx){ const n=skDaysSince(today)-skDaysSince(nx); return {ic:'💵',t:n===0?'Payday is today':`Payday in ${n} day${n===1?'':'s'}`,s:`${fmtDate(nx)} · about ${fmt0(num(S.income.perCheck))} coming in.`}; } }
+  const bt=budgetTotals(); if(bt.plan.monthly>0){ if(bt.left>1) return {ic:'🧭',t:`${fmt0(bt.left)} a month isn’t assigned`,s:'Give every dollar a job in your budget, even if it’s savings.',b:['Open budget','tab:budget']}; if(bt.left<-1) return {ic:'⚠️',t:`Budget is ${fmt0(-bt.left)} over your income`,s:'Trim a line or two so the plan fits your paychecks.',b:['Open budget','tab:budget']}; }
+  return {ic:'📷',t:'Snap a receipt',s:'Take a photo and Clean Slate reads the amount and the store for you.',b:['Snap','snap']};
+}
+function skCards(){
+  const X=skXp(), k=S.ui.streak||{count:0}, G=skGrace(), tip=skTip();
+  const today=pd(iso(new Date())); const days=[]; for(let i=6;i>=0;i--){ const d=addDays(today,-i); days.push({l:'SMTWTFS'[d.getDay()],on:i<(k.lastDate===iso(today)?k.count:0)}); }
+  return `<div class="sk-banner"><span class="sk-bi" aria-hidden="true">${tip.ic}</span><div><b>${esc(tip.t)}</b><p>${esc(tip.s)}</p>${tip.b?`<button class="sk-link" type="button" data-sk="${tip.b[1]}">${esc(tip.b[0])} ›</button>`:''}</div></div>
+  <p class="sk-sec-lbl">Milestones</p>
+  <div class="sk-card sk-ms"><div class="sk-row"><div><b class="sk-rank">${esc(X.rank)}</b><small>Rank ${X.rankN} of ${SK_RANKS.length}</small></div><span class="sk-pts">${X.xp.toLocaleString()} XP</span></div>
+    <div class="sk-bar" role="progressbar" aria-label="Progress to ${X.next?esc(X.next[0]):'the top rank'}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(X.pct)}"><i style="width:${X.pct.toFixed(1)}%"></i></div>
+    ${X.next?`<p class="sk-next">${X.next[1]-X.xp} XP to <b>${esc(X.next[0])}</b>${X.step?` · Next: <button class="sk-link" type="button" data-sk="${X.step.act==='tab'?'tab:'+X.step.tab:X.step.act}">${esc(X.step.todo)} (+${X.step.pts-X.step.earned})</button>`:''}</p>`:'<p class="sk-next">You’ve reached the top rank. Keep logging and backing up to stay there.</p>'}</div>
+  <p class="sk-sec-lbl">Money check-in streak</p>
+  <div class="sk-card sk-st"><div class="sk-row"><div><b class="sk-big">🔥 ${k.count||0}</b><small>day${k.count===1?'':'s'} in a row</small></div><div class="sk-days" aria-label="Last 7 days">${days.map(d=>`<span class="${d.on?'on':''}">${d.l}</span>`).join('')}</div></div>
+    ${G.can?(G.ready?`<button class="sk-restore" type="button" data-sk="restore">Restore missed day</button><small class="sk-fine">You missed yesterday. Bring back your ${k.broken}-day streak (free once every 14 days).</small>`:`<small class="sk-fine">You missed yesterday. Your next free restore is in ${G.wait} day${G.wait===1?'':'s'}.</small>`):`<small class="sk-fine">Open Clean Slate each day to keep it going.</small>`}</div>`;
+}
+function skHtml(){
+  const X=skXp(); const logo=($('#logo')&&$('#logo').src)||'';
+  return `<div class="sk-head"><div class="sk-brand">${logo?`<img src="${logo}" alt="" class="sk-logo">`:'<span class="sk-xp-dot">$</span>'}<span class="sk-xp" title="Earned from your real progress"><span class="sk-xp-dot">★</span>${X.xp.toLocaleString()} Blueprint XP</span></div>
+    <div class="sk-hbtns"><button class="sk-ib" type="button" data-sk="settings" aria-label="Settings">${SK_IC.gear}</button><button class="sk-ib" type="button" data-sk="close" aria-label="Close quick panel">✕</button></div></div>
+  <div class="sk-actions">${[['snap','Snap',SK_IC.snap],['expense','+ Expense',SK_IC.exp],['ask','Ask',SK_IC.ask],['backup','Back up',SK_IC.bk]].map(a=>`<button class="sk-act" type="button" data-sk="${a[0]}"><span class="sk-aic">${a[2]}</span>${a[1]}</button>`).join('')}</div>
+  <div id="skBody">${!SK.shown&&!skReduce()?'<div class="sk-skel"></div><div class="sk-skel short"></div><div class="sk-skel"></div><div class="sk-skel"></div>':skCards()}</div>`;
+}
+function skFill(){ const p=$('#csSidekick'); if(p) p.innerHTML=skHtml(); }
+function skOpen(){
+  if(SK.open||!skOn()||$('#intro')) return; skStreak();
+  if(!$('#modal').hidden) closeModal();
+  const p=$('#csSidekick'),sc=$('#csSideScrim'); skFill();
+  SK.open=true; p.classList.add('open'); sc.classList.add('open'); p.setAttribute('aria-hidden','false'); sc.hidden=false; skSync();
+  if(!SK.shown){ SK.shown=true; if(!skReduce()){ clearTimeout(SK.skelT); SK.skelT=setTimeout(()=>{ const b=$('#skBody'); if(b) b.innerHTML=skCards(); },220); } }
+  setTimeout(()=>{ const c=p.querySelector('[data-sk="close"]'); if(c&&SK.open) c.focus({preventScroll:true}); },60);
+}
+function skClose(back){
+  if(!SK.open) return; const p=$('#csSidekick'),sc=$('#csSideScrim');
+  SK.open=false; p.classList.remove('open'); sc.classList.remove('open'); p.setAttribute('aria-hidden','true'); skSync();
+  setTimeout(()=>{ if(!SK.open) sc.hidden=true; },260);
+  if(back!==false){ const t=$('#csSideTab'); if(t&&!t.hidden) t.focus({preventScroll:true}); }
+}
+function skSync(){
+  const t=$('#csSideTab'); if(!t) return;
+  const y=Math.max(12,Math.min(88,num(S.ui.sideTabY)==null?46:num(S.ui.sideTabY)));
+  t.style.top=y+'%'; t.hidden=!skOn()||SK.open||!!$('#intro'); t.setAttribute('aria-expanded',SK.open?'true':'false');
+  if(!skOn()&&SK.open) skClose(false);
+}
+function skDo(a){
+  const go=fn=>{ skClose(false); setTimeout(fn,10); };
+  if(a==='close') return skClose();
+  if(a==='settings') return go(openSettings);
+  if(a==='snap') return go(openImport);
+  if(a==='expense') return go(()=>editTxn(null));
+  if(a==='ask') return go(openAsk);
+  if(a==='backup') return go(openBackup);
+  if(a&&a.indexOf('tab:')===0) return go(()=>{ S.ui.tab=a.slice(4); save(); render(); window.scrollTo(0,0); });
+  if(a==='restore'){ const k=S.ui.streak, G=skGrace(); if(!G.can||!G.ready) return; k.count=(k.broken||0)+2; k.graceUsed=iso(new Date()); k.broken=null; k.brokenOn=null; save(); sfx('coin'); toast('Streak restored: '+k.count+' days'); const b=$('#skBody'); if(b) b.innerHTML=skCards(); }
+}
+function skInit(){
+  if($('#csSideTab')) return;
+  document.body.insertAdjacentHTML('beforeend',`<button id="csSideTab" class="sk-tab" type="button" aria-label="Open the Sidekick quick panel" aria-controls="csSidekick" aria-expanded="false"></button><div id="csSideScrim" class="sk-scrim" hidden></div><aside id="csSidekick" class="sk-panel" role="dialog" aria-modal="true" aria-label="Sidekick quick panel" aria-hidden="true"></aside>`);
+  const t=$('#csSideTab'),p=$('#csSidekick'),sc=$('#csSideScrim');
+  /* drag the tab up or down the edge; a tap or a swipe to the left opens the panel */
+  t.addEventListener('pointerdown',e=>{ if(e.button>0) return; SK.drag={x:e.clientX,y:e.clientY,id:e.pointerId,moved:false,left:false}; try{ t.setPointerCapture(e.pointerId); }catch(_){} });
+  t.addEventListener('pointermove',e=>{ const d=SK.drag; if(!d||d.id!==e.pointerId) return; const dx=e.clientX-d.x,dy=e.clientY-d.y;
+    if(!d.moved&&!d.left){ if(dx<-18&&Math.abs(dx)>Math.abs(dy)){ d.left=true; return; } if(Math.abs(dy)>8&&Math.abs(dy)>=Math.abs(dx)) d.moved=true; }
+    if(d.moved){ const pct=Math.max(12,Math.min(88,e.clientY/window.innerHeight*100)); t.style.top=pct+'%'; t.classList.add('dragging'); } });
+  const end=e=>{ const d=SK.drag; if(!d||d.id!==e.pointerId) return; SK.drag=null; t.classList.remove('dragging'); try{ t.releasePointerCapture(e.pointerId); }catch(_){}
+    if(d.moved){ S.ui.sideTabY=Math.round(parseFloat(t.style.top)*10)/10; save(); SK.ignoreClick=true; return; }
+    if(e.type==='pointerup'){ SK.ignoreClick=true; skOpen(); } };
+  t.addEventListener('pointerup',end); t.addEventListener('pointercancel',end);
+  t.addEventListener('click',e=>{ if(SK.ignoreClick){ SK.ignoreClick=false; return; } skOpen(); });
+  sc.addEventListener('click',()=>skClose());
+  p.addEventListener('click',e=>{ const b=e.target.closest('[data-sk]'); if(b) skDo(b.dataset.sk); });
+  /* swipe right on the panel to close it */
+  let sw=null;
+  p.addEventListener('pointerdown',e=>{ if(e.target.closest('input,textarea,select')) return; sw={x:e.clientX,y:e.clientY,id:e.pointerId}; });
+  p.addEventListener('pointermove',e=>{ if(!sw||sw.id!==e.pointerId) return; const dx=e.clientX-sw.x,dy=Math.abs(e.clientY-sw.y); if(dx>0&&dx>dy){ p.style.transition='none'; p.style.transform=`translateX(${dx}px)`; } });
+  const swEnd=e=>{ if(!sw||sw.id!==e.pointerId) return; const dx=e.clientX-sw.x,dy=Math.abs(e.clientY-sw.y); sw=null; p.style.transition=''; p.style.transform=''; if(dx>70&&dx>dy) skClose(); };
+  p.addEventListener('pointerup',swEnd); p.addEventListener('pointercancel',swEnd);
+  /* the tab shows once the welcome animation has gone */
+  if($('#intro')&&window.MutationObserver){ const mo=new MutationObserver(()=>{ if(!$('#intro')){ mo.disconnect(); skSync(); } }); mo.observe(document.body,{childList:true,subtree:true}); }
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ skStreak(); if(SK.open) skFill(); } });
+  skStreak(); skSync();
+}
+
 /* ---------- render ---------- */
 function renderTabs(){ $('#tabs').innerHTML=TABS.map(t=>`<button class="tab ${S.ui.tab===t[0]?'on':''}" data-act="tab" data-tab="${t[0]}">${t[1]}</button>`).join(''); }
-function render(){ destroyAll(); renderTabs(); try{ (VIEWS[S.ui.tab]||VIEWS.dash)(); }catch(err){ console.error(err); $('#view').innerHTML=`<section class="card"><h3>Something went wrong on this page</h3><p class="muted small">${esc(err&&err.message)}</p><button class="btn" data-act="tab" data-tab="dash">Back to dashboard</button></section>`; } countUp(); animateBars(); }
+function render(){ destroyAll(); renderTabs(); try{ (VIEWS[S.ui.tab]||VIEWS.dash)(); }catch(err){ console.error(err); $('#view').innerHTML=`<section class="card"><h3>Something went wrong on this page</h3><p class="muted small">${esc(err&&err.message)}</p><button class="btn" data-act="tab" data-tab="dash">Back to dashboard</button></section>`; } countUp(); animateBars(); if(SK.open) skFill(); }
 function loadChartJs(){ return new Promise(res=>{ const urls=['https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js','https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js']; let i=0; const next=()=>{ if(window.Chart){ res(true); return; } if(i>=urls.length){ res(false); return; } const s=document.createElement('script'); s.src=urls[i++]; s.onload=()=>{ if(window.Chart) res(true); else next(); }; s.onerror=next; document.head.appendChild(s); }; next(); }); }
 function startIntro(){ const el=$('#intro'),v=$('#introV'); if(!el||!v) return; el.style.animation='none';
   const first=!S.settings.introSeen&&!hasData();
@@ -1181,7 +1369,7 @@ function startIntro(){ const el=$('#intro'),v=$('#introV'); if(!el||!v) return; 
   $('#introGo').onclick=()=>done();
   $('#introRestore').onclick=()=>done(()=>openRestore());
   if(!first) el.addEventListener('click',e=>{ if(!e.target.closest('button')) done(); }); }
-applySettings(); render(); try{ startIntro(); }catch(e){ const el=document.getElementById('intro'); if(el) el.remove(); } recoverNative();
+applySettings(); render(); try{ startIntro(); }catch(e){ const el=document.getElementById('intro'); if(el) el.remove(); } try{ skInit(); }catch(e){ console.error(e); } recoverNative();
 try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(e){}
 if(!window.Chart) loadChartJs().then(ok=>{ if(ok){ window.Chart.defaults.font.family=cssv('--font'); window.Chart.defaults.color=cssv('--muted'); render(); } else document.body.classList.add('nocharts'); });
 if(window.matchMedia){ const mq=window.matchMedia('(prefers-color-scheme: dark)'); const fn=()=>{ if(S.settings.theme==='auto') render(); }; if(mq.addEventListener) mq.addEventListener('change',fn); }
