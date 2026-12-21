@@ -1875,6 +1875,86 @@ html.gl-on .sheet-wrap{z-index:1200}html.gl-on .toast{z-index:1300}html.gl-on bo
 .gl-mv{display:flex;gap:4px;flex:none}
 .gl-opts{display:grid;gap:12px;margin:14px 0}
 @media (prefers-reduced-motion:reduce){.gl-wrap{transition:none}}
+.sk-tab{position:fixed;right:0;top:46%;transform:translateY(-50%);z-index:39;width:14px;height:68px;padding:0;border:1px solid rgba(21,170,191,.6);border-right:0;border-radius:12px 0 0 12px;background:linear-gradient(180deg,#17263f 0%,#0d1729 100%);box-shadow:-3px 4px 16px rgba(4,12,30,.32),0 0 10px rgba(21,170,191,.28);cursor:grab;touch-action:none;display:flex;align-items:center;justify-content:center;transition:width .16s ease,opacity .2s ease,border-radius .16s ease}
+.sk-tab[hidden]{display:none}
+.sk-tab::before{content:"";position:absolute;top:-10px;bottom:-10px;right:0;width:34px}
+.sk-tab::after{content:"";width:3px;height:24px;border-radius:99px;background:#3bc9db;opacity:.95}
+.sk-tab:hover,.sk-tab:active,.sk-tab.dragging{width:18px}
+.sk-tab:focus-visible{outline:2px solid #3bc9db;outline-offset:2px}
+.sk-tab.left{right:auto;left:0;border-right:1px solid rgba(21,170,191,.6);border-left:0;border-radius:0 12px 12px 0;box-shadow:3px 4px 16px rgba(4,12,30,.32),0 0 10px rgba(21,170,191,.28)}
+.sk-tab.left::before{right:auto;left:0}
+.sk-tab.dragging{right:auto;cursor:grabbing;width:22px;border:1px solid rgba(59,201,219,.9);border-radius:12px;transition:none;box-shadow:0 8px 24px rgba(4,12,30,.45),0 0 16px rgba(59,201,219,.5)}
+.sk-scrim{position:fixed;inset:0;z-index:47;background:rgba(3,10,24,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .24s ease}
+.sk-scrim.open{opacity:1}
+.sk-scrim[hidden]{display:none}
+.sk-panel{position:fixed;top:0;right:0;bottom:0;z-index:48;width:min(86vw,350px);background:#0e1628;color:#eaf3ff;border-left:1px solid #22345a;border-radius:22px 0 0 22px;box-shadow:-16px 0 44px rgba(0,0,0,.55);padding:calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) 16px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;overscroll-behavior:contain;transform:translateX(104%);visibility:hidden;transition:transform .26s cubic-bezier(.22,1,.36,1),visibility 0s linear .26s;font-family:var(--body);--line:#22345a;--ink:#eaf3ff;--muted:#9fb3d1;--ok:#63e6be;--warn:#ffd43b;--bad:#ff8787;--bg:#0e1628;--surface-2:#16223a}
+.sk-panel.open{transform:translateX(0);visibility:visible;transition:transform .26s cubic-bezier(.22,1,.36,1),visibility 0s}
+.sk-panel.left{right:auto;left:0;border-left:0;border-right:1px solid #22345a;border-radius:0 22px 22px 0;box-shadow:16px 0 44px rgba(0,0,0,.55);transform:translateX(-104%);padding:calc(14px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+.sk-panel.left.open{transform:translateX(0)}
+.sk-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sk-brand{display:flex;align-items:center;gap:8px;min-width:0}
+.sk-brand>svg{width:32px;height:32px;flex:none}
+.sk-xp{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 7px;border-radius:999px;background:#16223a;border:1px solid #2a3f68;font-weight:800;font-size:.84rem;color:#66d9e8;white-space:nowrap}
+.sk-xp-dot{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#0b7285,#3bc9db);color:#fff;display:grid;place-items:center;font-size:.75rem;font-weight:900;flex:none}
+.sk-hbtns{display:flex;gap:6px;flex:none}
+.sk-ib{width:40px;height:40px;border-radius:12px;border:1px solid #22345a;background:#16223a;color:#eaf3ff;display:grid;place-items:center;cursor:pointer;font-size:1rem}
+.sk-ib svg{width:20px;height:20px}
+.sk-ib:hover,.sk-ib:focus-visible{border-color:#3bc9db;outline:none}
+.sk-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sk-act{border:1px solid #22345a;background:#16223a;color:#eaf3ff;border-radius:16px;min-height:72px;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:700 .74rem/1.1 var(--body)}
+.sk-aic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(59,201,219,.14);color:#66d9e8;border:1px solid rgba(59,201,219,.38)}
+.sk-aic svg{width:20px;height:20px}
+.sk-act:hover,.sk-act:focus-visible{border-color:#3bc9db;background:#1c2b48;outline:none}
+.sk-card{display:block;width:100%;text-align:left;color:inherit;font:inherit;text-decoration:none;background:#16223a;border:1px solid #22345a;border-radius:18px;padding:14px}
+button.sk-card,a.sk-card{cursor:pointer}
+.sk-sec-lbl{font-size:.74rem;font-weight:800;color:#9fb3d1;letter-spacing:.06em;margin:2px 2px -6px;text-transform:uppercase}
+.sk-banner{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:linear-gradient(135deg,#0b3a4a 0%,#13284a 60%,#1a1f45 100%);border:1px solid #23465e}
+.sk-bi{font-size:1.5rem;line-height:1}
+.sk-banner b{display:block;font-size:.95rem}
+.sk-banner p{margin:3px 0 0;font-size:.82rem;color:#b9c9e3;line-height:1.35}
+.sk-link{border:0;background:none;color:#66d9e8;font:inherit;font-weight:800;padding:6px 0 0;cursor:pointer;text-align:left}
+.sk-health{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
+.sk-r{display:grid;justify-items:center;gap:3px}
+.sk-r .ring{width:56px;height:56px}
+.sk-r small{color:#9fb3d1;font-size:.74rem;font-weight:700}
+.sk-panel .ring text{fill:#eaf3ff}
+.sk-tasks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sk-tasks li{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sk-tasks li span{display:grid;min-width:0}
+.sk-tasks b{font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk-tasks small{color:#9fb3d1;font-size:.76rem}
+.sk-tasks small.bad{color:#ff8787}
+.sk-done{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #3bc9db;background:rgba(59,201,219,.14);color:#eaf3ff;font:800 .8rem/1 var(--body);cursor:pointer}
+.sk-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sk-row small{display:block;color:#9fb3d1;font-size:.76rem}
+.sk-mut{color:#9fb3d1;font-size:.8rem}
+.sk-rank{font-size:1.1rem}
+.sk-pts{font-weight:800;color:#66d9e8;white-space:nowrap}
+.sk-big{font-size:1.5rem;font-weight:800}
+.sk-bar{height:10px;border-radius:99px;background:#22345a;overflow:hidden;margin:12px 0 8px}
+.sk-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#1c7ed6,#3bc9db);transition:width .6s ease}
+.sk-next{margin:0;font-size:.82rem;color:#b9c9e3;line-height:1.4}
+.sk-next .sk-link{padding:0;font-size:.82rem}
+.sk-days{display:flex;gap:3px}
+.sk-days span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.62rem;font-weight:800;color:#7f93b5;background:#101a2e;border:1px solid #22345a}
+.sk-days span.on{background:#3bc9db;color:#052430;border-color:#3bc9db}
+.sk-days span.today{box-shadow:0 0 0 2px rgba(59,201,219,.45)}
+.sk-chk{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.sk-chk button{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid #2a3f68;background:#101a2e;color:#d6e4f7;font:700 .76rem/1 var(--body);cursor:pointer}
+.sk-chk button.on{background:rgba(99,230,190,.16);border-color:#63e6be;color:#eaf3ff}
+.sk-chk button.on::before{content:"✓ ";color:#63e6be}
+.sk-restore{margin-top:12px;width:100%;min-height:44px;border-radius:12px;border:1px solid #3bc9db;background:rgba(59,201,219,.16);color:#eaf3ff;font:800 .9rem/1 var(--body);cursor:pointer}
+.sk-fine{display:block;margin:8px 0 0;color:#9fb3d1;font-size:.76rem;line-height:1.35}
+.sk-ok{color:#63e6be;font-size:.85rem;font-weight:700;margin:0}
+.sk-dcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;text-align:center}
+.sk-dc{display:grid;justify-items:center;gap:3px}
+.sk-dc small{color:#9fb3d1;font-size:.72rem}.sk-dc small.warn{color:#ffd43b}.sk-dc small.bad{color:#ff8787}
+.sk-skel{height:78px;flex:none;border-radius:18px;background:linear-gradient(90deg,#16223a 25%,#21314f 50%,#16223a 75%);background-size:200% 100%;animation:skPulse .9s infinite}
+.sk-skel.short{height:24px;width:40%}
+#skBody{display:flex;flex-direction:column;gap:14px}
+@keyframes skPulse{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.sk-panel,.sk-scrim,.sk-tab,.sk-bar i{transition:none}.sk-skel{animation:none}}
+html.no-motion .sk-panel,html.no-motion .sk-scrim,html.no-motion .sk-tab{transition:none}
 </style>
 </head>
 <body>
@@ -4883,7 +4963,7 @@ function render(){
   document.querySelectorAll('.tabs a').forEach(a => { if (a.dataset.tab === tab) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   const m = $('#main');
   const note = APP.note ? `<div class="note">${esc(APP.note)}</div>` : '';
-  if (!S.config) { m.innerHTML = note + (APP.loaded ? viewSetup() : viewLoading()); bkAfter(); b26After(); b29After(); return; }
+  if (!S.config) { m.innerHTML = note + (APP.loaded ? viewSetup() : viewLoading()); bkAfter(); b26After(); b29After(); b30After(); return; }
   if (ANIM.list.length) animStop();
   CHARTS = {};
   const views = {devlogs:viewDevlogs, display:viewDisplay, deblue:viewDeblue, pests:viewPests, light:viewLight, report:viewReport, identify:viewIdentify, care:viewCare, containers:viewContainers, cultures:viewCultures, today:viewToday, tasks:viewTasks, reef:viewReef, charts:viewCharts, more:viewMore, timeline:viewTimeline, gallery:viewGallery, notes:viewNotes, wishlist:viewWish, expenses:viewExpenses, tools:viewTools, library:viewLibrary, procedures:viewProcedures, layout:viewLayout, guide:viewGuide, hub:viewHub, emergency:viewEmergency, newtank:viewNewTank, icp:viewIcp, sensors:viewSensors};
@@ -7612,6 +7692,7 @@ function b21After(){
   b26After();
   dcAfter();
   b29After();
+  b30After();
   if (MIG.save) { MIG.save = false; setTimeout(() => { if (S.config) saveConfig(); }, 0); }
   if (ROUTE === 'identify' && aiNeedKey() && !APP.aiPrompted) { APP.aiPrompted = true; setTimeout(() => { if (ROUTE === 'identify' && !sheetOpen()) openAiKeyPrompt('Identifying fish, corals and pests from a photo'); }, 60); }
   if (ROUTE === 'layout' && document.querySelector('.eq3d-coach')) setTimeout(eqHintHide, 6500);
@@ -7632,6 +7713,164 @@ if (IN_APP) {
   if (!navigator.share) { try { navigator.share = d => { BBRApp.share((d && d.title) || '', [d && d.text, d && d.url].filter(Boolean).join('\n')); return Promise.resolve(); }; } catch (e) {} }
 }
 window.bbrBack = () => { try { if (sheetOpen()) { closeSheet(); return true; } } catch (e) {} return false; };
+
+/* ---------- Sidekick: an edge pull-tab that opens a quick reef panel (drag it to either edge, up or down) ---------- */
+const SK = {open:false, shown:false, drag:null, ignore:false, skelT:0};
+const SK_IC = {
+  test:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L5.5 18a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3L14 9.5V3"/><path d="M7.5 15h9"/></svg>',
+  idf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.2"/></svg>',
+  glance:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M8.5 15c1.2-.9 2.4-.9 3.5 0s2.3.9 3.5 0"/></svg>',
+  bk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>',
+};
+const SK_RANKS = [[0, 'Cycling'], [300, 'Stable'], [650, 'Thriving'], [1000, 'Reef Keeper'], [1350, 'Reef Master']];
+function skPrefs(){ const p = S.config && S.config.prefs ? S.config.prefs : {}; const k = p.sk || {}; return {on:k.on !== false, side:k.side === 'left' ? 'left' : 'right', y:Math.max(12, Math.min(88, num(k.y) == null ? 46 : num(k.y)))}; }
+function skSet(o){ if (!S.config) return; S.config.prefs.sk = {...skPrefs(), ...o}; saveConfig(); }
+function skReduce(){ try { return matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('no-motion'); } catch (e) { return false; } }
+function skXp(tank){
+  const E = entriesFor(tank.id);
+  const tests = E.filter(e => e.t === 'test').length, done = E.reduce((a, e) => a + (Array.isArray(e.tasks) && e.tasks.length ? e.tasks.length : e.task && e.t !== 'skip' ? 1 : 0), 0);
+  const tc = tcState(tank), bkd = bkDays(S.config.prefs.lastBackup), live = S.config.items.filter(i => i.tank === tank.id && !i.gone && ['fish', 'coral', 'invert'].includes(i.group)).length;
+  const parts = [
+    {k:'setup', pts:100, got:100},
+    {k:'tests', pts:400, got:Math.min(400, tests * 10), next:'Log a water test', each:'+10 each'},
+    {k:'tasks', pts:300, got:Math.min(300, done * 5), next:'Mark a task done', each:'+5 each'},
+    {k:'streak', pts:200, got:Math.min(200, tc.streak * 20), next:'Finish today’s Tank check to grow your streak', each:'+20 a day'},
+    {k:'dc', pts:100, got:dcAll(tank.id).length ? 100 : 0, next:'Set up your dosing containers', each:'+100', act:'containers'},
+    {k:'bk', pts:200, got:bkd != null && bkd <= 30 ? 200 : 0, next:'Save a backup', each:'+200', act:'bk'},
+    {k:'live', pts:200, got:Math.min(200, live * 10), next:'Add your fish, corals and inverts', each:'+10 each', act:'reef'},
+  ];
+  const xp = parts.reduce((a, p) => a + p.got, 0);
+  let r = 0; for (let i = 0; i < SK_RANKS.length; i++) if (xp >= SK_RANKS[i][0]) r = i;
+  const nextR = SK_RANKS[r + 1]; const pct = nextR ? Math.round((xp - SK_RANKS[r][0]) / (nextR[0] - SK_RANKS[r][0]) * 100) : 100;
+  const order = ['bk', 'dc', 'streak', 'tests', 'tasks', 'live']; const step = order.map(k => parts.find(p => p.k === k)).find(p => p.got < p.pts);
+  return {xp, rank:SK_RANKS[r][1], next:nextR, pct, step, streak:tc.streak};
+}
+function skTip(tank){
+  const a = dcAlerts(tank)[0]; if (a) return {ic:'⚗️', t:a.st.status === 'empty' ? `${a.c.name} container is empty` : `${a.c.name} container is low`, p:a.st.status === 'empty' ? 'Mix a new batch, then log the refill.' : `About ${dcDaysTxt(a.st)} left. Time to mix more.`, act:'dc-refill', id:a.c.id, lab:'Log refill'};
+  const sod = startOfDay(new Date()); const live = liveTasks().filter(t => t.tank === tank.id); const late = live.filter(t => parseLocal(t.nextDue) < sod);
+  if (late.length) return {ic:'⏰', t:`${late.length} task${late.length > 1 ? 's are' : ' is'} past due`, p:late.slice(0, 2).map(t => t.title).join(', '), go:'#tasks', lab:'Open tasks'};
+  const off = getParams(tank.id).map(p => ({p, r:latestReading(tank.id, p.key)})).filter(x => x.r.v != null && status(x.p, x.r.v).cls === 'bad');
+  if (off.length) return {ic:'🧪', t:`${off[0].p.name} is out of range`, p:`Last test ${fmtNum(off[0].r.v, off[0].p.dec)} ${off[0].p.unit || ''}. Test again or adjust.`, act:'log-test', lab:'Log a test'};
+  const bkd = bkDays(S.config.prefs.lastBackup); if (bkd == null || bkd > 30) return {ic:'💾', t:bkd == null ? 'No backup saved yet' : `Last backup ${bkd} days ago`, p:'Save one so your logs are safe if you change phones.', act:'bk-save', lab:'Back up now'};
+  const nx = live.filter(t => parseLocal(t.nextDue) >= sod).sort(byDue)[0];
+  if (nx) return {ic:'🐠', t:'Your reef is on track', p:`Next up: ${nx.title}, ${fmtDate(parseLocal(nx.nextDue))} at ${fmtTime(parseLocal(nx.nextDue))}.`};
+  return {ic:'🐠', t:'Your reef is on track', p:'Nothing needs you right now.'};
+}
+function skCards(){
+  if (!S.config) return '';
+  const tank = activeTank(); const P = tankPulse(tank.id); const X = skXp(tank); const T = skTip(tank); const tc = tcState(tank);
+  const sod = startOfDay(new Date()), eod = addDays(sod, 1);
+  const due = liveTasks().filter(t => t.tank === tank.id && parseLocal(t.nextDue) < eod).sort(byDue).slice(0, 3);
+  const days = Array.from({length:7}, (_, i) => { const d = addDays(sod, i - 6); const r = ((S.config.tcDone || {})[dateKey(d)] || {})[tank.id]; return {l:'SMTWTFS'[d.getDay()], on:!!(r && r.f), today:i === 6}; });
+  const ring = (v, l) => `<span class="sk-r">${ringSvg(v, l)}<small>${l}</small></span>`;
+  const L = dcAll(tank.id);
+  return `<div class="sk-banner"><span class="sk-bi" aria-hidden="true">${T.ic}</span><div><b>${esc(T.t)}</b><p>${esc(T.p)}</p>${T.lab ? `<button class="sk-link" type="button" data-sk="${T.go ? 'go:' + T.go : 'act:' + T.act}"${T.id ? ` data-id="${esc(T.id)}"` : ''}>${esc(T.lab)} ›</button>` : ''}</div></div>
+    <p class="sk-sec-lbl">Tank health</p>
+    <button class="sk-card sk-health" type="button" data-sk="act:pulse-open">${ring(P.reef, 'Reef')}${ring(P.stability, 'Stability')}${ring(P.hus.score, 'Husbandry')}</button>
+    <p class="sk-sec-lbl">Up next</p>
+    <div class="sk-card">${due.length ? `<ul class="sk-tasks">${due.map(t => { const d = parseLocal(t.nextDue); const late = d < sod;
+      return `<li><span><b>${esc(t.title)}</b><small class="${late ? 'bad' : ''}">${late ? 'Past due' : 'Today ' + fmtTime(d)}</small></span><button class="sk-done" type="button" data-sk="done" data-id="${esc(t.id)}">Done</button></li>`; }).join('')}</ul>` : '<p class="sk-fine sk-ok">All caught up for today.</p>'}</div>
+    ${tc.items.length ? `<p class="sk-sec-lbl">Tank check</p>
+    <div class="sk-card"><div class="sk-row"><div><span class="sk-big">${tc.streak}</span> <span class="sk-mut">day streak</span><small>${tc.n}/${tc.items.length} looked over today</small></div><div class="sk-days" aria-label="Last 7 days">${days.map(d => `<span class="${d.on ? 'on' : ''}${d.today ? ' today' : ''}" title="${d.on ? 'Done' : 'Not done'}">${d.l}</span>`).join('')}</div></div>
+      ${tc.n >= tc.items.length ? '<p class="sk-fine sk-ok">All looked over today. Nice.</p>' : `<div class="sk-chk">${tc.items.slice(0, 6).map(x => `<button type="button" class="${tc.set.has(x.id) ? 'on' : ''}" data-sk="tc" data-id="${esc(x.id)}" aria-pressed="${tc.set.has(x.id)}">${esc(x.label)}</button>`).join('')}</div><button class="sk-restore" type="button" data-sk="tc-all">All good today</button>`}</div>` : ''}
+    ${L.length ? `<p class="sk-sec-lbl">Dosing containers</p><a class="sk-card sk-dcs" href="#containers" data-sk="go:#containers">${L.map(c => { const st = dcState(c); return `<span class="sk-dc" style="--dc:${esc(c.color)}">${dcGauge(c, st)}<b>${esc(dcShort(c))}</b><small class="${st.status === 'empty' ? 'bad' : st.status === 'low' ? 'warn' : ''}">${st.status === 'nodose' ? 'Set dose' : st.status === 'paused' ? 'Paused' : st.status === 'empty' ? 'Empty' : dcDaysTxt(st)}</small></span>`; }).join('')}</a>` : ''}
+    <p class="sk-sec-lbl">Milestones</p>
+    <div class="sk-card"><div class="sk-row"><div><b class="sk-rank">${esc(X.rank)}</b><small>${X.next ? `${(X.next[0] - X.xp).toLocaleString()} XP to ${esc(X.next[1])}` : 'Top rank reached'}</small></div><span class="sk-pts">${X.xp.toLocaleString()} XP</span></div>
+      <div class="sk-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${X.pct}" aria-label="Progress to the next rank"><i style="width:${X.pct}%"></i></div>
+      ${X.step ? `<p class="sk-next">Next: ${X.step.act ? `<button class="sk-link" type="button" data-sk="${X.step.act === 'bk' ? 'act:bk-save' : X.step.act === 'containers' ? 'go:#containers' : 'go:#reef'}">${esc(X.step.next)}</button>` : esc(X.step.next)} <span class="sk-mut">(${esc(X.step.each)})</span></p>` : '<p class="sk-next">You’ve done it all. Keep the streak going.</p>'}
+      <small class="sk-fine">XP comes from what you actually log: tests, tasks, Tank check days, backups and livestock.</small></div>`;
+}
+function skHtml(){
+  const tank = S.config ? activeTank() : null; const X = tank ? skXp(tank) : {xp:0};
+  return `<div class="sk-head"><div class="sk-brand">${bbrLogoSvg(false)}<span class="sk-xp" title="Earned from what you log"><span class="sk-xp-dot">★</span>${X.xp.toLocaleString()} Reef XP</span></div>
+    <div class="sk-hbtns"><button class="sk-ib" type="button" data-sk="settings" aria-label="Settings">${SK_IC.gear}</button><button class="sk-ib" type="button" data-sk="close" aria-label="Close quick panel">✕</button></div></div>
+  <div class="sk-actions">${[['act:log-test', 'Log test', SK_IC.test], ['go:#identify', 'Identify', SK_IC.idf], ['glance', 'Glance', SK_IC.glance], ['act:bk-save', 'Back up', SK_IC.bk]].map(a => `<button class="sk-act" type="button" data-sk="${a[0]}"><span class="sk-aic">${a[2]}</span>${a[1]}</button>`).join('')}</div>
+  <div id="skBody">${!SK.shown && !skReduce() ? '<div class="sk-skel"></div><div class="sk-skel short"></div><div class="sk-skel"></div><div class="sk-skel"></div>' : skCards()}</div>`;
+}
+function skFill(){ const p = $('#bbSidekick'); if (p) { const y = p.scrollTop; p.innerHTML = skHtml(); p.scrollTop = y; } }
+function skCanShow(){ return !!S.config && skPrefs().on && !$('#intro') && !$('#wb') && !$('#glance'); }
+function skSync(){
+  const t = $('#bbSideTab'), p = $('#bbSidekick'); if (!t) return; const k = skPrefs();
+  if (!SK.drag) { t.style.top = k.y + '%'; t.style.left = ''; }
+  t.classList.toggle('left', k.side === 'left'); p.classList.toggle('left', k.side === 'left');
+  t.hidden = !skCanShow() || SK.open; t.setAttribute('aria-expanded', SK.open ? 'true' : 'false');
+  if (SK.open && !skCanShow()) skClose(false);
+}
+function skOpen(){
+  if (SK.open || !skCanShow()) return; try { if (sheetOpen()) closeSheet(); } catch (e) {}
+  const p = $('#bbSidekick'), sc = $('#bbSideScrim'); SK.open = true; skFill(); skSync();
+  sc.hidden = false; requestAnimationFrame(() => { p.classList.add('open'); sc.classList.add('open'); }); p.setAttribute('aria-hidden', 'false'); p.removeAttribute('inert');
+  if (!SK.shown) { SK.shown = true; if (!skReduce()) { clearTimeout(SK.skelT); SK.skelT = setTimeout(() => { const b = $('#skBody'); if (b && SK.open) b.innerHTML = skCards(); }, 220); } }
+  setTimeout(() => { const c = p.querySelector('[data-sk="close"]'); if (c && SK.open) c.focus({preventScroll:true}); }, 60);
+}
+function skClose(back){
+  if (!SK.open) return; const p = $('#bbSidekick'), sc = $('#bbSideScrim');
+  SK.open = false; p.classList.remove('open'); sc.classList.remove('open'); p.setAttribute('aria-hidden', 'true'); p.setAttribute('inert', ''); skSync();
+  setTimeout(() => { if (!SK.open) sc.hidden = true; }, 280);
+  if (back !== false) { const t = $('#bbSideTab'); if (t && !t.hidden) t.focus({preventScroll:true}); }
+}
+function skDo(el){
+  const a = el.dataset.sk; const later = fn => { skClose(false); setTimeout(fn, 30); };
+  if (a === 'close') return skClose();
+  if (a === 'settings') return later(() => ACTIONS['settings']());
+  if (a === 'glance') return later(() => openGlance());
+  if (a.startsWith('go:')) return later(() => { location.hash = a.slice(3); });
+  if (a.startsWith('act:')) { const fn = ACTIONS[a.slice(4)]; return later(() => fn && fn(el)); }
+  if (a === 'done') { const t = taskById(el.dataset.id); if (!t) return; skClose(false); setTimeout(() => { doneTask(t); }, 30); return; }
+  if (a === 'tc') { tcToggle(el.dataset.id); skFill(); return; }
+  if (a === 'tc-all') { const tank = activeTank(); tcSave(tank, tcState(tank).items.map(x => x.id)); tcPaint(); skFill(); toast('All good today'); return; }
+}
+function skInit(){
+  if ($('#bbSideTab')) return;
+  document.body.insertAdjacentHTML('beforeend', `<button id="bbSideTab" class="sk-tab" type="button" aria-label="Open the Sidekick quick panel. Drag to move it." aria-controls="bbSidekick" aria-expanded="false" hidden></button><div id="bbSideScrim" class="sk-scrim" hidden></div><aside id="bbSidekick" class="sk-panel" role="dialog" aria-modal="true" aria-label="Sidekick quick panel" aria-hidden="true" inert></aside>`);
+  const t = $('#bbSideTab'), p = $('#bbSidekick'), sc = $('#bbSideScrim');
+  /* Drag the tab anywhere: it follows your finger and docks to the nearer edge at that height. A tap, or a quick flick toward the middle, opens the panel. */
+  t.addEventListener('pointerdown', e => { if (e.button > 0) return; SK.drag = {x:e.clientX, y:e.clientY, t:Date.now(), id:e.pointerId, moved:false}; try { t.setPointerCapture(e.pointerId); } catch (_) {} });
+  t.addEventListener('pointermove', e => { const d = SK.drag; if (!d || d.id !== e.pointerId) return; const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    if (!d.moved && Math.hypot(dx, dy) > 8) d.moved = true;
+    if (d.moved) { t.classList.add('dragging'); const w = window.innerWidth; t.style.top = Math.max(8, Math.min(92, e.clientY / window.innerHeight * 100)) + '%'; t.style.left = Math.max(0, Math.min(w - t.offsetWidth, e.clientX - t.offsetWidth / 2)) + 'px'; t.classList.toggle('to-left', e.clientX < w / 2); } });
+  const end = e => { const d = SK.drag; if (!d || d.id !== e.pointerId) return; SK.drag = null; t.classList.remove('dragging', 'to-left'); try { t.releasePointerCapture(e.pointerId); } catch (_) {}
+    if (e.type !== 'pointerup') { skSync(); return; }
+    SK.ignore = true; if (!d.moved) { skOpen(); return; }
+    const k = skPrefs(), w = window.innerWidth, dx = e.clientX - d.x, dy = e.clientY - d.y; const side = e.clientX < w / 2 ? 'left' : 'right';
+    const inward = k.side === 'right' ? dx < -18 : dx > 18; const flick = side === k.side && inward && Date.now() - d.t < 350 && Math.abs(dx) > Math.abs(dy) * 1.2;
+    if (flick) { t.style.left = ''; skSync(); skOpen(); return; }
+    const y = Math.round(Math.max(12, Math.min(88, e.clientY / window.innerHeight * 100)) * 10) / 10;
+    skSet({side, y}); t.style.left = ''; skSync(); if (side !== k.side) toast(`Sidekick moved to the ${side} edge`); };
+  t.addEventListener('pointerup', end); t.addEventListener('pointercancel', end);
+  t.addEventListener('click', e => { if (SK.ignore) { SK.ignore = false; return; } skOpen(); });
+  t.addEventListener('keydown', e => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); skSet({y:skPrefs().y + (e.key === 'ArrowUp' ? -4 : 4)}); skSync(); } if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); skSet({side:e.key === 'ArrowLeft' ? 'left' : 'right'}); skSync(); t.focus(); } });
+  sc.addEventListener('click', () => skClose());
+  p.addEventListener('click', e => { const b = e.target.closest('[data-sk]'); if (b) { e.preventDefault(); skDo(b); } });
+  /* swipe the panel back toward its edge to close it */
+  let sw = null;
+  p.addEventListener('pointerdown', e => { sw = {x:e.clientX, y:e.clientY, id:e.pointerId}; });
+  p.addEventListener('pointermove', e => { if (!sw || sw.id !== e.pointerId) return; const dir = p.classList.contains('left') ? -1 : 1; const dx = (e.clientX - sw.x) * dir, dy = Math.abs(e.clientY - sw.y); if (dx > 6 && dx > dy) { p.style.transition = 'none'; p.style.transform = `translateX(${dx * dir}px)`; } });
+  const swEnd = e => { if (!sw || sw.id !== e.pointerId) return; const dir = p.classList.contains('left') ? -1 : 1; const dx = (e.clientX - sw.x) * dir, dy = Math.abs(e.clientY - sw.y); sw = null; p.style.transition = ''; p.style.transform = ''; if (dx > 70 && dx > dy) skClose(); };
+  p.addEventListener('pointerup', swEnd); p.addEventListener('pointercancel', swEnd);
+  /* hide the tab while the intro, Welcome back or Glance screen covers the app */
+  if (window.MutationObserver) new MutationObserver(() => skSync()).observe(document.body, {childList:true});
+}
+function skReSettings(){ const sh = $('#sheet'); const y = sh ? sh.scrollTop : 0; ACTIONS['settings'](); const s2 = $('#sheet'); if (s2) s2.scrollTop = y; }
+function sidekickBlock(){
+  const k = skPrefs();
+  return `<fieldset><legend>Sidekick</legend>
+    <label class="gl-sw"><input type="checkbox" data-action="sk-on"${k.on ? ' checked' : ''}><span><b>Show the Sidekick edge tab</b><small class="muted">A slim tab on the edge of the screen. Tap it for quick actions, tank health, Up next, Tank check and milestones. Drag it up or down, or across to the other edge.</small></span></label>
+    <div class="seg" role="group" aria-label="Which edge" style="margin-top:10px">${[['left', 'Left edge'], ['right', 'Right edge']].map(([v, l]) => `<button type="button" data-action="sk-side" data-v="${v}" aria-pressed="${k.side === v}">${l}</button>`).join('')}</div>
+    <div class="row" style="margin-top:10px"><button class="btn small" type="button" data-action="sk-open">Open Sidekick</button><button class="btn small ghost" type="button" data-action="sk-reset">Put it back in the middle</button></div>
+  </fieldset>`;
+}
+function b30After(){ if (S.config) skInit(); skSync(); if (SK.open) skFill(); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && SK.open) { e.stopPropagation(); skClose(); } }, true);
+const B30_ACTIONS = {
+  'sk-on': () => { skSet({on:!skPrefs().on}); skSync(); skReSettings(); toast(skPrefs().on ? 'Sidekick tab on' : 'Sidekick tab hidden'); },
+  'sk-side': el => { skSet({side:el.dataset.v}); skSync(); skReSettings(); toast(`Sidekick on the ${el.dataset.v} edge`); },
+  'sk-reset': () => { skSet({y:46}); skSync(); toast('Sidekick back in the middle'); },
+  'sk-open': () => { closeSheet(); setTimeout(skOpen, 60); },
+};
+const B30_BACK = window.bbrBack;
+window.bbrBack = () => { if (SK.open) { skClose(); return true; } return B30_BACK ? B30_BACK() : false; };
 
 /* ---------- Ocean band: the intro's ocean, sized for the top bar and the health card ---------- */
 function ocbScene(o){
@@ -7738,7 +7977,7 @@ function openGlance(o){
     <div class="gl-ctl"><span class="gl-lock" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Locked</span><button class="gl-btn" type="button" data-action="glance-custom">Customize</button><button class="gl-btn" type="button" data-action="glance-close">Exit</button></div>
     ${GL.dream ? '' : '<p class="gl-hint">Tap for options</p>'}
   </div>`);
-  document.documentElement.classList.add('gl-on');
+  document.documentElement.classList.add('gl-on'); try { skClose(false); skSync(); } catch (e) {}
   glPaint(); glWake(true);
   GL.clock = setInterval(() => { const t = $('#glTime'); if (t) t.textContent = fmtTime(new Date()); const g = $('#glance'); if (g) { const cf = glCfg(); g.classList.toggle('dim', cf.dim && glNight()); } }, 10000);
   GL.data = setInterval(() => { if (!sheetOpen()) glPaint(); }, 60000);
@@ -7749,7 +7988,7 @@ function openGlance(o){
 }
 function closeGlance(){
   const g = $('#glance'); if (!g) return; clearInterval(GL.clock); clearInterval(GL.data); clearInterval(GL.drift); clearTimeout(GL.ui); GL.open = false;
-  glWake(false); g.remove(); document.documentElement.classList.remove('gl-on');
+  glWake(false); g.remove(); document.documentElement.classList.remove('gl-on'); try { skSync(); } catch (e) {}
   if (sheetOpen()) closeSheet();
 }
 function openGlCustom(){
@@ -11477,6 +11716,7 @@ function openSettings(){
       <small class="muted">You can also switch with the moon/sun button at the top.</small></div>
     ${welcomeBlock()}
     ${glanceBlock()}
+    ${sidekickBlock()}
     <div class="settings-block"><h3>Wall display</h3><p class="muted small" style="margin:0 0 8px">A big, glanceable view of your readings for a tablet or a wall panel.</p><button class="btn small" type="button" data-action="go-display">Open wall display</button></div>
     <div class="settings-block" id="expBlock"><h3>Experimental</h3><p class="muted small" style="margin:0 0 8px"><b>Live sensors</b> reads DIY Wi-Fi sensor boards (ESP32) that report to a Google Sheet. Hydros, Apex, ReefBeat and Hanna readings come in through Devices hub and Equipment logs instead.</p>
       <div class="seg" role="group" aria-label="Live sensors">${[['on', 'On'], ['off', 'Off']].map(([k, l]) => `<button type="button" data-action="exp-sensors" data-v="${k}" aria-pressed="${(k === 'on') === expSensors()}">${l}</button>`).join('')}</div>
@@ -12218,7 +12458,7 @@ const SEARCH_PAGES = [
   ['today', 'Today', 'due tasks summary home'], ['tasks', 'Tasks', 'schedule reminders calendar'], ['reef', 'My Reef / My Tank', 'livestock equipment foods supplements media'], ['charts', 'Charts', 'graphs parameters trends dosing analytics console animation'],
   ['timeline', 'Timeline', 'log history entries journal'], ['gallery', 'Photo gallery', 'pictures albums'], ['notes', 'Notes', ''], ['wishlist', 'Wish list', 'want buy'], ['expenses', 'Expenses', 'money spent cost receipts'],
   ['tools', 'Calculators', 'dosing water change salinity converter turnover'], ['library', 'Species library', 'fish corals invertebrates plants care guides'], ['guide', 'Food & supplement guide', 'feeding'],
-  ['display', 'Wall display', 'wall display tablet kiosk panel crestron dashboard tv screen full screen'], ['deblue', 'Blue-light photo fix', 'photo blue light fix color correct white balance deblue picture camera'], ['pests', 'Pests', 'pests pest aiptasia majano flatworm aefw red bugs nudibranch vermetid sundial sea spider bubble algae valonia cyano cyanobacteria dinos dinoflagellates hair algae bryopsis diatoms bristle worm fireworm crab mantis asterina'], ['light', 'Light & Flow', 'light lighting schedule led ati straton radion hydra kessil moon moonlight sunrise sunset spawning flow pump wavemaker reefwave gyre pulse tide'], ['report', 'Report for your AI', 'report export ai chatgpt gemini claude copilot grok download share summary week month year data analysis advice'], ['today', 'Tank check', 'tank check daily look over checklist routine inspect widget'], ['containers', 'Dosing containers', 'dosing container containers jug gallon refill alk alkalinity calcium magnesium hydros doser countdown runs out empty low supplement cost month'], ['glance', 'Glance screen', 'glance always on lock screen screen saver screensaver standby ambient clock night stand dashboard animation ocean'], ['care', 'Care guide', 'care guide how to keep look after maintain maintenance clean tips last longer forum manufacturer recommendations coral fish invert equipment gear'], ['identify', 'Identify with camera', 'camera photo picture identify identification what is this fish coral pest equipment device scan'], ['cultures', 'Cultures', 'phytoplankton phyto copepods pods cocoa pods culture golden fats tisochrysis t-iso tetraselmis ocean pastures rhodomonas pigment power chaetoceros living glass tisbe tigriopus tigger apocyclops split water change'], ['layout', 'Equipment layout', 'plumbing sump drawing stocking'], ['hub', 'Devices hub', 'hydros apex hanna reefbeat camera kasa wyze eufy lights cameras live view power watts electricity'], ['procedures', 'Test kit procedures', 'timer steps'], ['emergency', 'Emergency & vacation', 'contacts sitter power outage generator vacation phone numbers'], ['newtank', 'New tank guide', 'cycle cycling setup ammonia nitrite beginner'], ['icp', 'ICP tests', 'icp lab triton ati fauna marin trace elements metals'],
+  ['display', 'Wall display', 'wall display tablet kiosk panel crestron dashboard tv screen full screen'], ['deblue', 'Blue-light photo fix', 'photo blue light fix color correct white balance deblue picture camera'], ['pests', 'Pests', 'pests pest aiptasia majano flatworm aefw red bugs nudibranch vermetid sundial sea spider bubble algae valonia cyano cyanobacteria dinos dinoflagellates hair algae bryopsis diatoms bristle worm fireworm crab mantis asterina'], ['light', 'Light & Flow', 'light lighting schedule led ati straton radion hydra kessil moon moonlight sunrise sunset spawning flow pump wavemaker reefwave gyre pulse tide'], ['report', 'Report for your AI', 'report export ai chatgpt gemini claude copilot grok download share summary week month year data analysis advice'], ['today', 'Tank check', 'tank check daily look over checklist routine inspect widget'], ['containers', 'Dosing containers', 'dosing container containers jug gallon refill alk alkalinity calcium magnesium hydros doser countdown runs out empty low supplement cost month'], ['settings', 'Sidekick edge tab', 'sidekick side kick edge tab pull tab quick panel drawer left right move drag'], ['glance', 'Glance screen', 'glance always on lock screen screen saver screensaver standby ambient clock night stand dashboard animation ocean'], ['care', 'Care guide', 'care guide how to keep look after maintain maintenance clean tips last longer forum manufacturer recommendations coral fish invert equipment gear'], ['identify', 'Identify with camera', 'camera photo picture identify identification what is this fish coral pest equipment device scan'], ['cultures', 'Cultures', 'phytoplankton phyto copepods pods cocoa pods culture golden fats tisochrysis t-iso tetraselmis ocean pastures rhodomonas pigment power chaetoceros living glass tisbe tigriopus tigger apocyclops split water change'], ['layout', 'Equipment layout', 'plumbing sump drawing stocking'], ['hub', 'Devices hub', 'hydros apex hanna reefbeat camera kasa wyze eufy lights cameras live view power watts electricity'], ['procedures', 'Test kit procedures', 'timer steps'], ['emergency', 'Emergency & vacation', 'contacts sitter power outage generator vacation phone numbers'], ['newtank', 'New tank guide', 'cycle cycling setup ammonia nitrite beginner'], ['icp', 'ICP tests', 'icp lab triton ati fauna marin trace elements metals'],
 ];
 function openSearch(){
   openSheet('Search', `<div class="form">${field('Search the app', `<input type="search" id="gSearch" data-autofocus placeholder="Gear, livestock, tasks, notes, species…" autocomplete="off" enterkeyhint="search">`, 'gSearch')}<div class="ord-hint"><span>Not sure what something is?</span><a class="btn small" href="#identify" data-action="go-identify">Identify with camera</a></div><div id="gResults" class="search-res" role="region" aria-live="polite"><small class="muted">Searches everything you’ve added, your notes and contacts, ${fmtAmt(speciesPool().length)} species, ${fmtAmt(GEAR.length)} gear models and every page.</small></div></div>`);
@@ -15790,7 +16030,7 @@ document.addEventListener('scroll', e => { const t = e.target; if (t && t.matche
 window.addEventListener('resize', updateRowFades);
 try { new MutationObserver(updateRowFades).observe(document.body, {childList:true, subtree:true}); } catch (e) {}
 
-Object.assign(ACTIONS, V13_ACTIONS); Object.assign(FORMS, V13_FORMS); Object.assign(ACTIONS, BK_ACTIONS); Object.assign(ACTIONS, CARE_ACTIONS); Object.assign(ACTIONS, B26_ACTIONS); Object.assign(FORMS, B26_FORMS); Object.assign(ACTIONS, DC_ACTIONS); Object.assign(FORMS, DC_FORMS); Object.assign(ACTIONS, B29_ACTIONS); Object.assign(FORMS, BK_FORMS);
+Object.assign(ACTIONS, V13_ACTIONS); Object.assign(FORMS, V13_FORMS); Object.assign(ACTIONS, BK_ACTIONS); Object.assign(ACTIONS, CARE_ACTIONS); Object.assign(ACTIONS, B26_ACTIONS); Object.assign(FORMS, B26_FORMS); Object.assign(ACTIONS, DC_ACTIONS); Object.assign(FORMS, DC_FORMS); Object.assign(ACTIONS, B29_ACTIONS); Object.assign(ACTIONS, B30_ACTIONS); Object.assign(FORMS, BK_FORMS);
 bbrBoot();
 updateRowFades();
 </script>

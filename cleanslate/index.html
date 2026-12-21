@@ -182,6 +182,11 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
 .sk-panel{position:fixed;top:0;right:0;bottom:0;z-index:48;width:min(86vw,350px);background:#121526;color:#eef0fb;border-left:1px solid #262f4f;border-radius:22px 0 0 22px;box-shadow:-16px 0 44px rgba(0,0,0,.55);padding:calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) 16px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;transform:translateX(104%);transition:transform .26s cubic-bezier(.22,1,.36,1);pointer-events:none;visibility:hidden}
 .sk-panel.open{transform:translateX(0);pointer-events:auto;visibility:visible}
 .sk-panel:not(.open){transition:transform .26s cubic-bezier(.22,1,.36,1),visibility 0s linear .26s}
+.sk-tab.left{right:auto;left:0;border-right:1px solid rgba(13,186,134,.55);border-left:0;border-radius:0 12px 12px 0;box-shadow:3px 4px 16px rgba(10,12,24,.32),0 0 10px rgba(13,186,134,.22)}
+.sk-tab.left::before{right:auto;left:0}
+.sk-tab.dragging{right:auto;width:22px;border:1px solid rgba(13,186,134,.9);border-radius:12px;transition:none;cursor:grabbing;box-shadow:0 8px 24px rgba(10,12,24,.45),0 0 16px rgba(13,186,134,.45)}
+.sk-panel.left{right:auto;left:0;border-left:0;border-right:1px solid #262f4f;border-radius:0 22px 22px 0;box-shadow:16px 0 44px rgba(0,0,0,.55);transform:translateX(-104%);padding:calc(14px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+.sk-panel.left.open{transform:translateX(0)}
 .sk-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .sk-brand{display:flex;align-items:center;gap:8px;min-width:0}
 .sk-logo{width:30px;height:30px;object-fit:contain;border-radius:8px;background:#1e243d;padding:3px}
@@ -255,7 +260,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
 <script>
 (function(){
 'use strict';
-const APP_VERSION='1.4.0';
+const APP_VERSION='1.4.1';
 const CATS={'Loan payments':'#7c3aed','Pets':'#06b6d4','Gas':'#f59e0b','Tolls':'#b45309','Food & dining':'#f43f5e','Shopping':'#a855f7','Subscriptions':'#6366f1','Insurance':'#0ea5e9','Utilities & phone':'#14b8a6','Fitness & care':'#22c55e','Car care':'#84cc16','Home':'#d946ef','Bank fees':'#64748b','Family & gifts':'#ec4899','Other':'#94a3b8'};
 const INCOME_CATS=['Paycheck','Overtime','Side income','Dividends','Other income'];
 const TYPE_LBL={checking:'Checking',savings:'Savings',credit:'Credit card',loan:'Loan',investment:'Investment'};
@@ -381,7 +386,7 @@ function buildSeed(){
   return {
     v:1,
     settings:{theme:'auto',accent:'green',font:'Inter',fontSize:16,appName:'Clean Slate',includeBiz:true,autoFile:true,widgets:['kpis','ie','cat','budget','recent','upcoming','debt','goals'],hidden:[],lastBackup:null,bkSnooze:null,welcomeDone:false,introAnim:true,introSeen:false,sound:true,volume:70,sidekick:true},
-    ui:{tab:'dash',month:null,calM:null,tf:{m:'all',c:'all'},mq:'',sideTabY:46,streak:{count:0,lastDate:null,graceUsed:null}},
+    ui:{tab:'dash',month:null,calM:null,tf:{m:'all',c:'all'},mq:'',sideTabY:46,sideTabSide:'right',streak:{count:0,lastDate:null,graceUsed:null}},
     accounts:ACCOUNTS.map(a=>Object.assign({},a)),
     txns:[],
     history:[],
@@ -889,7 +894,7 @@ function openSettings(){ const st=S.settings;
   <div class="field"><label for="sFs">Text size: <b id="sFsL">${st.fontSize}px</b></label><input type="range" id="sFs" min="13" max="21" step="1" value="${st.fontSize}"></div>
   <div class="field"><label>Sounds</label><label class="row gap small"><input type="checkbox" id="sSnd" ${st.sound!==false?'checked':''}> Play sound effects (coin and cha-ching)</label><label for="sVol" class="small muted" style="margin-top:6px">Volume: <b id="sVolL">${st.volume==null?70:st.volume}%</b></label><input type="range" id="sVol" min="0" max="100" step="5" value="${st.volume==null?70:st.volume}" aria-label="Sound volume"><div class="row gap wrapf" style="margin-top:6px"><button class="btn ghost sm" type="button" id="sTryCoin">🪙 Try coin</button><button class="btn ghost sm" type="button" id="sTryCash">💵 Try cha-ching</button></div></div>
   <div class="field"><label>Welcome animation</label><label class="row gap small"><input type="checkbox" id="sIntro" ${st.introAnim!==false?'checked':''}> Play it when the app opens</label></div>
-  <div class="field"><label>Sidekick</label><label class="row gap small"><input type="checkbox" id="sSide" ${st.sidekick!==false?'checked':''}> Show right-edge Sidekick quick panel</label></div>
+  <div class="field"><label>Sidekick</label><label class="row gap small"><input type="checkbox" id="sSide" ${st.sidekick!==false?'checked':''}> Show the edge Sidekick quick panel</label><label for="sSideEdge" class="small muted" style="margin-top:6px">Which edge (you can also drag the tab across the screen)</label><select id="sSideEdge"><option value="right" ${S.ui.sideTabSide!=='left'?'selected':''}>Right edge</option><option value="left" ${S.ui.sideTabSide==='left'?'selected':''}>Left edge</option></select></div>
   <div class="field"><label>Snap / Import</label><label class="row gap small"><input type="checkbox" id="sAuto" ${st.autoFile?'checked':''}> File uploads automatically when everything is read (you can always undo)</label></div>
   <div class="field"><label>Dashboard</label><div><button class="btn ghost" data-act="customize">Customize dashboard cards</button></div></div>
   <div class="field"><label>Your data</label><p class="small" style="margin:0 0 8px">💾 Last backup: <b>${S.settings.lastBackup?fmtDate(S.settings.lastBackup):'never'}</b></p><div class="row gap wrapf"><button class="btn" id="sExp">💾 Back up now</button><button class="btn ghost" id="sImp">⬆️ Restore</button><button class="btn ghost" id="sCopy">📋 Copy backup text</button></div><div class="row gap wrapf" style="margin-top:8px"><button class="btn ghost" id="sFresh">✨ Start fresh (erase everything)</button></div><p class="muted small">${storageOK?'Changes save automatically on this device.':'⚠️ This device isn’t saving changes. Back up before you close the app.'}</p></div>
@@ -903,6 +908,7 @@ function openSettings(){ const st=S.settings;
     $('#sAuto').addEventListener('change',e=>{ st.autoFile=e.target.checked; save(); });
     $('#sIntro').addEventListener('change',e=>{ st.introAnim=e.target.checked; save(); });
     $('#sSide').addEventListener('change',e=>{ st.sidekick=e.target.checked; save(); skSync(); });
+    $('#sSideEdge').addEventListener('change',e=>{ S.ui.sideTabSide=e.target.value==='left'?'left':'right'; save(); skSync(); });
     $('#sSnd').addEventListener('change',e=>{ st.sound=e.target.checked; save(); if(st.sound) sfx('coin'); });
     $('#sVol').addEventListener('input',e=>{ st.volume=+e.target.value; $('#sVolL').textContent=st.volume+'%'; save(); });
     $('#sVol').addEventListener('change',()=>sfx('coin'));
@@ -1304,7 +1310,9 @@ function skClose(back){
 function skSync(){
   const t=$('#csSideTab'); if(!t) return;
   const y=Math.max(12,Math.min(88,num(S.ui.sideTabY)==null?46:num(S.ui.sideTabY)));
-  t.style.top=y+'%'; t.hidden=!skOn()||SK.open||!!$('#intro'); t.setAttribute('aria-expanded',SK.open?'true':'false');
+  const side=S.ui.sideTabSide==='left'?'left':'right';
+  if(!SK.drag){ t.style.top=y+'%'; t.style.left=''; } t.classList.toggle('left',side==='left'); const pn=$('#csSidekick'); if(pn) pn.classList.toggle('left',side==='left');
+  t.hidden=!skOn()||SK.open||!!$('#intro'); t.setAttribute('aria-expanded',SK.open?'true':'false');
   if(!skOn()&&SK.open) skClose(false);
 }
 function skDo(a){
@@ -1322,14 +1330,22 @@ function skInit(){
   if($('#csSideTab')) return;
   document.body.insertAdjacentHTML('beforeend',`<button id="csSideTab" class="sk-tab" type="button" aria-label="Open the Sidekick quick panel" aria-controls="csSidekick" aria-expanded="false"></button><div id="csSideScrim" class="sk-scrim" hidden></div><aside id="csSidekick" class="sk-panel" role="dialog" aria-modal="true" aria-label="Sidekick quick panel" aria-hidden="true"></aside>`);
   const t=$('#csSideTab'),p=$('#csSidekick'),sc=$('#csSideScrim');
-  /* drag the tab up or down the edge; a tap or a swipe to the left opens the panel */
-  t.addEventListener('pointerdown',e=>{ if(e.button>0) return; SK.drag={x:e.clientX,y:e.clientY,id:e.pointerId,moved:false,left:false}; try{ t.setPointerCapture(e.pointerId); }catch(_){} });
+  /* drag the tab anywhere: it follows your finger and docks to the nearer edge (left or right) at that height;
+     a tap, or a quick flick toward the middle of the screen, opens the panel */
+  t.addEventListener('pointerdown',e=>{ if(e.button>0) return; SK.drag={x:e.clientX,y:e.clientY,t:Date.now(),id:e.pointerId,moved:false}; try{ t.setPointerCapture(e.pointerId); }catch(_){} });
   t.addEventListener('pointermove',e=>{ const d=SK.drag; if(!d||d.id!==e.pointerId) return; const dx=e.clientX-d.x,dy=e.clientY-d.y;
-    if(!d.moved&&!d.left){ if(dx<-18&&Math.abs(dx)>Math.abs(dy)){ d.left=true; return; } if(Math.abs(dy)>8&&Math.abs(dy)>=Math.abs(dx)) d.moved=true; }
-    if(d.moved){ const pct=Math.max(12,Math.min(88,e.clientY/window.innerHeight*100)); t.style.top=pct+'%'; t.classList.add('dragging'); } });
+    if(!d.moved&&Math.hypot(dx,dy)>8) d.moved=true;
+    if(d.moved){ const w=window.innerWidth; t.classList.add('dragging'); t.style.top=Math.max(8,Math.min(92,e.clientY/window.innerHeight*100))+'%'; t.style.left=Math.max(0,Math.min(w-t.offsetWidth,e.clientX-t.offsetWidth/2))+'px'; } });
   const end=e=>{ const d=SK.drag; if(!d||d.id!==e.pointerId) return; SK.drag=null; t.classList.remove('dragging'); try{ t.releasePointerCapture(e.pointerId); }catch(_){}
-    if(d.moved){ S.ui.sideTabY=Math.round(parseFloat(t.style.top)*10)/10; save(); SK.ignoreClick=true; return; }
-    if(e.type==='pointerup'){ SK.ignoreClick=true; skOpen(); } };
+    if(e.type!=='pointerup'){ skSync(); return; }
+    SK.ignoreClick=true; if(!d.moved){ skOpen(); return; }
+    const cur=S.ui.sideTabSide==='left'?'left':'right', w=window.innerWidth, dx=e.clientX-d.x, dy=e.clientY-d.y, side=e.clientX<w/2?'left':'right';
+    const inward=cur==='right'?dx<-18:dx>18;
+    if(side===cur&&inward&&Date.now()-d.t<350&&Math.abs(dx)>Math.abs(dy)*1.2){ t.style.left=''; skSync(); skOpen(); return; }
+    S.ui.sideTabY=Math.round(Math.max(12,Math.min(88,e.clientY/window.innerHeight*100))*10)/10; S.ui.sideTabSide=side; save(); t.style.left=''; skSync();
+    if(side!==cur) toast('Sidekick moved to the '+side+' edge'); };
+  t.addEventListener('keydown',e=>{ if(e.key==='ArrowUp'||e.key==='ArrowDown'){ e.preventDefault(); const y=num(S.ui.sideTabY)==null?46:num(S.ui.sideTabY); S.ui.sideTabY=Math.max(12,Math.min(88,y+(e.key==='ArrowUp'?-4:4))); save(); skSync(); }
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ e.preventDefault(); S.ui.sideTabSide=e.key==='ArrowLeft'?'left':'right'; save(); skSync(); t.focus(); } });
   t.addEventListener('pointerup',end); t.addEventListener('pointercancel',end);
   t.addEventListener('click',e=>{ if(SK.ignoreClick){ SK.ignoreClick=false; return; } skOpen(); });
   sc.addEventListener('click',()=>skClose());
@@ -1337,8 +1353,8 @@ function skInit(){
   /* swipe right on the panel to close it */
   let sw=null;
   p.addEventListener('pointerdown',e=>{ if(e.target.closest('input,textarea,select')) return; sw={x:e.clientX,y:e.clientY,id:e.pointerId}; });
-  p.addEventListener('pointermove',e=>{ if(!sw||sw.id!==e.pointerId) return; const dx=e.clientX-sw.x,dy=Math.abs(e.clientY-sw.y); if(dx>0&&dx>dy){ p.style.transition='none'; p.style.transform=`translateX(${dx}px)`; } });
-  const swEnd=e=>{ if(!sw||sw.id!==e.pointerId) return; const dx=e.clientX-sw.x,dy=Math.abs(e.clientY-sw.y); sw=null; p.style.transition=''; p.style.transform=''; if(dx>70&&dx>dy) skClose(); };
+  p.addEventListener('pointermove',e=>{ if(!sw||sw.id!==e.pointerId) return; const dir=p.classList.contains('left')?-1:1, dx=(e.clientX-sw.x)*dir,dy=Math.abs(e.clientY-sw.y); if(dx>0&&dx>dy){ p.style.transition='none'; p.style.transform=`translateX(${dx*dir}px)`; } });
+  const swEnd=e=>{ if(!sw||sw.id!==e.pointerId) return; const dx=(e.clientX-sw.x)*(p.classList.contains('left')?-1:1),dy=Math.abs(e.clientY-sw.y); sw=null; p.style.transition=''; p.style.transform=''; if(dx>70&&dx>dy) skClose(); };
   p.addEventListener('pointerup',swEnd); p.addEventListener('pointercancel',swEnd);
   /* the tab shows once the welcome animation has gone */
   if($('#intro')&&window.MutationObserver){ const mo=new MutationObserver(()=>{ if(!$('#intro')){ mo.disconnect(); skSync(); } }); mo.observe(document.body,{childList:true,subtree:true}); }
