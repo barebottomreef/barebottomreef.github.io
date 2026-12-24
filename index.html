@@ -7853,7 +7853,13 @@ function adWant(){
   if (sheetOpen() || $('#glance') || $('#intro') || $('#wb') || (typeof SK !== 'undefined' && SK.open)) return false;
   return ['today', 'library', 'care'].includes(ROUTE);
 }
-function adSync(){ if (!proNative() || typeof BBRApp.adSlot !== 'function') return; const w = adWant(); if (w === AD_LAST) return; AD_LAST = w; try { BBRApp.adSlot(w); } catch (e) {} }
+let AD_POLL = 0;
+function adSync(){
+  if (!proNative() || typeof BBRApp.adSlot !== 'function') return;
+  /* The app may finish its ad consent check after the page loaded (app 2.1.1 doesn't say so): ask again every 4 s for the first 2 minutes */
+  if (!PRO.ads && !isPro() && AD_POLL < 150 && ++AD_POLL % 5 === 0) { try { proApply(JSON.parse(BBRApp.storeState() || '{}'), false); } catch (e) {} }
+  const w = adWant(); if (w === AD_LAST) return; AD_LAST = w; try { BBRApp.adSlot(w); } catch (e) {}
+}
 let PRO_BOOT = false;
 function proAfter(){
   if (!PRO_BOOT) { PRO_BOOT = true; proRead(); }
