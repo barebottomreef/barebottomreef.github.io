@@ -1955,6 +1955,25 @@ button.sk-card,a.sk-card{cursor:pointer}
 @keyframes skPulse{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.sk-panel,.sk-scrim,.sk-tab,.sk-bar i{transition:none}.sk-skel{animation:none}}
 html.no-motion .sk-panel,html.no-motion .sk-scrim,html.no-motion .sk-tab{transition:none}
+.pro-sheet{display:grid;gap:14px}
+.pro-hero{display:grid;gap:6px;text-align:center;padding:16px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,#f59f00 18%,var(--surface)) 0%,color-mix(in srgb,#e8590c 14%,var(--surface)) 100%);border:1px solid color-mix(in srgb,#f59f00 40%,var(--line))}
+.pro-hero h3{margin:0;font-size:calc(22px*var(--fz))}
+.pro-hero p{margin:0;font-size:calc(14px*var(--fz))}
+.pro-badge{display:inline-block;justify-self:center;padding:2px 9px;border-radius:999px;background:linear-gradient(135deg,#f59f00,#e8590c);color:#fff;font:800 calc(11px*var(--fz))/1.4 var(--display);letter-spacing:.08em}
+.pro-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pro-list li{display:flex;gap:10px;align-items:flex-start}
+.pro-list li span:last-child{display:grid;gap:1px}
+.pro-list small{color:var(--muted);font-size:calc(13px*var(--fz))}
+.pro-ck{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok);font-weight:800}
+.pro-act{display:grid;gap:8px;justify-items:center;text-align:center}
+.pro-act .btn.primary{width:100%;justify-content:center;min-height:50px;font-size:calc(16px*var(--fz))}
+.pro-note{margin:0;font-weight:600}
+.pro-fine{margin:0}
+.pro-strip{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:0 0 12px;border-radius:14px;background:color-mix(in srgb,#f59f00 12%,var(--surface));border:1px solid color-mix(in srgb,#f59f00 40%,var(--line));font-size:calc(14px*var(--fz))}
+.pro-strip>span:nth-child(2){flex:1;min-width:0}
+.pro-strip .btn{flex:none}
+.tile{position:relative}
+.tile-pro{position:absolute;top:8px;right:8px}
 </style>
 </head>
 <body>
@@ -4967,7 +4986,7 @@ function render(){
   if (ANIM.list.length) animStop();
   CHARTS = {};
   const views = {devlogs:viewDevlogs, display:viewDisplay, deblue:viewDeblue, pests:viewPests, light:viewLight, report:viewReport, identify:viewIdentify, care:viewCare, containers:viewContainers, cultures:viewCultures, today:viewToday, tasks:viewTasks, reef:viewReef, charts:viewCharts, more:viewMore, timeline:viewTimeline, gallery:viewGallery, notes:viewNotes, wishlist:viewWish, expenses:viewExpenses, tools:viewTools, library:viewLibrary, procedures:viewProcedures, layout:viewLayout, guide:viewGuide, hub:viewHub, emergency:viewEmergency, newtank:viewNewTank, icp:viewIcp, sensors:viewSensors};
-  m.innerHTML = note + views[ROUTE]();
+  m.innerHTML = note + (PRO_ROUTE[ROUTE] ? proBanner(PRO_ROUTE[ROUTE]) : '') + views[ROUTE]();
   if (ROUTE !== 'layout' && EQ3.r) eqDispose();
   document.documentElement.classList.toggle('wall', ROUTE === 'display'); if (ROUTE === 'display') wallStart(); else wallStop();
   if (ROUTE === 'tools') initTools();
@@ -5510,6 +5529,7 @@ document.addEventListener('pointerdown', onChartPointer);
 
 /* ---------- More ---------- */
 const ICONS = {
+  pro:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8L3.5 9.2l5.9-.9z"/>',
   glance:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M8.5 15c1.2-.9 2.4-.9 3.5 0s2.3.9 3.5 0"/><path d="M10 7.5h4"/>',
   containers:'<path d="M9 3h5v3l3 3.5V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V9.5L9 6z"/><path d="M6 14h11"/><path d="M17 10.5h1.5a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5H17"/>',
   care:'<path d="M12 20.5s-7.5-4.6-9-9.6A4.8 4.8 0 0 1 12 7.6a4.8 4.8 0 0 1 9 3.3c-1.5 5-9 9.6-9 9.6z"/><path d="M12 10.5v5.5M9.25 13.25h5.5"/>',
@@ -5543,6 +5563,7 @@ function viewMore(){
   ${grp('Your setup', `${tile('light','light','Light & Flow','Schedules, moon, tides')}
     ${tile('hub','hub','Devices hub', hubList().length ? n(hubList().length, 'device', 'devices') : 'Hydros, Apex, Hanna')}
     ${tile('containers','containers','Dosing containers', (() => { const a = dcAlerts(tank); const L = dcAll(tank.id); return a.length ? `${a.length} need${a.length === 1 ? 's' : ''} a refill` : L.length ? n(L.length, 'container', 'containers') : 'Alk, Cal, Mag countdown'; })())}
+    ${STANDALONE ? tile('pro','pro','BBR Console Pro', isPro() ? 'Unlocked. Thank you!' : 'One-time unlock, no ads', 'pro-open') : ''}
     ${tile('glance','glance','Glance screen','Always-on tank view','glance-open')}
     ${tile('devlogs','chart','Equipment logs', dlDevs().length ? n(dlDevs().length, 'device', 'devices') : 'Graphs and estimates', 'dl-home')}
     ${tile('layout','layout','Equipment layout','3D model and plumbing')}
@@ -5696,6 +5717,7 @@ Object.assign(ICONS, {
   power:'<path d="M13 2.5 4.5 14h7l-1 7.5 8.5-11.5h-7Z"/>',
 });
 const ICOL = {
+  pro:['#f59f00','#e8590c'],
   glance:['#1c7ed6','#15aabf'],
   containers:['#15aabf','#9775fa'],
   care:['#0ca678','#2f9e44'],
@@ -7515,6 +7537,7 @@ function dlForItem(it){
 /* ---------- AI features in the website / Android app need the keeper's own key ---------- */
 const aiNeedKey = () => typeof STANDALONE !== 'undefined' && STANDALONE && !APP.sample;
 function openAiKeyPrompt(what, alt){
+  if (!isPro()) return openPaywall('ai');
   openSheet('Turn on AI features', `<div class="form">
     <p>${esc(what || 'This')} uses Anthropic’s Claude to read pictures. Add your own Anthropic API key in Settings › AI features to turn it on. The key stays on this device, and Anthropic bills your account for each use.</p>
     <div class="form-actions">${alt ? alt : '<button class="btn" type="button" data-action="close-sheet">Not now</button>'}<button class="btn primary" type="button" data-action="ai-settings">Open AI settings</button></div></div>`);
@@ -7693,6 +7716,7 @@ function b21After(){
   dcAfter();
   b29After();
   b30After();
+  proAfter();
   if (MIG.save) { MIG.save = false; setTimeout(() => { if (S.config) saveConfig(); }, 0); }
   if (ROUTE === 'identify' && aiNeedKey() && !APP.aiPrompted) { APP.aiPrompted = true; setTimeout(() => { if (ROUTE === 'identify' && !sheetOpen()) openAiKeyPrompt('Identifying fish, corals and pests from a photo'); }, 60); }
   if (ROUTE === 'layout' && document.querySelector('.eq3d-coach')) setTimeout(eqHintHide, 6500);
@@ -7713,6 +7737,151 @@ if (IN_APP) {
   if (!navigator.share) { try { navigator.share = d => { BBRApp.share((d && d.title) || '', [d && d.text, d && d.url].filter(Boolean).join('\n')); return Promise.resolve(); }; } catch (e) {} }
 }
 window.bbrBack = () => { try { if (sheetOpen()) { closeSheet(); return true; } } catch (e) {} return false; };
+
+/* ---------- BBR Console Pro: free-version limits, the one-time Pro unlock (Google Play), and where ads may show ---------- */
+const PRO_PLAY = 'https://play.google.com/store/apps/details?id=com.barebottomreef.bbrconsole';
+const PRO = {store:'', ready:false, pro:false, price:'', pending:false, checked:false, ads:false, privacy:false};
+/* The private copy in Claude is the owner's own working copy, so it's never limited. Android app versions from before
+   Pro (2.0.x, no billing) also stay fully unlocked, so nobody is locked out before their app updates to 2.1.0. */
+function isPro(){ return !STANDALONE || !!PRO.pro || (IN_APP && typeof BBRApp.storeState !== 'function'); }
+function proNative(){ return IN_APP && typeof BBRApp.storeState === 'function'; }
+function proRead(){ if (!proNative()) return; try { proApply(JSON.parse(BBRApp.storeState() || '{}'), true); } catch (e) {} }
+function proApply(s, quiet){
+  const was = isPro(); Object.assign(PRO, s || {});
+  if (s && s.message && !quiet) toast(s.message);
+  if (was !== isPro()) { if (S.config) render(); }
+  if ($('#sheet .pro-sheet')) proRefreshSheet();
+  adSync();
+}
+window.bbrStoreChanged = s => proApply(s, false);
+function freeTankId(){ return S.config && S.config.tanks[0] ? S.config.tanks[0].id : null; }
+function onExtra(){ return !!(S.config && !isPro() && S.config.tanks.length > 1 && activeTank().id !== freeTankId()); }
+
+const PRO_WHY = {
+  tanks:'Adding more tanks is part of BBR Console Pro. The free version keeps one tank.',
+  extra:'This tank is view-only in the free version. With Pro you can keep logging on every tank.',
+  containers:'Dosing container tracking is part of BBR Console Pro.',
+  auto:'Automatic dosing schedules are part of BBR Console Pro. You can still log doses by hand.',
+  routines:'Custom routines (your own Tank check list, test steps and timers) are part of BBR Console Pro.',
+  layout:'The 3D equipment layout and flow diagram builder are part of BBR Console Pro.',
+  logs:'Equipment logs are part of BBR Console Pro.',
+  widget:'The home screen Tank check widget is part of BBR Console Pro.',
+  ai:'AI help is part of BBR Console Pro. You use your own AI key, so there’s nothing extra to pay us.',
+  export:'CSV and PDF exports are part of BBR Console Pro.',
+  ads:'BBR Console Pro removes all ads for good.',
+};
+const PRO_LIST = [
+  ['Unlimited tanks', 'Display, frag, quarantine and freshwater'],
+  ['Dosing containers', 'Alk, Cal and Mag countdowns, plus automatic dosing schedules'],
+  ['Equipment logs and 3D layout', 'Your gear’s history and a 3D model of your setup'],
+  ['Custom routines', 'Your own Tank check list, test steps and timers'],
+  ['Home screen widget', 'Tick off your Tank check from the home screen'],
+  ['AI help', 'Identify livestock and get care tips with your own AI key'],
+  ['CSV and PDF exports', 'Your full tank history, ready to share'],
+  ['No ads, ever', 'Gone the moment you unlock'],
+];
+let PRO_LAST_WHY = 'ads';
+function proSheetHtml(why){
+  const head = `<div class="pro-hero"><span class="pro-badge">PRO</span><h3>BBR Console Pro</h3><p>${isPro() ? 'Pro is unlocked on this device. Thank you for supporting BBR Console!' : esc(PRO_WHY[why] || PRO_WHY.ads)}</p></div>`;
+  const list = `<ul class="pro-list">${PRO_LIST.map(([t, d]) => `<li><span class="pro-ck" aria-hidden="true">✓</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span></li>`).join('')}</ul>`;
+  let act;
+  if (isPro()) act = `<p class="small muted">One-time purchase, kept with your Google account.</p>${proNative() ? '<button class="btn small ghost" type="button" data-action="pro-restore">Check my purchase again</button>' : ''}`;
+  else if (proNative()) act = `${PRO.pending ? '<p class="pro-note">Your payment is pending. Pro unlocks as soon as Google Play confirms it.</p>' : ''}
+    <button class="btn primary pro-buy" type="button" data-action="pro-buy"${PRO.pending ? ' disabled' : ''}>${PRO.ready ? `Unlock Pro · ${esc(PRO.price || '$9.99')}` : 'Unlock Pro'}</button>
+    <p class="small muted pro-fine">One-time purchase through Google Play. No subscription.${PRO.ready ? '' : ' Connecting to Google Play…'}</p>
+    <button class="btn small ghost" type="button" data-action="pro-restore">Restore purchase</button>`;
+  else if (IN_APP) act = `<p class="pro-note">Update BBR Console from Google Play to unlock Pro.</p><a class="btn primary" href="${PRO_PLAY}" target="_blank" rel="noopener">Open Google Play</a>`;
+  else act = `<p class="pro-note">Pro is a one-time purchase in the BBR Console app for Android.</p><a class="btn primary" href="${PRO_PLAY}" target="_blank" rel="noopener">Get BBR Console on Google Play</a>
+    <p class="small muted pro-fine">Already have Pro? Use it in the Android app; a backup brings this browser’s logs over. An iPhone version is planned.</p>`;
+  return `<div class="pro-sheet">${head}${list}<div class="pro-act">${act}</div>
+    <p class="small muted pro-fine">Your tank logs stay on your device either way. ${IN_APP ? 'The free version is supported by ads from Google AdMob.' : ''}</p></div>`;
+}
+function openPaywall(why){ PRO_LAST_WHY = why || 'ads'; if (proNative()) proRead(); openSheet('BBR Console Pro', proSheetHtml(PRO_LAST_WHY)); }
+function proRefreshSheet(){ const b = $('#sheet .pro-sheet'); if (b) b.outerHTML = proSheetHtml(PRO_LAST_WHY); }
+function proBlock(){
+  const status = isPro() ? '<span class="pill ok">Pro unlocked</span>' : `<span class="pill neutral">Free version</span>`;
+  return `<fieldset><legend>BBR Console Pro</legend>
+    <div class="row" style="align-items:center;justify-content:space-between">${status}<button class="btn small${isPro() ? '' : ' primary'}" type="button" data-action="pro-open">${isPro() ? 'What’s included' : 'See Pro'}</button></div>
+    <p class="small muted" style="margin:10px 0 0">Your tank logs stay on this device. ${proNative() ? `The free version is supported by ads from Google AdMob; Pro removes all ads with a one-time unlock.` : 'Pro is a one-time unlock in the Android app.'}</p>
+    ${proNative() ? `<div class="row" style="margin-top:10px"><button class="btn small ghost" type="button" data-action="pro-restore">Restore purchase</button>${!isPro() && PRO.privacy ? '<button class="btn small ghost" type="button" data-action="pro-privacy">Privacy settings</button>' : ''}</div>` : ''}
+    ${proAdStatus()}
+  </fieldset>`;
+}
+/* Ad status from the app, so a load problem can be read on the phone (the app also logs it under the tag BBRAds). */
+function proAdStatus(){
+  if (!proNative() || isPro() || typeof BBRApp.adStatus !== 'function') return '';
+  let a = {}; try { a = JSON.parse(BBRApp.adStatus() || '{}'); } catch (e) {}
+  const row = (k, v) => `<div class="row" style="justify-content:space-between;gap:12px"><span>${k}</span><span class="muted" style="text-align:right">${esc(v || '—')}</span></div>`;
+  return `<details class="pro-adstat" style="margin-top:10px"><summary class="small">Ad status</summary><div class="small" style="margin-top:6px;display:grid;gap:4px">${row('Ads', a.state)}${row('Consent', a.consent)}${row('Banner', a.banner)}${row('Full-screen ad', a.full)}</div><p class="small muted" style="margin:6px 0 0">Error 3 means no ad was available yet. New ad units and apps not yet linked to Google Play often show this for a while.</p></details>`;
+}
+function proBanner(why){ return isPro() ? '' : `<div class="pro-strip" role="note"><span class="pro-badge">PRO</span><span>${esc(PRO_WHY[why])}</span><button class="btn small primary" type="button" data-action="pro-open" data-why="${why}">See Pro</button></div>`; }
+
+/* ---------- gates ---------- */
+const PRO_ACT = {
+  'add-tank':'tanks',
+  'dc-setup':'containers', 'dc-add':'containers', 'dc-cfg':'containers', 'dc-refill':'containers', 'dc-adj-mode':'containers', 'dc-pause':'containers', 'dc-pause-all':'containers', 'dc-del':'containers', 'dc-redit':'containers', 'dc-rdel':'containers', 'dc-toexp':'containers', 'dc-vol':'containers',
+  'tc-custom':'routines', 'tc-defaults':'routines', 'tc-del':'routines', 'tc-move':'routines', 'tc-reset':'routines', 'edit-proc':'routines', 'timer-start':'routines',
+  'lay-additem':'layout', 'lay-del':'layout', 'lay-dup':'layout', 'lay-flow':'layout', 'lay-insert':'layout', 'lay-live-add':'layout', 'lay-pal':'layout', 'lay-place':'layout', 'lay-planned':'layout', 'lay-reverse':'layout', 'lay-template':'layout', 'lay-tool':'layout', 'lay-tpl':'layout', 'lay-undo':'layout', 'lay-volume':'layout',
+  'eq-add':'layout', 'eq-del':'layout', 'eq-delnode':'layout', 'eq-move':'layout', 'eq-nudge':'layout', 'eq-reset':'layout', 'eq-save-layout':'layout', 'eq-stand':'layout', 'eq-heat':'layout', 'eq-lights':'layout', 'eq-fishsys':'layout', 'eq-todiagram':'layout',
+  'dl-new':'logs', 'dl-edit':'logs', 'dl-goset':'logs', 'dl-delday':'logs', 'dl-deldev':'logs', 'dl-delmetric':'logs', 'dl-delup':'logs', 'dl-move':'logs', 'dl-filled':'logs', 'dl-skipfile':'logs', 'dl-for-item':'logs',
+  'care-ai':'ai', 'care-ai-task':'ai', 'advisor-run':'ai', 'hub-imp-ai':'ai', 'ai-settings':'ai',
+  'export-csv':'export', 'rpt-csv':'export', 'rpt-download':'export', 'lse-csv':'export', 'dc-csv':'export',
+};
+const EXTRA_ACT = ['done', 'done-details', 'skip', 'snooze', 'tc-tog', 'tc-all', 'log-test', 'log-dose', 'log-media', 'log-rodi', 'log-growth', 'log-journal', 'log-more', 'add-item', 'add-task', 'add-note', 'add-supp', 'add-wish', 'add-rec', 'add-expense', 'species-add', 'idf-add', 'wish-to-reef', 'set-item-photo', 'cam-add', 'cult-new', 'cult-quick', 'cult-log', 'pest-new', 'pest-add', 'pest-log', 'sens-add', 'gear-add', 'hub-add', 'lf-add', 'prod-add', 'rodi-replace', 'kit-start', 'cal-add', 'item-loss', 'item-sale'];
+const PRO_FORM = {'dc-cfg':'containers', 'dc-refill':'containers', 'dc-adjust':'containers', 'dc-redit':'containers', 'tc-add':'routines', 'proc':'routines', 'dl-day':'logs', 'dl-dev':'logs', 'dl-metric':'logs', 'dl-save':'logs', 'dl-set':'logs', 'gearpos':'layout'};
+const FREE_FORM = new Set(['prefs', 'wb-set', 'sc', 'bk-paste', 'ai-key', 'contact', 'tank', 'targets', 'custom-param']);
+const PRO_ROUTE = {layout:'layout', devlogs:'logs', containers:'containers'};
+function proWrap(){
+  for (const [k, why] of Object.entries(PRO_ACT)) { const f = ACTIONS[k]; if (!f) continue; ACTIONS[k] = (...a) => { if (!isPro()) return openPaywall(why); return f(...a); }; }
+  for (const k of EXTRA_ACT) { const f = ACTIONS[k]; if (!f) continue; ACTIONS[k] = (...a) => { if (onExtra()) return openPaywall('extra'); return f(...a); }; }
+  for (const [k, f] of Object.entries(FORMS)) {
+    FORMS[k] = (form, ...a) => {
+      if (!isPro()) {
+        if (PRO_FORM[k]) return openPaywall(PRO_FORM[k]);
+        if (onExtra() && !FREE_FORM.has(k)) return openPaywall('extra');
+        if (k === 'item') { const v = formVals(form); const it = v.id && itemById(v.id); if (v.dmode === 'auto' && !(it && it.auto && it.auto.on)) return openPaywall('auto'); }
+      }
+      return f(form, ...a);
+    };
+  }
+}
+
+/* ---------- ads: only in the free Android app, only on Today and the species library, never over a form ---------- */
+let AD_LAST = null;
+function adWant(){
+  if (isPro() || !proNative() || !PRO.ads || !S.config) return false;
+  if (sheetOpen() || $('#glance') || $('#intro') || $('#wb') || (typeof SK !== 'undefined' && SK.open)) return false;
+  return ['today', 'library', 'care'].includes(ROUTE);
+}
+function adSync(){ if (!proNative() || typeof BBRApp.adSlot !== 'function') return; const w = adWant(); if (w === AD_LAST) return; AD_LAST = w; try { BBRApp.adSlot(w); } catch (e) {} }
+let PRO_BOOT = false;
+function proAfter(){
+  if (!PRO_BOOT) { PRO_BOOT = true; proRead(); }
+  if (location.hash === '#pro') { history.replaceState(null, '', '#today'); setTimeout(() => openPaywall('widget'), 60); }
+  if (!isPro()) {
+    document.querySelectorAll('[data-sid="containers"],[data-sid="layout"],[data-sid="devlogs"]').forEach(t => { if (t.classList.contains('tile') && !t.querySelector('.pro-badge')) t.insertAdjacentHTML('beforeend', '<span class="pro-badge tile-pro">PRO</span>'); });
+    const m = $('#main'); if (m && onExtra() && !m.querySelector('.pro-extra')) m.insertAdjacentHTML('afterbegin', `<div class="pro-strip pro-extra" role="note"><span class="pro-badge">PRO</span><span><b>${esc(activeTank().name)}</b> is view-only in the free version. Your logs are safe and backed up.</span><button class="btn small primary" type="button" data-action="pro-open" data-why="extra">Unlock</button></div>`);
+  }
+  adSync();
+}
+setInterval(adSync, 800);
+/* a care guide closing is a natural break: the free app may show one full-screen ad per session (the app enforces the limits) */
+const PRO_CLOSE = closeSheet;
+closeSheet = function(...a){
+  const care = !!document.querySelector('#sheet .care-sec');
+  const r = PRO_CLOSE.apply(this, a);
+  if (care && !isPro() && proNative() && typeof BBRApp.adBreak === 'function') { try { BBRApp.adBreak(); } catch (e) {} }
+  adSync(); return r;
+};
+/* the Sidekick's own Done and Tank check buttons follow the same view-only rule */
+const PRO_SKDO = skDo;
+skDo = function(el){ const a = el.dataset.sk; if (onExtra() && (a === 'done' || a === 'tc' || a === 'tc-all')) { skClose(false); return openPaywall('extra'); } return PRO_SKDO(el); };
+const PRO_ACTIONS = {
+  'pro-open': el => openPaywall((el && el.dataset.why) || (isPro() ? 'ads' : 'ads')),
+  'pro-buy': () => { if (proNative()) { try { BBRApp.buyPro(); } catch (e) { toast('Couldn’t open Google Play.'); } } },
+  'pro-restore': () => { if (proNative()) { try { BBRApp.restorePro(); toast('Checking Google Play…'); } catch (e) {} } },
+  'pro-privacy': () => { if (proNative() && typeof BBRApp.privacyOptions === 'function') { closeSheet(); BBRApp.privacyOptions(); } },
+};
 
 /* ---------- Sidekick: an edge pull-tab that opens a quick reef panel (drag it to either edge, up or down) ---------- */
 const SK = {open:false, shown:false, drag:null, ignore:false, skelT:0};
@@ -8436,7 +8605,7 @@ function openIntro(){
       <div class="intro-cards" id="introCards" aria-live="polite">${INTRO_CARDS.map(([ic, t, d], i) => `<div class="intro-card${i === 0 ? ' on' : ''}" data-i="${i}" aria-hidden="${i === 0 ? 'false' : 'true'}">${gIcon(ic)}<div><h2>${t}</h2><p>${d}</p></div></div>`).join('')}</div>
       <div class="intro-dots" role="tablist" aria-label="Features">${INTRO_CARDS.map((c, i) => `<button type="button" role="tab" data-action="intro-go" data-i="${i}" aria-label="${esc(c[1])}" aria-selected="${i === 0}"></button>`).join('')}</div>
       <button class="btn primary intro-go" type="button" data-action="intro-close">${S.config ? 'Let’s go' : 'Get started'}</button>
-      <small class="intro-foot">Free · No ads · Your data stays ${local ? 'on your device' : 'in your Claude account'}</small>
+      <small class="intro-foot">${proNative() ? 'Free to start · Pro removes ads' : 'Free'} · Your data stays ${local ? 'on your device' : 'in your Claude account'}</small>
     </div>`;
   document.body.appendChild(el);
   document.documentElement.classList.add('intro-open');
@@ -8658,7 +8827,7 @@ function tcWidgetJson(){
   return JSON.stringify({v:1, date:todayStr(), tank:{id:tank.id, name:tank.name}, items:st.items.slice(0, 8).map(x => ({id:x.id, label:x.label, done:st.set.has(x.id)})), total:st.items.length, n:st.n, streak:st.streak, at:(tcDay(tank).at || 0)});
 }
 function tcPush(){
-  if (!IN_APP || typeof BBRApp.setWidget !== 'function' || !S.config) return;
+  if (!IN_APP || typeof BBRApp.setWidget !== 'function' || !S.config || !isPro()) return;
   let j = ''; try { j = tcWidgetJson(); } catch (e) { return; }
   if (j === APP.tcLast) return; APP.tcLast = j;
   try { BBRApp.setWidget(j); } catch (e) {}
@@ -11715,6 +11884,7 @@ function openSettings(){
       <div class="seg" role="group" aria-label="Theme">${[['auto','Match device'],['light','Light'],['dark','Dark']].map(([k, l]) => `<button type="button" data-action="theme-set" data-v="${k}" aria-pressed="${THEME.pref === k}">${l}</button>`).join('')}</div>
       <small class="muted">You can also switch with the moon/sun button at the top.</small></div>
     ${welcomeBlock()}
+    ${proBlock()}
     ${glanceBlock()}
     ${sidekickBlock()}
     <div class="settings-block"><h3>Wall display</h3><p class="muted small" style="margin:0 0 8px">A big, glanceable view of your readings for a tablet or a wall panel.</p><button class="btn small" type="button" data-action="go-display">Open wall display</button></div>
@@ -12458,7 +12628,7 @@ const SEARCH_PAGES = [
   ['today', 'Today', 'due tasks summary home'], ['tasks', 'Tasks', 'schedule reminders calendar'], ['reef', 'My Reef / My Tank', 'livestock equipment foods supplements media'], ['charts', 'Charts', 'graphs parameters trends dosing analytics console animation'],
   ['timeline', 'Timeline', 'log history entries journal'], ['gallery', 'Photo gallery', 'pictures albums'], ['notes', 'Notes', ''], ['wishlist', 'Wish list', 'want buy'], ['expenses', 'Expenses', 'money spent cost receipts'],
   ['tools', 'Calculators', 'dosing water change salinity converter turnover'], ['library', 'Species library', 'fish corals invertebrates plants care guides'], ['guide', 'Food & supplement guide', 'feeding'],
-  ['display', 'Wall display', 'wall display tablet kiosk panel crestron dashboard tv screen full screen'], ['deblue', 'Blue-light photo fix', 'photo blue light fix color correct white balance deblue picture camera'], ['pests', 'Pests', 'pests pest aiptasia majano flatworm aefw red bugs nudibranch vermetid sundial sea spider bubble algae valonia cyano cyanobacteria dinos dinoflagellates hair algae bryopsis diatoms bristle worm fireworm crab mantis asterina'], ['light', 'Light & Flow', 'light lighting schedule led ati straton radion hydra kessil moon moonlight sunrise sunset spawning flow pump wavemaker reefwave gyre pulse tide'], ['report', 'Report for your AI', 'report export ai chatgpt gemini claude copilot grok download share summary week month year data analysis advice'], ['today', 'Tank check', 'tank check daily look over checklist routine inspect widget'], ['containers', 'Dosing containers', 'dosing container containers jug gallon refill alk alkalinity calcium magnesium hydros doser countdown runs out empty low supplement cost month'], ['settings', 'Sidekick edge tab', 'sidekick side kick edge tab pull tab quick panel drawer left right move drag'], ['glance', 'Glance screen', 'glance always on lock screen screen saver screensaver standby ambient clock night stand dashboard animation ocean'], ['care', 'Care guide', 'care guide how to keep look after maintain maintenance clean tips last longer forum manufacturer recommendations coral fish invert equipment gear'], ['identify', 'Identify with camera', 'camera photo picture identify identification what is this fish coral pest equipment device scan'], ['cultures', 'Cultures', 'phytoplankton phyto copepods pods cocoa pods culture golden fats tisochrysis t-iso tetraselmis ocean pastures rhodomonas pigment power chaetoceros living glass tisbe tigriopus tigger apocyclops split water change'], ['layout', 'Equipment layout', 'plumbing sump drawing stocking'], ['hub', 'Devices hub', 'hydros apex hanna reefbeat camera kasa wyze eufy lights cameras live view power watts electricity'], ['procedures', 'Test kit procedures', 'timer steps'], ['emergency', 'Emergency & vacation', 'contacts sitter power outage generator vacation phone numbers'], ['newtank', 'New tank guide', 'cycle cycling setup ammonia nitrite beginner'], ['icp', 'ICP tests', 'icp lab triton ati fauna marin trace elements metals'],
+  ['display', 'Wall display', 'wall display tablet kiosk panel crestron dashboard tv screen full screen'], ['deblue', 'Blue-light photo fix', 'photo blue light fix color correct white balance deblue picture camera'], ['pests', 'Pests', 'pests pest aiptasia majano flatworm aefw red bugs nudibranch vermetid sundial sea spider bubble algae valonia cyano cyanobacteria dinos dinoflagellates hair algae bryopsis diatoms bristle worm fireworm crab mantis asterina'], ['light', 'Light & Flow', 'light lighting schedule led ati straton radion hydra kessil moon moonlight sunrise sunset spawning flow pump wavemaker reefwave gyre pulse tide'], ['report', 'Report for your AI', 'report export ai chatgpt gemini claude copilot grok download share summary week month year data analysis advice'], ['today', 'Tank check', 'tank check daily look over checklist routine inspect widget'], ['containers', 'Dosing containers', 'dosing container containers jug gallon refill alk alkalinity calcium magnesium hydros doser countdown runs out empty low supplement cost month'], ['settings', 'Sidekick edge tab', 'sidekick side kick edge tab pull tab quick panel drawer left right move drag'], ['pro', 'BBR Console Pro', 'pro upgrade unlock purchase buy remove ads no ads restore lifetime'], ['glance', 'Glance screen', 'glance always on lock screen screen saver screensaver standby ambient clock night stand dashboard animation ocean'], ['care', 'Care guide', 'care guide how to keep look after maintain maintenance clean tips last longer forum manufacturer recommendations coral fish invert equipment gear'], ['identify', 'Identify with camera', 'camera photo picture identify identification what is this fish coral pest equipment device scan'], ['cultures', 'Cultures', 'phytoplankton phyto copepods pods cocoa pods culture golden fats tisochrysis t-iso tetraselmis ocean pastures rhodomonas pigment power chaetoceros living glass tisbe tigriopus tigger apocyclops split water change'], ['layout', 'Equipment layout', 'plumbing sump drawing stocking'], ['hub', 'Devices hub', 'hydros apex hanna reefbeat camera kasa wyze eufy lights cameras live view power watts electricity'], ['procedures', 'Test kit procedures', 'timer steps'], ['emergency', 'Emergency & vacation', 'contacts sitter power outage generator vacation phone numbers'], ['newtank', 'New tank guide', 'cycle cycling setup ammonia nitrite beginner'], ['icp', 'ICP tests', 'icp lab triton ati fauna marin trace elements metals'],
 ];
 function openSearch(){
   openSheet('Search', `<div class="form">${field('Search the app', `<input type="search" id="gSearch" data-autofocus placeholder="Gear, livestock, tasks, notes, species…" autocomplete="off" enterkeyhint="search">`, 'gSearch')}<div class="ord-hint"><span>Not sure what something is?</span><a class="btn small" href="#identify" data-action="go-identify">Identify with camera</a></div><div id="gResults" class="search-res" role="region" aria-live="polite"><small class="muted">Searches everything you’ve added, your notes and contacts, ${fmtAmt(speciesPool().length)} species, ${fmtAmt(GEAR.length)} gear models and every page.</small></div></div>`);
@@ -13681,7 +13851,7 @@ function aboutBlock(){
   const where = APP.mode === 'cloud' ? 'in your Claude account' : 'on this device';
   return `<div class="settings-block"><h3>About ${APP_NAME}</h3>
     <p class="small" style="margin:0 0 6px">${APP_NAME} ${APP_VERSION} · made by Bare Bottom Reef.</p>
-    <p class="small muted" style="margin:0 0 8px">Your tank data is stored ${where}. ${APP_NAME} has no ads, no tracking and no account of its own. Pictures you choose to have read by the AI features are sent to Anthropic to be read and are not kept by ${APP_NAME}.</p>
+    <p class="small muted" style="margin:0 0 8px">Your tank data is stored ${where}. ${STANDALONE ? `${APP_NAME} has no account of its own. In the Android app, the free version shows ads from Google AdMob (Google may use your device’s advertising ID, depending on your privacy choices); BBR Console Pro removes all ads with a one-time unlock.` : `${APP_NAME} has no ads, no tracking and no account of its own.`} Pictures you choose to have read by the AI features are sent to Anthropic to be read and are not kept by ${APP_NAME}.</p>
     <div class="row">${STANDALONE ? '<a class="btn small" href="privacy.html" target="_blank" rel="noopener">Privacy policy</a>' : ''}${STANDALONE && BBR_INSTALL ? '<button class="btn small primary" type="button" data-action="bbr-install">Install the app</button>' : ''}<button class="btn small danger" type="button" data-action="delete-all">Delete all my data</button></div></div>`;
 }
 function aiBlock(){
@@ -13719,8 +13889,10 @@ async function idbPreload(){
 }
 const idbSave = str => idbReq('readwrite', st => st.put(str, 'main'));
 async function idbClear(){ if (IDB.ok) { try { await idbReq('readwrite', st => st.delete('main')); } catch (e) {} } IDB.data = null; }
-const aiCfg = () => { try { return JSON.parse(localStorage.getItem('bbr-ai') || 'null'); } catch (e) { return null; } };
-function bbrSetupAI(){ const c = aiCfg(); if (!c || !c.key) { if (APP.sample && APP.sample.__bbr) APP.sample = null; return; } APP.sample = {__bbr:true, limits:async () => ({images:true}), json:(prompt, o) => aiJson(prompt, o || {}, c)}; }
+const aiSecure = () => typeof IN_APP !== 'undefined' && IN_APP && typeof BBRApp.secretGet === 'function';
+const aiCfg = () => { try { if (aiSecure()) { const ls = localStorage.getItem('bbr-ai'); if (ls) { BBRApp.secretSet('ai', ls); localStorage.removeItem('bbr-ai'); } return JSON.parse(BBRApp.secretGet('ai') || 'null'); } return JSON.parse(localStorage.getItem('bbr-ai') || 'null'); } catch (e) { return null; } };
+const aiStore = c => { try { if (aiSecure()) { BBRApp.secretSet('ai', c ? JSON.stringify(c) : ''); localStorage.removeItem('bbr-ai'); } else if (c) localStorage.setItem('bbr-ai', JSON.stringify(c)); else localStorage.removeItem('bbr-ai'); } catch (e) {} };
+function bbrSetupAI(){ const c = aiCfg(); if (!c || !c.key || !isPro()) { if (APP.sample && APP.sample.__bbr) APP.sample = null; return; } APP.sample = {__bbr:true, limits:async () => ({images:true}), json:(prompt, o) => aiJson(prompt, o || {}, c)}; }
 async function blobToB64(b){ const u = new Uint8Array(await b.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
 function aiBody(c, content, web){ const b = {model:c.model || 'claude-sonnet-5-5', max_tokens:web ? 6000 : 4096, messages:[{role:'user', content}]}; if (web) b.tools = [{type:'web_search_20250305', name:'web_search', max_uses:4}]; return b; }
 function aiSources(blocks){
@@ -13778,7 +13950,7 @@ const V13_ACTIONS = {
   'alerts-toggle': el => { const s = sensCfg(); s[el.dataset.k] = !s[el.dataset.k]; saveConfig(); if (ROUTE === 'sensors' && !sheetOpen()) render(); else openSettings(); },
   'alerts-test': () => { bbrNotify('Test alert from BBR Console', 'Alerts are working on this device.', 'bbr-test').then(ok => toast(ok ? 'Test alert sent' : 'Turn on Sensor alerts first')); },
   'delete-all': () => confirmSheet('Delete all your data?', `This erases every system, task, test, sensor, photo, note and expense in ${APP_NAME}${APP.mode === 'cloud' ? ', on every device signed in to your Claude account' : ' on this device'}. It can’t be undone, so export a backup first if you might want it back.`, 'Delete everything', () => { deleteAllData(); }),
-  'ai-remove': () => { try { localStorage.removeItem('bbr-ai'); } catch (e) {} bbrSetupAI(); openSettings(); toast('API key removed'); },
+  'ai-remove': () => { aiStore(null); bbrSetupAI(); openSettings(); toast('API key removed'); },
   'bbr-install': async () => { if (!BBR_INSTALL) return; BBR_INSTALL.prompt(); try { await BBR_INSTALL.userChoice; } catch (e) {} BBR_INSTALL = null; closeSheet(); },
 };
 function sensSaveFeed(f, check){
@@ -13792,7 +13964,7 @@ function sensSaveFeed(f, check){
 const V13_FORMS = {
   sens:submitSens, 'sens-read':submitSensRead,
   'sens-feed': f => sensSaveFeed(f, false),
-  'ai-key': f => { const v = formVals(f); const c = aiCfg() || {}; if (v.key) c.key = v.key; c.model = v.model || c.model; if (!c.key) { toast('Paste your API key first.'); return; } try { localStorage.setItem('bbr-ai', JSON.stringify(c)); } catch (e) {} bbrSetupAI(); openSettings(); toast('AI features on'); },
+  'ai-key': f => { const v = formVals(f); const c = aiCfg() || {}; if (v.key) c.key = v.key; c.model = v.model || c.model; if (!c.key) { toast('Paste your API key first.'); return; } aiStore(c); bbrSetupAI(); openSettings(); toast('AI features on'); },
 };
 document.addEventListener('change', e => {
   if (e.target.id !== 'sn-kind') return; const k = SENS_KINDS[e.target.value] || SENS_KINDS.other; const fresh = isFresh(($('#sn-tank') || {}).value || S.config.active);
@@ -16030,7 +16202,7 @@ document.addEventListener('scroll', e => { const t = e.target; if (t && t.matche
 window.addEventListener('resize', updateRowFades);
 try { new MutationObserver(updateRowFades).observe(document.body, {childList:true, subtree:true}); } catch (e) {}
 
-Object.assign(ACTIONS, V13_ACTIONS); Object.assign(FORMS, V13_FORMS); Object.assign(ACTIONS, BK_ACTIONS); Object.assign(ACTIONS, CARE_ACTIONS); Object.assign(ACTIONS, B26_ACTIONS); Object.assign(FORMS, B26_FORMS); Object.assign(ACTIONS, DC_ACTIONS); Object.assign(FORMS, DC_FORMS); Object.assign(ACTIONS, B29_ACTIONS); Object.assign(ACTIONS, B30_ACTIONS); Object.assign(FORMS, BK_FORMS);
+Object.assign(ACTIONS, V13_ACTIONS); Object.assign(FORMS, V13_FORMS); Object.assign(ACTIONS, BK_ACTIONS); Object.assign(ACTIONS, CARE_ACTIONS); Object.assign(ACTIONS, B26_ACTIONS); Object.assign(FORMS, B26_FORMS); Object.assign(ACTIONS, DC_ACTIONS); Object.assign(FORMS, DC_FORMS); Object.assign(ACTIONS, B29_ACTIONS); Object.assign(ACTIONS, B30_ACTIONS); Object.assign(ACTIONS, PRO_ACTIONS); proWrap(); Object.assign(FORMS, BK_FORMS);
 bbrBoot();
 updateRowFades();
 </script>
