@@ -7787,7 +7787,7 @@ function proSheetHtml(why){
   let act;
   if (isPro()) act = `<p class="small muted">One-time purchase, kept with your Google account.</p>${proNative() ? '<button class="btn small ghost" type="button" data-action="pro-restore">Check my purchase again</button>' : ''}`;
   else if (proNative()) act = `${PRO.pending ? '<p class="pro-note">Your payment is pending. Pro unlocks as soon as Google Play confirms it.</p>' : ''}
-    <button class="btn primary pro-buy" type="button" data-action="pro-buy"${PRO.pending ? ' disabled' : ''}>${PRO.ready ? `Unlock Pro · ${esc(PRO.price || '$9.99')}` : 'Unlock Pro'}</button>
+    <button class="btn primary pro-buy" type="button" data-action="pro-buy"${PRO.pending ? ' disabled' : ''}>${PRO.ready ? `Unlock Pro · ${esc(PRO.price || '$9.99 USD')}` : 'Unlock Pro'}</button>
     <p class="small muted pro-fine">One-time purchase through Google Play. No subscription.${PRO.ready ? '' : ' Connecting to Google Play…'}</p>
     <button class="btn small ghost" type="button" data-action="pro-restore">Restore purchase</button>`;
   else if (IN_APP) act = `<p class="pro-note">Update BBR Console from Google Play to unlock Pro.</p><a class="btn primary" href="${PRO_PLAY}" target="_blank" rel="noopener">Open Google Play</a>`;
@@ -7802,8 +7802,8 @@ function proBlock(){
   const status = isPro() ? '<span class="pill ok">Pro unlocked</span>' : `<span class="pill neutral">Free version</span>`;
   return `<fieldset><legend>BBR Console Pro</legend>
     <div class="row" style="align-items:center;justify-content:space-between">${status}<button class="btn small${isPro() ? '' : ' primary'}" type="button" data-action="pro-open">${isPro() ? 'What’s included' : 'See Pro'}</button></div>
-    <p class="small muted" style="margin:10px 0 0">Your tank logs stay on this device. ${proNative() ? `The free version is supported by ads from Google AdMob; Pro removes all ads with a one-time unlock.` : 'Pro is a one-time unlock in the Android app.'}</p>
-    ${proNative() ? `<div class="row" style="margin-top:10px"><button class="btn small ghost" type="button" data-action="pro-restore">Restore purchase</button>${!isPro() && PRO.privacy ? '<button class="btn small ghost" type="button" data-action="pro-privacy">Privacy settings</button>' : ''}</div>` : ''}
+    <p class="small muted" style="margin:10px 0 0">Your tank logs stay on this device. ${proNative() ? `The free version is supported by ads from Google AdMob, with ad consent choices where your region requires them. BBR Console Pro removes ads for good with one purchase.` : 'Pro is a one-time unlock in the Android app.'}</p>
+    ${proNative() ? `<div class="row" style="margin-top:10px"><button class="btn small ghost" type="button" data-action="pro-restore">Restore purchase</button>${!isPro() && PRO.privacy ? '<button class="btn small ghost" type="button" data-action="pro-privacy">Ad privacy choices</button>' : ''}</div>` : ''}
     ${proAdStatus()}
   </fieldset>`;
 }
@@ -7812,7 +7812,9 @@ function proAdStatus(){
   if (!proNative() || isPro() || typeof BBRApp.adStatus !== 'function') return '';
   let a = {}; try { a = JSON.parse(BBRApp.adStatus() || '{}'); } catch (e) {}
   const row = (k, v) => `<div class="row" style="justify-content:space-between;gap:12px"><span>${k}</span><span class="muted" style="text-align:right">${esc(v || '—')}</span></div>`;
-  return `<details class="pro-adstat" style="margin-top:10px"><summary class="small">Ad status</summary><div class="small" style="margin-top:6px;display:grid;gap:4px">${row('Ads', a.state)}${row('Consent', a.consent)}${row('Banner', a.banner)}${row('Full-screen ad', a.full)}</div><p class="small muted" style="margin:6px 0 0">Error 3 means no ad was available yet. New ad units and apps not yet linked to Google Play often show this for a while.</p></details>`;
+  let dbg = false; try { dbg = typeof BBRApp.consentDebug === 'function' && !!BBRApp.consentDebug(); } catch (e) {}
+  const tools = dbg ? `${row('Debug', a.debug)}<div class="row" style="gap:8px;margin-top:4px"><button class="btn small ghost" type="button" data-action="pro-adinspector">Open Ad Inspector</button><button class="btn small ghost" type="button" data-action="pro-consentreset">Reset ad consent</button></div>` : '';
+  return `<details class="pro-adstat" style="margin-top:10px"${dbg ? ' open' : ''}><summary class="small">Ad status</summary><div class="small" style="margin-top:6px;display:grid;gap:4px">${row('Ads', a.state)}${row('Consent', a.consent)}${row('Banner', a.banner)}${row('Full-screen ad', a.full)}${tools}</div><p class="small muted" style="margin:6px 0 0">Error 3 means no ad was available yet. New ad units and apps not yet linked to Google Play often show this for a while.</p></details>`;
 }
 function proBanner(why){ return isPro() ? '' : `<div class="pro-strip" role="note"><span class="pro-badge">PRO</span><span>${esc(PRO_WHY[why])}</span><button class="btn small primary" type="button" data-action="pro-open" data-why="${why}">See Pro</button></div>`; }
 
@@ -7887,6 +7889,9 @@ const PRO_ACTIONS = {
   'pro-buy': () => { if (proNative()) { try { BBRApp.buyPro(); } catch (e) { toast('Couldn’t open Google Play.'); } } },
   'pro-restore': () => { if (proNative()) { try { BBRApp.restorePro(); toast('Checking Google Play…'); } catch (e) {} } },
   'pro-privacy': () => { if (proNative() && typeof BBRApp.privacyOptions === 'function') { closeSheet(); BBRApp.privacyOptions(); } },
+  /* debug builds of the app only (the buttons appear when BBRApp.consentDebug() is true) */
+  'pro-adinspector': () => { try { if (BBRApp.consentDebug()) BBRApp.adInspector(); } catch (e) {} },
+  'pro-consentreset': () => { try { if (BBRApp.consentDebug()) { BBRApp.consentReset(); toast('Ad consent reset. Close and reopen the app to see the consent message again.'); } } catch (e) {} },
 };
 
 /* ---------- Sidekick: an edge pull-tab that opens a quick reef panel (drag it to either edge, up or down) ---------- */
@@ -13857,7 +13862,7 @@ function aboutBlock(){
   const where = APP.mode === 'cloud' ? 'in your Claude account' : 'on this device';
   return `<div class="settings-block"><h3>About ${APP_NAME}</h3>
     <p class="small" style="margin:0 0 6px">${APP_NAME} ${APP_VERSION} · made by Bare Bottom Reef.</p>
-    <p class="small muted" style="margin:0 0 8px">Your tank data is stored ${where}. ${STANDALONE ? `${APP_NAME} has no account of its own. In the Android app, the free version shows ads from Google AdMob (Google may use your device’s advertising ID, depending on your privacy choices); BBR Console Pro removes all ads with a one-time unlock.` : `${APP_NAME} has no ads, no tracking and no account of its own.`} Pictures you choose to have read by the AI features are sent to Anthropic to be read and are not kept by ${APP_NAME}.</p>
+    <p class="small muted" style="margin:0 0 8px">Your tank data is stored ${where}. ${STANDALONE ? `${APP_NAME} has no account of its own. In the Android app, the free version shows ads from Google AdMob (Google may use your device’s advertising ID, depending on the ad privacy choices you make where your region asks for them); BBR Console Pro removes ads for good with one purchase.` : `${APP_NAME} has no ads, no tracking and no account of its own.`} Pictures you choose to have read by the AI features are sent to Anthropic to be read and are not kept by ${APP_NAME}.</p>
     <div class="row">${STANDALONE ? '<a class="btn small" href="privacy.html" target="_blank" rel="noopener">Privacy policy</a>' : ''}${STANDALONE && BBR_INSTALL ? '<button class="btn small primary" type="button" data-action="bbr-install">Install the app</button>' : ''}<button class="btn small danger" type="button" data-action="delete-all">Delete all my data</button></div></div>`;
 }
 function aiBlock(){
