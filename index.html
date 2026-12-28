@@ -7895,7 +7895,7 @@ const PRO_ACTIONS = {
 };
 
 /* ---------- Sidekick: an edge pull-tab that opens a quick reef panel (drag it to either edge, up or down) ---------- */
-const SK = {open:false, shown:false, drag:null, ignore:false, skelT:0};
+const SK = {open:false, shown:false, drag:null, ignore:false, skelT:0, raf:0, openedAt:0};
 const SK_IC = {
   test:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L5.5 18a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3L14 9.5V3"/><path d="M7.5 15h9"/></svg>',
   idf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.2"/></svg>',
@@ -7976,16 +7976,26 @@ function skSync(){
   t.classList.toggle('left', k.side === 'left'); p.classList.toggle('left', k.side === 'left');
   t.hidden = !skCanShow() || SK.open; t.setAttribute('aria-expanded', SK.open ? 'true' : 'false');
   if (SK.open && !skCanShow()) skClose(false);
+  skHeal();
+}
+/* Never leave the panel on screen but switched off (it would be untappable and could only be cleared by restarting the app). */
+function skHeal(){
+  const p = $('#bbSidekick'), sc = $('#bbSideScrim'); if (!p) return;
+  if (!SK.open && (p.classList.contains('open') || (sc && sc.classList.contains('open')))) {
+    p.classList.remove('open'); p.setAttribute('aria-hidden', 'true'); p.setAttribute('inert', '');
+    if (sc) { sc.classList.remove('open'); sc.hidden = true; }
+  } else if (SK.open && p.hasAttribute('inert')) { p.removeAttribute('inert'); p.setAttribute('aria-hidden', 'false'); }
 }
 function skOpen(){
   if (SK.open || !skCanShow()) return; try { if (sheetOpen()) closeSheet(); } catch (e) {}
-  const p = $('#bbSidekick'), sc = $('#bbSideScrim'); SK.open = true; skFill(); skSync();
-  sc.hidden = false; requestAnimationFrame(() => { p.classList.add('open'); sc.classList.add('open'); }); p.setAttribute('aria-hidden', 'false'); p.removeAttribute('inert');
+  const p = $('#bbSidekick'), sc = $('#bbSideScrim'); SK.open = true; SK.openedAt = Date.now(); skFill(); skSync();
+  sc.hidden = false; cancelAnimationFrame(SK.raf); SK.raf = requestAnimationFrame(() => { SK.raf = 0; if (!SK.open) return; p.classList.add('open'); sc.classList.add('open'); }); p.setAttribute('aria-hidden', 'false'); p.removeAttribute('inert');
   if (!SK.shown) { SK.shown = true; if (!skReduce()) { clearTimeout(SK.skelT); SK.skelT = setTimeout(() => { const b = $('#skBody'); if (b && SK.open) b.innerHTML = skCards(); }, 220); } }
   setTimeout(() => { const c = p.querySelector('[data-sk="close"]'); if (c && SK.open) c.focus({preventScroll:true}); }, 60);
 }
 function skClose(back){
   if (!SK.open) return; const p = $('#bbSidekick'), sc = $('#bbSideScrim');
+  cancelAnimationFrame(SK.raf); SK.raf = 0;
   SK.open = false; p.classList.remove('open'); sc.classList.remove('open'); p.setAttribute('aria-hidden', 'true'); p.setAttribute('inert', ''); skSync();
   setTimeout(() => { if (!SK.open) sc.hidden = true; }, 280);
   if (back !== false) { const t = $('#bbSideTab'); if (t && !t.hidden) t.focus({preventScroll:true}); }
@@ -8021,8 +8031,9 @@ function skInit(){
   t.addEventListener('pointerup', end); t.addEventListener('pointercancel', end);
   t.addEventListener('click', e => { if (SK.ignore) { SK.ignore = false; return; } skOpen(); });
   t.addEventListener('keydown', e => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); skSet({y:skPrefs().y + (e.key === 'ArrowUp' ? -4 : 4)}); skSync(); } if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); skSet({side:e.key === 'ArrowLeft' ? 'left' : 'right'}); skSync(); t.focus(); } });
-  sc.addEventListener('click', () => skClose());
-  p.addEventListener('click', e => { const b = e.target.closest('[data-sk]'); if (b) { e.preventDefault(); skDo(b); } });
+  const justOpened = () => Date.now() - SK.openedAt < 350;
+  sc.addEventListener('click', e => { if (justOpened()) { e.preventDefault(); return; } skClose(); });
+  p.addEventListener('click', e => { const b = e.target.closest('[data-sk]'); if (!b) return; e.preventDefault(); if (justOpened()) return; skDo(b); });
   /* swipe the panel back toward its edge to close it */
   let sw = null;
   p.addEventListener('pointerdown', e => { sw = {x:e.clientX, y:e.clientY, id:e.pointerId}; });
@@ -8042,6 +8053,7 @@ function sidekickBlock(){
   </fieldset>`;
 }
 function b30After(){ if (S.config) skInit(); skSync(); if (SK.open) skFill(); }
+setInterval(() => { try { skHeal(); } catch (e) {} }, 1000);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && SK.open) { e.stopPropagation(); skClose(); } }, true);
 const B30_ACTIONS = {
   'sk-on': () => { skSet({on:!skPrefs().on}); skSync(); skReSettings(); toast(skPrefs().on ? 'Sidekick tab on' : 'Sidekick tab hidden'); },
